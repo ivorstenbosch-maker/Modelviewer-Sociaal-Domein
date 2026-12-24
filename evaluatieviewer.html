@@ -12,7 +12,7 @@
 
 #tooltip.diagram-preview{pointer-events:none}.graph-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.graph-summary .tile{min-height:84px;text-align:left}.graph-summary b{display:block;font-size:26px}.source-ref{border:1px solid var(--line);border-radius:6px;padding:7px 10px;margin:5px 0;background:#f8faf9}.source-ref summary{cursor:pointer;color:var(--accent);font-size:12px;overflow-wrap:anywhere}.source-ref .nested{background:white;margin-top:8px}.source-value{white-space:normal;overflow-wrap:anywhere}.graph-links{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}.graph-links h3{margin:8px 0;font-size:16px}.graph-links ul{padding-left:20px}.graph-links li{margin:6px 0}.graph-links .edge-type{color:var(--muted);font-size:12px}.type-tag{font-size:12px;font-weight:650;color:var(--accent);background:var(--pale);border-radius:4px;padding:2px 6px;margin-left:8px}.graph-overview{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 24px}.graph-overview .card{padding:16px;margin:0}.graph-overview h3{font-size:16px;margin:0 0 8px}.graph-overview .action{margin:4px}.graph-note{border-left:3px solid var(--accent);padding:10px 14px;background:var(--pale);margin:14px 0}.graph-links .source-ref{margin-left:0}.source-unresolved{color:#995b16}.collapsed-source{margin:0 0 12px}.collapsed-source>summary{cursor:pointer;color:#aecac6;font-weight:700;font-size:12px;padding:6px 8px}
 @media(max-width:680px){.graph-overview{grid-template-columns:1fr}.graph-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.graph-summary .tile{padding:10px}.graph-summary b{font-size:21px}}
-</style>
+.diagram-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}.diagram-controls select{max-width:100%;border:1px solid #b9cfca;background:white;color:var(--ink);border-radius:6px;padding:7px}.diagram-frame{height:clamp(340px,65vh,760px);overflow:auto;background:white;border:1px solid var(--line);border-radius:9px;padding:18px;overscroll-behavior:contain}.diagram-canvas{display:grid;place-items:center;min-height:100%;min-width:100%;width:max-content}.diagram-canvas svg{display:block;max-width:none!important}.diagram-canvas .ref{cursor:pointer}.diagram-canvas .ref:hover rect,.diagram-canvas .ref:focus rect{stroke:#116e65!important;stroke-width:3px!important}.diagram-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:12px 0}.diagram-source pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#f8faf9;font-size:12px;margin:0}.diagram-source summary{font-size:13px}.diagram-legend{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-size:12px}.diagram-legend span{border:1px solid #c0d3ce;border-radius:4px;padding:2px 6px}.zoom-label{min-width:50px;text-align:center;font-size:13px;color:var(--muted)}</style>
 </head>
 <body>
 <header><button id="mobile-nav" class="action" aria-label="Navigatie tonen" aria-expanded="false">☰</button><div class="brand"><span>AGM 2.0</span> / <span id="brand-title">Modelviewer</span></div><div class="search"><input type="search" id="search" aria-label="Doorzoek alle bronnen" placeholder="Zoek op begrip, regel, besluit of tekst…"><button id="clear" title="Zoekopdracht wissen" aria-label="Zoekopdracht wissen">×</button></div><div class="version" id="version"></div></header>
@@ -213,7 +213,7 @@ function card(r,opened=false){
 let selected="home", query="";
 const primary=sections.filter(s=>s.source===sources[0]);
 function navButton(s){return '<button class="nav" data-section="'+esc(s.sid)+'">'+esc(s.title)+' <small>'+s.entries.length+'</small></button>';}
-sidebar.innerHTML='<button class="nav top" data-section="home">Overzicht</button>'+(graph?graphGroups.map(([label,types])=>'<div class="group"><h2>'+esc(label)+'</h2>'+primary.filter(s=>types.some(t=>s.key==="graph-"+t)).map(navButton).join("")+'</div>').join("")+'<div class="group"><h2>Verbanden en proefinformatie</h2>'+primary.filter(s=>!graphGroups.some(([,ts])=>ts.some(t=>s.key==="graph-"+t))).map(navButton).join("")+'</div><details class="collapsed-source"><summary>Onderliggende bronnen en toetsen</summary>'+sources.slice(1).map(source=>'<div class="group"><h2>'+esc(source.label)+'</h2>'+sections.filter(s=>s.source===source).map(navButton).join("")+'</div>').join("")+'</details>':sources.map(source=>'<div class="group"><h2>'+esc(source.label)+'</h2>'+sections.filter(s=>s.source===source).map(navButton).join("")+'</div>').join(""));
+sidebar.innerHTML='<button class="nav top" data-section="home">Overzicht</button>'+(graph?'<button class="nav top" data-section="mermaid">Diagrammen (Mermaid)</button>'+graphGroups.map(([label,types])=>'<div class="group"><h2>'+esc(label)+'</h2>'+primary.filter(s=>types.some(t=>s.key==="graph-"+t)).map(navButton).join("")+'</div>').join("")+'<div class="group"><h2>Verbanden en proefinformatie</h2>'+primary.filter(s=>!graphGroups.some(([,ts])=>ts.some(t=>s.key==="graph-"+t))).map(navButton).join("")+'</div><details class="collapsed-source"><summary>Onderliggende bronnen en toetsen</summary>'+sources.slice(1).map(source=>'<div class="group"><h2>'+esc(source.label)+'</h2>'+sections.filter(s=>s.source===source).map(navButton).join("")+'</div>').join("")+'</details>':sources.map(source=>'<div class="group"><h2>'+esc(source.label)+'</h2>'+sections.filter(s=>s.source===source).map(navButton).join("")+'</div>').join(""));
 $("#version").textContent=sources[0].label+(sources[0].data.versie?" "+sources[0].data.versie:"");
 function relationDiagram(){
  const relations=graph.elementen.filter(e=>e.type==="relatiesoort").map(e=>({e,van:graph.verbindingen.find(x=>x.via==="relatiesoort-bron"&&x.van===e.id)?.naar,naar:graph.verbindingen.find(x=>x.via==="relatiesoort-doel"&&x.van===e.id)?.naar})).filter(x=>graphElements.has(x.van)&&graphElements.has(x.naar));
@@ -232,11 +232,106 @@ function relationDiagram(){
  }).join("");
  return '<h2 class="section-title">Logische relaties rond '+esc(graphElements.get(hub).naam)+'</h2><div class="card body" style="overflow:auto"><svg viewBox="0 0 595 '+h+'" style="width:100%;min-width:500px;max-height:430px" role="img" aria-label="Logische relaties vanuit '+esc(graphElements.get(hub).naam)+'">'+rows+box(hub,12,center-21,160)+'</svg><p class="foot">Uit de Relatiesoorten en hun bron- en doelrollen afgeleid. Klik op een objecttype of relatie voor de volledige specificatie.</p></div>';
 }
+
+// Afgeleide weergaven: geen nieuwe modelelementen of verbindingen.
+const diagramViews=[
+ {id:"logical",title:"Logische relaties",node:"objecttype",rel:"relatiesoort",from:"relatiesoort-bron",to:"relatiesoort-doel"},
+ {id:"conceptual",title:"Conceptuele relaties",node:"concept",rel:"relatie",from:"relatie-bron",to:"relatie-doel"},
+ {id:"lifecycle",title:"Levenscyclus",node:"levenscyclusstatus",rel:"overgang",from:"overgang-van-status",to:"overgang-naar-status"},
+ {id:"specs",title:"Logische specificaties",types:["registratie","objecttype","attribuutsoort","relatiesoort","datatype","enumeratie","operatie","afleiding","regel"]},
+ {id:"needs",title:"Kennis, behoeften en handelingen",types:["input","besluit","regel","registratiebehoefte","handelingsbehoefte","handeling","registratie","begrip","concept"]},
+ {id:"trace",title:"Conceptueel naar logisch",types:["registratie","begrip","concept","handeling","relatie","objecttype","relatiesoort","operatie"]},
+ {id:"all",title:"Integraal model"}
+];
+const diagramColors={input:"knowledge",besluit:"knowledge",regel:"knowledge",registratiebehoefte:"needs",handelingsbehoefte:"needs",handeling:"needs",registratie:"registration",begrip:"conceptual",concept:"conceptual",relatie:"conceptual",levenscyclusstatus:"conceptual",overgang:"conceptual",objecttype:"logical",attribuutsoort:"logical",relatiesoort:"logical",datatype:"logical",enumeratie:"logical",operatie:"logical",afleiding:"logical"};
+const diagramPalette={knowledge:["Kennis en regels","#f6e8df","#ba886c"],needs:["Behoeften en gedrag","#fff1d2","#b59549"],registration:["Registratie","#e2eafa","#829ac4"],conceptual:["Conceptueel","#e3f2ed","#719d87"],logical:["Logisch","#e9e7f7","#8c82b6"],other:["Overig","#f0f3f5","#95a6ad"]};
+const mermaidText=value=>String(value??"").replace(/[\x00-\x1f]/g," ").replace(/[#&"<>{}\[\]|]/g,x=>"#"+x.charCodeAt(0)+";");
+function diagramModel(viewId){
+ const view=diagramViews.find(v=>v.id===viewId)||diagramViews[0];
+ const all=graph.elementen, edges=graph.verbindingen, entries=view.node?all.filter(e=>e.type===view.node):all.filter(e=>!view.types||view.types.includes(e.type));
+ const ids=new Map(entries.map((e,i)=>[e.id,"n"+i]));
+ const edgeRefs=new Map(), lines=["flowchart "+(view.id==="all"?"TB":"LR")], colors=new Set(), connections=[];
+ for(const e of entries){
+  const color=diagramColors[e.type]||"other";colors.add(color);
+  const caption=e.naam+(view.node?"":" · "+e.type);
+  lines.push('  '+ids.get(e.id)+'["'+mermaidText(caption)+'"]:::'+color);
+  if(e.grensobject)lines.push("  class "+ids.get(e.id)+" boundary;");
+ }
+ if(view.rel){
+  for(const e of all.filter(e=>e.type===view.rel)){
+   const a=edges.find(x=>x.van===e.id&&x.via===view.from), b=edges.find(x=>x.van===e.id&&x.via===view.to);
+   if(!a||!b||!ids.has(a.naar)||!ids.has(b.naar))continue;
+   const q=graph.kwalificaties.find(q=>q.element===e.id&&q.kwalificatie==="kardinaliteit");
+   const resolved=q?.waarde?.bronwaarde?resolveSelector(q.waarde.bronwaarde):null;
+   const cardinal=resolved?.ok?resolved.value:typeof q?.waarde==="string"?q.waarde:"";
+   const caption=view.id==="logical"?e.id.toUpperCase()+" · "+e.naam+(cardinal?" · "+plain(cardinal):""):e.naam;
+   connections.push({van:a.naar,naar:b.naar,caption,ref:e.id});
+  }
+ }else{
+  for(const e of edges)if(ids.has(e.van)&&ids.has(e.naar))connections.push({van:e.van,naar:e.naar,caption:e.via.replaceAll("-"," ")});
+ }
+ for(const e of connections){
+  lines.push('  '+ids.get(e.van)+' -->|"'+mermaidText(e.caption)+'"| '+ids.get(e.naar));
+  if(e.ref)edgeRefs.set(e.caption,e.ref);
+ }
+ for(const color of colors){const [,fill,stroke]=diagramPalette[color];lines.push('  classDef '+color+' fill:'+fill+',stroke:'+stroke+',color:#172e35,stroke-width:1.4px;');}
+ lines.push("  classDef boundary stroke-dasharray: 5 3;");
+ return {view,entries,ids,edgeRefs,connections,colors,source:lines.join("\n")};
+}
+let diagramChoice=diagramViews[0].id, diagramRenderId=0, diagramScale=1, diagramFit=1, diagramSize=null, mermaidLoader;
+function diagramZoom(mode){
+ const frame=$("#diagram-frame"), svg=frame?.querySelector("svg");if(!svg||!diagramSize)return;
+ if(mode==="fit")diagramScale=diagramFit;
+ else if(mode==="real")diagramScale=1;
+ else diagramScale=Math.max(.15,Math.min(4,diagramScale*(mode==="in"?1.25:.8)));
+ svg.style.width=(diagramSize.width*diagramScale)+"px";svg.style.height=(diagramSize.height*diagramScale)+"px";
+ $("#diagram-zoom").textContent=Math.round(diagramScale*100)+"%";
+}
+function diagramRef(node,id){
+ const record=index.get(id);if(!record)return;
+ node.dataset.ref=id;node.classList.add("ref");node.setAttribute("tabindex","0");node.setAttribute("role","link");node.setAttribute("aria-label",record.name+" — open specificatie");
+ const open=()=>{hide();history.pushState(null,"","#"+record.anchor);openAnchor(record.anchor);};
+ node.addEventListener("click",event=>{event.stopPropagation();open();});
+ node.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
+}
+async function renderMermaid(model,canvas){
+ const token=++diagramRenderId;
+ try{
+  mermaidLoader=mermaidLoader||import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs").then(({default:m})=>{m.initialize({startOnLoad:false,securityLevel:"strict",theme:"base",themeVariables:{fontFamily:"system-ui, sans-serif",fontSize:"14px",lineColor:"#698783",edgeLabelBackground:"#ffffff"},flowchart:{htmlLabels:false,curve:"linear",nodeSpacing:40,rankSpacing:65,useMaxWidth:false},maxTextSize:100000,maxEdges:1500});return m;});
+  const m=await mermaidLoader;
+  if(token!==diagramRenderId||!canvas.isConnected)return;
+  const result=await m.render("agm-mermaid-"+token,model.source);
+  if(token!==diagramRenderId||!canvas.isConnected)return;
+  canvas.innerHTML=result.svg;
+  const svg=canvas.querySelector("svg");if(!svg)throw new Error("Geen SVG");
+  svg.setAttribute("aria-label",model.view.title);
+  const nodeIds=new Map([...model.ids].map(([id,node])=>[node,id]));
+  svg.querySelectorAll("g.node").forEach(node=>{const key=node.id.match(/flowchart-(n\d+)-\d+$/)?.[1];if(key&&nodeIds.has(key))diagramRef(node,nodeIds.get(key));});
+  svg.querySelectorAll("g.edgeLabel").forEach(node=>{const caption=node.textContent.trim();if(model.edgeRefs.has(caption))diagramRef(node,model.edgeRefs.get(caption));});
+  const vb=svg.viewBox.baseVal;diagramSize={width:vb.width,height:vb.height};
+  const frame=$("#diagram-frame");diagramFit=Math.min(1,(frame.clientWidth-38)/vb.width,(frame.clientHeight-38)/vb.height);
+  diagramZoom("fit");
+ }catch(error){
+  if(token!==diagramRenderId||!canvas.isConnected)return;
+  canvas.innerHTML='<div style="max-width:570px;text-align:center;padding:24px"><h3>Mermaid kan niet worden geladen</h3><p>De gegenereerde Mermaid-code staat onder het diagram. De bestaande leesweergave en bronrecords blijven beschikbaar.</p><button class="action" data-section="home">Terug naar overzicht</button></div>';
+  mermaidLoader=null;
+ }
+}
+function diagramPage(){
+ const model=diagramModel(diagramChoice);
+ const elementLinks=model.connections.filter(e=>e.ref).map(e=>{const r=index.get(e.ref);return r?ref(e.caption,r).replace('data-ref="'+esc(e.caption)+'"','data-ref="'+esc(e.ref)+'"'):"";}).join("");
+ main.innerHTML='<div class="eyebrow">AGM · toepassingstoets</div><h1>Diagrammen</h1><p class="intro">Mermaid-weergaven uit dezelfde Evaluatieprojectie. Klik op een element om de specificatie te openen; houd de aanwijzer erboven voor de inhoud.</p><div class="diagram-controls"><label for="diagram-view">Perspectief</label><select id="diagram-view">'+diagramViews.map(v=>'<option value="'+esc(v.id)+'"'+(v.id===diagramChoice?" selected":"")+'>'+esc(v.title)+'</option>').join("")+'</select><span style="flex:1"></span><button class="action" id="diagram-less" aria-label="Uitzoomen">−</button><button class="action" id="diagram-fit">Passend</button><button class="action" id="diagram-more" aria-label="Inzoomen">+</button><button class="action" id="diagram-real">100%</button><span class="zoom-label" id="diagram-zoom">—</span></div><div class="diagram-legend">'+[...model.colors].map(c=>{const [name,color,stroke]=diagramPalette[c];return '<span style="background:'+color+';border-color:'+stroke+'">'+esc(name)+'</span>';}).join("")+(model.entries.some(e=>e.grensobject)?'<span style="border-style:dashed">Grensobject</span>':"")+'</div><div class="diagram-frame" id="diagram-frame" tabindex="0" aria-label="Diagram, scroll voor grote weergaven"><div class="diagram-canvas" id="diagram-canvas"><p class="foot">Diagram wordt geladen…</p></div></div><p class="foot">'+model.entries.length+' elementen · '+model.connections.length+' verbindingen in dit perspectief. '+(model.view.rel?'Relaties of overgangen zijn weergegeven als pijlen op basis van hun vastgelegde bron en doel.':'Alleen verbindingen tussen de getoonde elementen zijn zichtbaar.')+'</p>'+(elementLinks?'<div class="diagram-links">'+elementLinks+'</div>':"")+'<details class="card diagram-source"><summary>Mermaid-broncode</summary><pre>'+esc(model.source)+'</pre></details>';
+ $("#diagram-view").addEventListener("change",e=>{diagramChoice=e.target.value;hide();diagramPage();});
+ for(const [id,mode] of [["less","out"],["fit","fit"],["more","in"],["real","real"]])$("#diagram-"+id).addEventListener("click",()=>diagramZoom(mode));
+ if(!model.entries.length){$("#diagram-canvas").textContent="Geen elementen binnen dit perspectief.";return;}
+ renderMermaid(model,$("#diagram-canvas"));
+}
+
 function graphHome(){
  const count=(key)=>graph[key]?.length||0;
  const tile=(key,name,n)=>{const s=primary.find(s=>s.key===key);return s?'<button class="tile" data-section="'+esc(s.sid)+'"><b>'+n+'</b>'+esc(name)+'</button>':""};
  const primaryCounts=graphGroups.map(([group,types])=>'<div class="card"><h3>'+esc(group)+'</h3>'+primary.filter(s=>types.some(t=>s.key==="graph-"+t)).map(s=>'<button class="action" data-section="'+esc(s.sid)+'">'+esc(s.title)+' · '+s.entries.length+'</button>').join("")+'</div>').join("");
- main.innerHTML='<div class="eyebrow">AGM · toepassingstoets</div><h1>'+esc(config.title)+'</h1><p class="intro">Raadpleeg de formele modelinhoud, de bijbehorende betekenis uit gezaghebbende bronnen en de onderlinge samenhang. Dit is een afgebakende proef, geen nieuwe ontwerpbron.</p><div class="graph-summary"><div class="tile"><b>'+count("elementen")+'</b>Elementen</div>'+tile("verbindingen","Verbindingen",count("verbindingen"))+tile("kwalificaties","Kwalificaties",count("kwalificaties"))+'</div><h2 class="section-title">Modelinhoud</h2><div class="graph-overview">'+primaryCounts+'</div>'+relationDiagram()+'<div class="graph-note"><b>Inhoud beoordelen</b><p>Open een element om de specificatie, kwalificaties, inkomende en uitgaande verbindingen te zien. Verwijzingen openen het betreffende element; bronselectors tonen hun geraadpleegde waarde. Bronnen zijn alleen-lezen.</p></div><h2 class="section-title">Proefinformatie en herleidbaarheid</h2><div class="graph-overview">'+primary.filter(s=>!s.key.startsWith("graph-")&&!["verbindingen","kwalificaties"].includes(s.key)).map(s=>'<div class="card"><button class="action" data-section="'+esc(s.sid)+'">'+esc(s.title)+' · '+s.entries.length+'</button></div>').join("")+'</div><p class="foot">Metamodel '+esc(graph.metamodelversie)+' · broncommit '+esc(graph.broncommit)+' · '+graphSources.size+' van '+Object.keys(graph.bronnen).length+' bronbestanden exact herkend.</p><div class="card body"><table class="source-table"><thead><tr><th>Bron</th><th>Versie</th><th>Bestand</th></tr></thead><tbody>'+sources.map(s=>'<tr><td>'+esc(s.label)+'</td><td>'+esc(s.data.versie||"—")+'</td><td>'+esc(s.path)+'</td></tr>').join("")+'</tbody></table></div>';
+ main.innerHTML='<div class="eyebrow">AGM · toepassingstoets</div><h1>'+esc(config.title)+'</h1><p class="intro">Raadpleeg de formele modelinhoud, de bijbehorende betekenis uit gezaghebbende bronnen en de onderlinge samenhang. Dit is een afgebakende proef, geen nieuwe ontwerpbron.</p><div class="graph-summary"><div class="tile"><b>'+count("elementen")+'</b>Elementen</div>'+tile("verbindingen","Verbindingen",count("verbindingen"))+tile("kwalificaties","Kwalificaties",count("kwalificaties"))+'</div><h2 class="section-title">Modelinhoud</h2><div class="graph-overview">'+primaryCounts+'</div>'+relationDiagram()+'<p><button class="action" data-section="mermaid">Open Mermaid-diagrammen</button></p><div class="graph-note"><b>Inhoud beoordelen</b><p>Open een element om de specificatie, kwalificaties, inkomende en uitgaande verbindingen te zien. Verwijzingen openen het betreffende element; bronselectors tonen hun geraadpleegde waarde. Bronnen zijn alleen-lezen.</p></div><h2 class="section-title">Proefinformatie en herleidbaarheid</h2><div class="graph-overview">'+primary.filter(s=>!s.key.startsWith("graph-")&&!["verbindingen","kwalificaties"].includes(s.key)).map(s=>'<div class="card"><button class="action" data-section="'+esc(s.sid)+'">'+esc(s.title)+' · '+s.entries.length+'</button></div>').join("")+'</div><p class="foot">Metamodel '+esc(graph.metamodelversie)+' · broncommit '+esc(graph.broncommit)+' · '+graphSources.size+' van '+Object.keys(graph.bronnen).length+' bronbestanden exact herkend.</p><div class="card body"><table class="source-table"><thead><tr><th>Bron</th><th>Versie</th><th>Bestand</th></tr></thead><tbody>'+sources.map(s=>'<tr><td>'+esc(s.label)+'</td><td>'+esc(s.data.versie||"—")+'</td><td>'+esc(s.path)+'</td></tr>').join("")+'</tbody></table></div>';
 }
 function home(){
  if(graph){graphHome();return;}
@@ -248,6 +343,7 @@ function home(){
 function display(){
  sidebar.querySelectorAll(".nav").forEach(e=>e.classList.toggle("active",!query&&e.dataset.section===selected));
  if(!query&&selected==="home"){home();return;}
+ if(!query&&selected==="mermaid"&&graph){diagramPage();return;}
  const s=sections.find(x=>x.sid===selected), terms=query.toLocaleLowerCase("nl").trim().split(/\s+/).filter(Boolean);
  const groups=query?sections.map(x=>({s:x,entries:x.entries.filter(r=>terms.every(t=>r.search.includes(t)))})).filter(x=>x.entries.length):s?[{s,entries:s.entries}]:[];
  const total=groups.reduce((n,g)=>n+g.entries.length,0);
