@@ -3,8 +3,8 @@
 Interactieve gegevensmodellen voor het sociaal domein.
 
 - [Bestaande modelviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/)
-- [Planregistratie — compacte Planviewer, beoordelingsversie](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact.html) (logisch ontwerp 0.81.0, conceptueel ontwerp 6.20.0; selectieve leesroute vanuit Plan en Evaluatie met integrale begrippenlijst in volzinnen en de ontwerpbesluiten bij de opgenomen begrippen en relaties)
-- [Logisch ontwerp — interactieve leesinterface](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/logische-interface.html) (logisch ontwerp 0.81.0, conceptueel ontwerp 6.20.0)
+- [Planregistratie — compacte Planviewer, beoordelingsversie](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact.html) (logisch ontwerp 0.82.0, conceptueel ontwerp 6.21.0; selectieve leesroute vanuit Plan en Evaluatie met integrale begrippenlijst in volzinnen, het integrale object- en attribuutoverzicht en de ontwerpbesluiten bij de opgenomen begrippen en relaties)
+- [Logisch ontwerp — interactieve leesinterface](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/logische-interface.html) (logisch ontwerp 0.82.0, conceptueel ontwerp 6.21.0)
 - [Evaluatie — interactieve proefprojectie](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/evaluatieviewer.html) (metamodel 0.37.0; aparte leesweergave)
 
 De Evaluatieviewer toont de modelinhoud, verbindingen, kwalificaties, herleidbare broninhoud en afzonderlijke proefinformatie. Het betreft een afgebakende projectieproef, geen tweede gezaghebbend ontwerp.
