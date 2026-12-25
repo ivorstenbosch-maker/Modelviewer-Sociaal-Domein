@@ -3,7 +3,7 @@
 Interactieve gegevensmodellen voor het sociaal domein.
 
 - [Bestaande modelviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/)
-- [Planregistratie — compacte Planviewer, beoordelingsversie](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact.html) (logisch ontwerp 0.80.0, conceptueel ontwerp 6.19.0; selectieve leesroute vanuit Plan en Evaluatie met integrale begrippenlijst)
+- [Planregistratie — compacte Planviewer, beoordelingsversie](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact.html) (logisch ontwerp 0.80.0, conceptueel ontwerp 6.19.0; selectieve leesroute vanuit Plan en Evaluatie met integrale begrippenlijst en de ontwerpbesluiten bij de opgenomen begrippen en relaties)
 - [Logisch ontwerp — interactieve leesinterface](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/logische-interface.html) (logisch ontwerp 0.80.0, conceptueel ontwerp 6.19.0)
 - [Evaluatie — interactieve proefprojectie](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/evaluatieviewer.html) (metamodel 0.37.0; aparte leesweergave)
 
