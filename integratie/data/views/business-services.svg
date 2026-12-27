@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1205" height="885" viewBox="0 0 1205 885" role="img"><title>Business Service View</title><desc>De realiserende processen en hun dienstverlening voor de inwoner; per dienst een leesbare selectie.</desc>
+<defs><marker id="open" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6 1 11" fill="none" stroke="#435268" stroke-width="1.5"/></marker><marker id="solid" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6 1 11z" fill="#435268"/></marker><marker id="triangle" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7 1 13z" fill="#fff" stroke="#435268" stroke-width="1.4"/></marker><marker id="diamond" markerWidth="17" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 6L8 1 15 6 8 11z" fill="#fff" stroke="#435268" stroke-width="1.4"/></marker><marker id="diamond-filled" markerWidth="17" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 6L8 1 15 6 8 11z" fill="#435268"/></marker><marker id="dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#435268"/></marker></defs>
+<rect width="1205" height="885" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#17283c">
+<text x="30" y="38" font-size="24" font-weight="bold">Business Service View</text>
+<text x="30" y="64" font-size="12.5" fill="#526478">De realiserende processen en hun dienstverlening voor de inwoner; per dienst een leesbare selectie.</text>
+<text x="26" y="106" font-size="15" font-weight="bold" fill="#33465c">Processen</text>
+<text x="270" y="106" font-size="15" font-weight="bold" fill="#33465c">Diensten</text>
+<text x="532" y="106" font-size="15" font-weight="bold" fill="#33465c">Ontvanger</text>
+<text x="716" y="106" font-size="15" font-weight="bold" fill="#33465c">Diensten</text>
+<text x="974" y="106" font-size="15" font-weight="bold" fill="#33465c">Processen</text>
+<g><title>Serving: Dienst voor inwoner/deelnemer</title><path d="M488.0 209.0 L530.0 209.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M229.0 166.5 L267.0 175.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M229.0 251.5 L267.0 243.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Serving: Dienst voor inwoner/deelnemer</title><path d="M488.0 397.0 L530.0 397.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M229.0 354.5 L267.0 363.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M229.0 439.5 L267.0 431.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Serving: Dienst voor inwoner/deelnemer</title><path d="M488.0 585.0 L530.0 585.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M229.0 542.5 L267.0 551.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M229.0 627.5 L267.0 619.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Serving: Dienst voor inwoner/deelnemer</title><path d="M488.0 740.0 L530.0 740.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M229.0 739.5 L267.0 739.5" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Serving: Dienst voor inwoner/deelnemer</title><path d="M709.0 209.0 L667.0 209.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M972.0 208.5 L930.0 208.5" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Serving: Dienst voor inwoner/deelnemer</title><path d="M709.0 397.0 L667.0 397.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M972.0 396.5 L930.0 396.5" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Serving: Dienst voor inwoner/deelnemer</title><path d="M709.0 585.0 L667.0 585.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M972.0 584.5 L930.0 584.5" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Serving: Dienst voor inwoner/deelnemer</title><path d="M709.0 740.0 L667.0 740.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Realization: Realiserend proces volgens servicemapping</title><path d="M972.0 739.5 L930.0 739.5" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>BS-01 | Toegang en vraagverheldering | Inwoner/verwijzer: passende opvolging en begrip | BR-03, BR-04/05 voor verdieping | BP-01, BP-02 | alle F010/F020</title>
+<rect x="267" y="163" width="221" height="92" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="277" y="180" font-size="11.0" font-weight="bold" fill="#536176">BS-01 · Business Service</text>
+<g transform="translate(459 170)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="20" height="10" rx="5"/></g>
+<text x="377.5" y="217.0" text-anchor="middle" font-size="15" font-weight="500">Toegang en</text>
+<text x="377.5" y="235.0" text-anchor="middle" font-size="15" font-weight="500">vraagverheldering</text>
+</g>
+<g><title>BR-01 | Inwoner/deelnemer | Doelen, behoeften, deelname, informatie en terugkoppeling</title>
+<rect x="530" y="168" width="137" height="82" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="540" y="184" font-size="10.5" font-weight="bold" fill="#536176">BR-01</text>
+<text x="540" y="197" font-size="9" fill="#536176">Business Role</text>
+<g transform="translate(638 175)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10a5 5 0 0 1 0 10H3a5 5 0 0 0 0-10Z"/></g>
+<text x="598.5" y="222.0" text-anchor="middle" font-size="15" font-weight="500">Inwoner/</text>
+<text x="598.5" y="240.0" text-anchor="middle" font-size="15" font-weight="500">deelnemer</text>
+</g>
+<g><title>BP-01 | Instroom duiden en toewijzen | Opvolgingsverantwoordelijkheid of gemotiveerde verwijzing | BR-03/08 | alle F010</title>
+<rect x="26" y="128" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="36" y="145" font-size="11.0" font-weight="bold" fill="#536176">BP-01 · Business Process</text>
+<g transform="translate(200 135)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="127.5" y="174.5" text-anchor="middle" font-size="15" font-weight="500">Instroom duiden en</text>
+<text x="127.5" y="192.5" text-anchor="middle" font-size="15" font-weight="500">toewijzen</text>
+</g>
+<g><title>BP-02 | Relevante situatie inventariseren | Voldoende algemeen beeld uit hergebruik en zo nodig brede intake | BR-04/05, BR-01 | alle F020</title>
+<rect x="26" y="213" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="36" y="230" font-size="11.0" font-weight="bold" fill="#536176">BP-02 · Business Process</text>
+<g transform="translate(200 220)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="127.5" y="259.5" text-anchor="middle" font-size="15" font-weight="500">Relevante situatie</text>
+<text x="127.5" y="277.5" text-anchor="middle" font-size="15" font-weight="500">inventariseren</text>
+</g>
+<g><title>BS-02 | Inzicht in situatie en mogelijkheden | Inwoner/coach: actueel onderbouwd perspectief | BR-04/05 | BP-02, BP-03 | alle F020/F050</title>
+<rect x="267" y="351" width="221" height="92" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="277" y="368" font-size="11.0" font-weight="bold" fill="#536176">BS-02 · Business Service</text>
+<g transform="translate(459 358)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="20" height="10" rx="5"/></g>
+<text x="377.5" y="405.0" text-anchor="middle" font-size="15" font-weight="500">Inzicht in situatie en</text>
+<text x="377.5" y="423.0" text-anchor="middle" font-size="15" font-weight="500">mogelijkheden</text>
+</g>
+<g><title>BR-01 | Inwoner/deelnemer | Doelen, behoeften, deelname, informatie en terugkoppeling</title>
+<rect x="530" y="356" width="137" height="82" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="540" y="372" font-size="10.5" font-weight="bold" fill="#536176">BR-01</text>
+<text x="540" y="385" font-size="9" fill="#536176">Business Role</text>
+<g transform="translate(638 363)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10a5 5 0 0 1 0 10H3a5 5 0 0 0 0-10Z"/></g>
+<text x="598.5" y="410.0" text-anchor="middle" font-size="15" font-weight="500">Inwoner/</text>
+<text x="598.5" y="428.0" text-anchor="middle" font-size="15" font-weight="500">deelnemer</text>
+</g>
+<g><title>BP-02 | Relevante situatie inventariseren | Voldoende algemeen beeld uit hergebruik en zo nodig brede intake | BR-04/05, BR-01 | alle F020</title>
+<rect x="26" y="316" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="36" y="333" font-size="11.0" font-weight="bold" fill="#536176">BP-02 · Business Process</text>
+<g transform="translate(200 323)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="127.5" y="362.5" text-anchor="middle" font-size="15" font-weight="500">Relevante situatie</text>
+<text x="127.5" y="380.5" text-anchor="middle" font-size="15" font-weight="500">inventariseren</text>
+</g>
+<g><title>BP-03 | Domeinperspectief bepalen | Werk- en/of inburgeringsprofiel met relevante onderbouwing | BR-04/05, BR-01 | alle F020/F050</title>
+<rect x="26" y="401" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="36" y="418" font-size="11.0" font-weight="bold" fill="#536176">BP-03 · Business Process</text>
+<g transform="translate(200 408)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="127.5" y="447.5" text-anchor="middle" font-size="15" font-weight="500">Domeinperspectief</text>
+<text x="127.5" y="465.5" text-anchor="middle" font-size="15" font-weight="500">bepalen</text>
+</g>
+<g><title>BS-03 | Doelen en ondersteuning afspreken | Inwoner/coach: begrijpelijk doel, plan en route | BR-04/05 | BP-04, BP-06 | alle F030/F050</title>
+<rect x="267" y="539" width="221" height="92" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="277" y="556" font-size="11.0" font-weight="bold" fill="#536176">BS-03 · Business Service</text>
+<g transform="translate(459 546)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="20" height="10" rx="5"/></g>
+<text x="377.5" y="593.0" text-anchor="middle" font-size="15" font-weight="500">Doelen en ondersteuning</text>
+<text x="377.5" y="611.0" text-anchor="middle" font-size="15" font-weight="500">afspreken</text>
+</g>
+<g><title>BR-01 | Inwoner/deelnemer | Doelen, behoeften, deelname, informatie en terugkoppeling</title>
+<rect x="530" y="544" width="137" height="82" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="540" y="560" font-size="10.5" font-weight="bold" fill="#536176">BR-01</text>
+<text x="540" y="573" font-size="9" fill="#536176">Business Role</text>
+<g transform="translate(638 551)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10a5 5 0 0 1 0 10H3a5 5 0 0 0 0-10Z"/></g>
+<text x="598.5" y="598.0" text-anchor="middle" font-size="15" font-weight="500">Inwoner/</text>
+<text x="598.5" y="616.0" text-anchor="middle" font-size="15" font-weight="500">deelnemer</text>
+</g>
+<g><title>BP-04 | Route en plan afspreken | Doelen, route, aanbodbehoefte, afspraken en voorwaarden | BR-04/05, BR-01 | alle F030/F050</title>
+<rect x="26" y="504" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="36" y="521" font-size="11.0" font-weight="bold" fill="#536176">BP-04 · Business Process</text>
+<g transform="translate(200 511)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="127.5" y="550.5" text-anchor="middle" font-size="15" font-weight="500">Route en plan</text>
+<text x="127.5" y="568.5" text-anchor="middle" font-size="15" font-weight="500">afspreken</text>
+</g>
+<g><title>BP-06 | Evalueren en bijstellen | Beoordeling van resultaat, actueel profiel/plan of vervolg | BR-04/05, BR-01 | alle F050</title>
+<rect x="26" y="589" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="36" y="606" font-size="11.0" font-weight="bold" fill="#536176">BP-06 · Business Process</text>
+<g transform="translate(200 596)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="127.5" y="635.5" text-anchor="middle" font-size="15" font-weight="500">Evalueren en</text>
+<text x="127.5" y="653.5" text-anchor="middle" font-size="15" font-weight="500">bijstellen</text>
+</g>
+<g><title>BS-04 | Aanbod en begeleiding | Inwoner: passende inzet en opvolging | BR-04/05/07, taakgebonden | BP-05; BP-W01/BP-I01 in context | alle F040</title>
+<rect x="267" y="694" width="221" height="92" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="277" y="711" font-size="11.0" font-weight="bold" fill="#536176">BS-04 · Business Service</text>
+<g transform="translate(459 701)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="20" height="10" rx="5"/></g>
+<text x="377.5" y="757.0" text-anchor="middle" font-size="15" font-weight="500">Aanbod en begeleiding</text>
+</g>
+<g><title>BR-01 | Inwoner/deelnemer | Doelen, behoeften, deelname, informatie en terugkoppeling</title>
+<rect x="530" y="699" width="137" height="82" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="540" y="715" font-size="10.5" font-weight="bold" fill="#536176">BR-01</text>
+<text x="540" y="728" font-size="9" fill="#536176">Business Role</text>
+<g transform="translate(638 706)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10a5 5 0 0 1 0 10H3a5 5 0 0 0 0-10Z"/></g>
+<text x="598.5" y="753.0" text-anchor="middle" font-size="15" font-weight="500">Inwoner/</text>
+<text x="598.5" y="771.0" text-anchor="middle" font-size="15" font-weight="500">deelnemer</text>
+</g>
+<g><title>BP-05 | Aanbod inzetten en begeleiden | Passende aanmelding, uitvoering, relevante voortgang en resultaat | BR-04/05/07 | alle F040</title>
+<rect x="26" y="701" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="36" y="718" font-size="11.0" font-weight="bold" fill="#536176">BP-05 · Business Process</text>
+<g transform="translate(200 708)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="127.5" y="747.5" text-anchor="middle" font-size="15" font-weight="500">Aanbod inzetten en</text>
+<text x="127.5" y="765.5" text-anchor="middle" font-size="15" font-weight="500">begeleiden</text>
+</g>
+<g><title>BS-05 | Voortgang en bijsturing | Inwoner/coach: voortgang en gemotiveerde vervolgstap | BR-04/05 | BP-06 | alle F050</title>
+<rect x="709" y="163" width="221" height="92" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="719" y="180" font-size="11.0" font-weight="bold" fill="#536176">BS-05 · Business Service</text>
+<g transform="translate(901 170)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="20" height="10" rx="5"/></g>
+<text x="819.5" y="226.0" text-anchor="middle" font-size="15" font-weight="500">Voortgang en bijsturing</text>
+</g>
+<g><title>BP-06 | Evalueren en bijstellen | Beoordeling van resultaat, actueel profiel/plan of vervolg | BR-04/05, BR-01 | alle F050</title>
+<rect x="972" y="170" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="982" y="187" font-size="11.0" font-weight="bold" fill="#536176">BP-06 · Business Process</text>
+<g transform="translate(1146 177)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="1073.5" y="216.5" text-anchor="middle" font-size="15" font-weight="500">Evalueren en</text>
+<text x="1073.5" y="234.5" text-anchor="middle" font-size="15" font-weight="500">bijstellen</text>
+</g>
+<g><title>BS-06 | Domeingebonden besluitvorming | Inwoner/bevoegde rol: formeel duidelijk besluit en status, indien nodig | BR-06 (mandaat open) | BP-07 | F030/F050 waar toepasselijk; andere momenten volgens proces</title>
+<rect x="709" y="351" width="221" height="92" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="719" y="368" font-size="11.0" font-weight="bold" fill="#536176">BS-06 · Business Service</text>
+<g transform="translate(901 358)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="20" height="10" rx="5"/></g>
+<text x="819.5" y="405.0" text-anchor="middle" font-size="15" font-weight="500">Domeingebonden</text>
+<text x="819.5" y="423.0" text-anchor="middle" font-size="15" font-weight="500">besluitvorming</text>
+</g>
+<g><title>BP-07 | Formeel besluit beoordelen/vaststellen | Gemotiveerde besluituitkomst, status en wijziging waar vereist | BR-06; coach bereidt voor, mandaat toetsen | F030/F050 of afzonderlijke gebeurtenis</title>
+<rect x="972" y="358" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="982" y="375" font-size="11.0" font-weight="bold" fill="#536176">BP-07 · Business Process</text>
+<g transform="translate(1146 365)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="1073.5" y="404.5" text-anchor="middle" font-size="13" font-weight="500">Formeel besluit</text>
+<text x="1073.5" y="420.5" text-anchor="middle" font-size="13" font-weight="500">beoordelen/ vaststellen</text>
+</g>
+<g><title>BS-07 | Overdracht, nazorg en afronding | Inwoner en ontvanger: continuïteit en duidelijk vervolg | BR-04/05/08/09, taakgebonden | BP-08 | alle F060</title>
+<rect x="709" y="539" width="221" height="92" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="719" y="556" font-size="11.0" font-weight="bold" fill="#536176">BS-07 · Business Service</text>
+<g transform="translate(901 546)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="20" height="10" rx="5"/></g>
+<text x="819.5" y="593.0" text-anchor="middle" font-size="15" font-weight="500">Overdracht, nazorg en</text>
+<text x="819.5" y="611.0" text-anchor="middle" font-size="15" font-weight="500">afronding</text>
+</g>
+<g><title>BP-08 | Overdragen, nazorg borgen en afronden | Vervolgverantwoordelijkheid, beoordeelde afsluitcondities | BR-04/05/08/09 | alle F060</title>
+<rect x="972" y="546" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="982" y="563" font-size="11.0" font-weight="bold" fill="#536176">BP-08 · Business Process</text>
+<g transform="translate(1146 553)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="1073.5" y="592.5" text-anchor="middle" font-size="15" font-weight="500">Overdragen, nazorg</text>
+<text x="1073.5" y="610.5" text-anchor="middle" font-size="15" font-weight="500">borgen en afronden</text>
+</g>
+<g><title>BS-08 | Samenhangende ondersteuning | Inwoner met meerdere opgaven: afgestemde doelen, aanbod en vervolg, binnen taken | BCOL-01 met BR-04/05 (regie te bevestigen) | BP-09 | VS-001 F030–F060, koppelt Werk/Inburgering</title>
+<rect x="709" y="694" width="221" height="92" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="719" y="711" font-size="11.0" font-weight="bold" fill="#536176">BS-08 · Business Service</text>
+<g transform="translate(901 701)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="20" height="10" rx="5"/></g>
+<text x="819.5" y="748.0" text-anchor="middle" font-size="15" font-weight="500">Samenhangende</text>
+<text x="819.5" y="766.0" text-anchor="middle" font-size="15" font-weight="500">ondersteuning</text>
+</g>
+<g><title>BP-09 | Domeinondersteuning afstemmen | Afgestemde parallelle doelen en vervolgafspraken | BCOL-01 (BR-04 én BR-05) | VS-001 F030–F060</title>
+<rect x="972" y="701" width="203" height="77" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="982" y="718" font-size="11.0" font-weight="bold" fill="#536176">BP-09 · Business Process</text>
+<g transform="translate(1146 708)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="1073.5" y="747.5" text-anchor="middle" font-size="15" font-weight="500">Domeinondersteuning</text>
+<text x="1073.5" y="765.5" text-anchor="middle" font-size="15" font-weight="500">afstemmen</text>
+</g>
+<path d="M30 805 H1175" stroke="#d4dce4"/>
+<text x="30" y="821" font-size="12" font-weight="bold">Relaties</text>
+<path d="M35 845 H68" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/><text x="76" y="849" font-size="11.5">Realization · realiseert</text>
+<path d="M416 845 H449" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/><text x="457" y="849" font-size="11.5">Serving · ondersteunt/bedient</text>
+</g></svg>

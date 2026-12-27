@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1308" viewBox="0 0 1080 1308" role="img"><title>Passende participatie en werk realiseren</title><desc>Concept · waardeopbouw, geen verplichte procesvolgorde. Dezelfde capability kan meerdere fasen ondersteunen.</desc>
+<defs><marker id="open" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6 1 11" fill="none" stroke="#435268" stroke-width="1.5"/></marker><marker id="solid" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6 1 11z" fill="#435268"/></marker><marker id="triangle" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7 1 13z" fill="#fff" stroke="#435268" stroke-width="1.4"/></marker><marker id="diamond" markerWidth="17" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 6L8 1 15 6 8 11z" fill="#fff" stroke="#435268" stroke-width="1.4"/></marker><marker id="diamond-filled" markerWidth="17" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 6L8 1 15 6 8 11z" fill="#435268"/></marker><marker id="dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#435268"/></marker></defs>
+<rect width="1080" height="1308" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#17283c">
+<text x="30" y="38" font-size="24" font-weight="bold">Passende participatie en werk realiseren</text>
+<text x="30" y="64" font-size="12.5" fill="#526478">Concept · waardeopbouw, geen verplichte procesvolgorde. Dezelfde capability kan meerdere fasen ondersteunen.</text>
+<text x="30" y="236" font-size="15" font-weight="bold" fill="#33465c">Ondersteunende capabilities</text>
+<text x="410" y="236" font-size="15" font-weight="bold" fill="#33465c">Waardestroomfasen</text>
+<text x="760" y="236" font-size="15" font-weight="bold" fill="#33465c">Ondersteunende capabilities</text>
+<g><title>Realization: Beoogde uitkomst</title><path d="M395.0 152.0 L520.0 152.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 291.0 L405.0 300.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M760.0 330.0 L660.0 330.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 370.0 L405.0 360.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Triggering: Indicatieve waardeopbouw, geen verplichte workflow</title><path d="M532.5 372.0 L532.5 431.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#solid)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 473.0 L405.0 473.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M760.0 473.0 L660.0 473.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Triggering: Indicatieve waardeopbouw, geen verplichte workflow</title><path d="M532.5 515.0 L532.5 573.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#solid)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 576.0 L405.0 585.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M760.0 615.0 L660.0 615.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 655.0 L405.0 645.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Triggering: Indicatieve waardeopbouw, geen verplichte workflow</title><path d="M532.5 657.0 L532.5 746.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#solid)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 749.0 L405.0 758.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M760.0 788.0 L660.0 788.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 828.0 L405.0 818.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Triggering: Indicatieve waardeopbouw, geen verplichte workflow</title><path d="M532.5 830.0 L532.5 919.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#solid)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 922.0 L405.0 931.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M760.0 922.0 L660.0 931.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 1001.0 L405.0 991.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M760.0 1001.0 L660.0 991.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Triggering: Indicatieve waardeopbouw, geen verplichte workflow</title><path d="M532.5 1003.0 L532.5 1092.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#solid)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 1095.0 L405.0 1104.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M760.0 1134.0 L660.0 1134.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>Serving: Ondersteunend vermogen</title><path d="M320.0 1174.0 L405.0 1164.0" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/></g>
+<g><title>VS-002 | Passende participatie en werk realiseren | Een passend participatieperspectief vanuit de individuele situatie, met begeleiding naar werk waar passend en ondersteuning bij het behoud ervan.</title>
+<rect x="30" y="105" width="365" height="94" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="122" font-size="11.0" font-weight="bold" fill="#536176">VS-002 · Value Stream</text>
+<g transform="translate(366 112)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h10l9 8-9 8H2l8-8z"/></g>
+<text x="212.5" y="169.0" text-anchor="middle" font-size="15" font-weight="500">Passende participatie en werk realiseren</text>
+</g>
+<g><title>SD-O-002 | passend participatiedoel gerealiseerd of herijkt en verantwoord vervolg geborgd; betaald werk is één mogelijke uitkomst, niet de enige. | passend participatiedoel gerealiseerd of herijkt en verantwoord vervolg geborgd; betaald werk is één mogelijke uitkomst, niet de enige.</title>
+<polygon points="529,105 1011,105 1020,114 1020,190 1011,199 529,199 520,190 520,114" fill="#e4d7f0" stroke="#7d7054" stroke-width="1.3"/>
+<text x="530" y="122" font-size="11.0" font-weight="bold" fill="#536176">SD-O-002 · Outcome</text>
+<g transform="translate(991 112)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 5 5L19 3"/></g>
+<text x="770.0" y="151.0" text-anchor="middle" font-size="15" font-weight="500">passend participatiedoel gerealiseerd of herijkt en</text>
+<text x="770.0" y="169.0" text-anchor="middle" font-size="15" font-weight="500">verantwoord vervolg geborgd; betaald werk is één</text>
+<text x="770.0" y="187.0" text-anchor="middle" font-size="15" font-weight="500">mogelijke uitkomst, niet de enige.</text>
+</g>
+<g><title>VS-002-F010 | Werkhulp verkrijgen | Instroomsignaal duiden en passend team/coach of VVZ-opvolging bepalen. | Inwoner, verwijzer/UWV, triage | Aanvraag, overdracht of voorzieningssignaal | Passende route naar verantwoordelijkheid of gemotiveerde verwijzing | Inwoner wordt niet tussen ingangen verloren</title>
+<rect x="405" y="288" width="255" height="84" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="415" y="305" font-size="11.0" font-weight="bold" fill="#536176">VS-002-F010 · Value Stream</text>
+<g transform="translate(631 295)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h10l9 8-9 8H2l8-8z"/></g>
+<text x="532.5" y="347.0" text-anchor="middle" font-size="15" font-weight="500">Werkhulp verkrijgen</text>
+</g>
+<g><title>ICRM-BC-002 | Publieke diensten vindbaar maken | Passende toegang en verwijzing</title>
+<rect x="30" y="256" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="273" font-size="11.0" font-weight="bold" fill="#536176">ICRM-BC-002 · Capability</text>
+<g transform="translate(291 263)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="299.0" text-anchor="middle" font-size="15" font-weight="500">Publieke diensten vindbaar</text>
+<text x="175.0" y="317.0" text-anchor="middle" font-size="15" font-weight="500">maken</text>
+</g>
+<g><title>ICRM-BC-003 | Klantrelaties onderhouden | Klantrelaties onderhouden: continuïteit van contact en opvolging; fit: onbekend</title>
+<rect x="760" y="295" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="770" y="312" font-size="11.0" font-weight="bold" fill="#536176">ICRM-BC-003 · Capability</text>
+<g transform="translate(1021 302)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="905.0" y="347.0" text-anchor="middle" font-size="15" font-weight="500">Klantrelaties onderhouden</text>
+</g>
+<g><title>SD-C01 | Dienstverleningsingangen en triage beheren | Een hulpvraag/signaal krijgt passende opvolging over ingangen heen; onderscheid van capaciteitsverdeling. | BC-002/003/011 (related) | VS-001/002/003 F010; BP-01</title>
+<rect x="30" y="335" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="352" font-size="11.0" font-weight="bold" fill="#536176">SD-C01 · Capability</text>
+<g transform="translate(291 342)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="378.0" text-anchor="middle" font-size="15" font-weight="500">Dienstverleningsingangen en</text>
+<text x="175.0" y="396.0" text-anchor="middle" font-size="15" font-weight="500">triage beheren</text>
+</g>
+<g><title>VS-002-F020 | Arbeidsperspectief begrijpen | Relevante aanvraaggegevens, situatie, werkervaring, opleiding, belastbaarheid, vaardigheden en belemmeringen met inwoner duiden. | Inwoner, werkcoach | Verantwoordelijkheid belegd, informatiebehoefte bekend | Werkprofiel en zo nodig algemeen beeld voldoende voor routeafweging; open punten zichtbaar | Passende kansen en belemmeringen zijn in beeld</title>
+<rect x="405" y="431" width="255" height="84" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="415" y="448" font-size="11.0" font-weight="bold" fill="#536176">VS-002-F020 · Value Stream</text>
+<g transform="translate(631 438)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h10l9 8-9 8H2l8-8z"/></g>
+<text x="532.5" y="481.0" text-anchor="middle" font-size="15" font-weight="500">Arbeidsperspectief</text>
+<text x="532.5" y="499.0" text-anchor="middle" font-size="15" font-weight="500">begrijpen</text>
+</g>
+<g><title>ICRM-BC-001 | Dienstbehoeften vaststellen | Dienstbehoeften vaststellen: onderbouwde inwonerbehoeften; fit: onbekend</title>
+<rect x="30" y="438" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="455" font-size="11.0" font-weight="bold" fill="#536176">ICRM-BC-001 · Capability</text>
+<g transform="translate(291 445)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="490.0" text-anchor="middle" font-size="15" font-weight="500">Dienstbehoeften vaststellen</text>
+</g>
+<g><title>SD-C02 | Persoonlijke situatie en ontwikkelperspectief beoordelen | Voldoende actueel, onderbouwd algemeen en domeinspecifiek beeld; geen profielalgoritme. | BC-001 (related) | Alle F020/F050; BP-02/03/06</title>
+<rect x="760" y="438" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="770" y="455" font-size="11.0" font-weight="bold" fill="#536176">SD-C02 · Capability</text>
+<g transform="translate(1021 445)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="905.0" y="481.0" text-anchor="middle" font-size="15" font-weight="500">Persoonlijke situatie en</text>
+<text x="905.0" y="499.0" text-anchor="middle" font-size="15" font-weight="500">ontwikkelperspectief beoordelen</text>
+</g>
+<g><title>VS-002-F030 | Participatieroute afspreken | Passend doel en ontwikkelstappen bepalen: matching, UW-ontwikkelbaan/praktijkroute, werkfit, maatschappelijke activering/stabilisatie. | Inwoner, werkcoach, waar nodig partner | Onderbouwd perspectief | Participatiedoel, route, plan en benodigde voorwaarden/afspraken herkenbaar | Inwoner kent een haalbaar doel en vervolg</title>
+<rect x="405" y="573" width="255" height="84" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="415" y="590" font-size="11.0" font-weight="bold" fill="#536176">VS-002-F030 · Value Stream</text>
+<g transform="translate(631 580)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h10l9 8-9 8H2l8-8z"/></g>
+<text x="532.5" y="632.0" text-anchor="middle" font-size="15" font-weight="500">Participatieroute afspreken</text>
+</g>
+<g><title>SD-C03 | Individuele ondersteuning plannen | Doelen, route, afspraken en verantwoordelijke vervolgacties samenhangend bepalen. | BC-001/003 (related) | Alle F030/F050; BP-04/06</title>
+<rect x="30" y="541" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="558" font-size="11.0" font-weight="bold" fill="#536176">SD-C03 · Capability</text>
+<g transform="translate(291 548)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="584.0" text-anchor="middle" font-size="15" font-weight="500">Individuele ondersteuning</text>
+<text x="175.0" y="602.0" text-anchor="middle" font-size="15" font-weight="500">plannen</text>
+</g>
+<g><title>SD-C04 | Domeingebonden besluiten nemen en beheren | Bevoegde beoordeling, uitlegbare besluituitkomst, wijziging en formele status; onderscheid van plan. | BC-014, PUB-003 (related; alleen toepasselijke zaken) | Alle F030/F050 waar nodig; BP-07</title>
+<rect x="760" y="580" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="770" y="597" font-size="11.0" font-weight="bold" fill="#536176">SD-C04 · Capability</text>
+<g transform="translate(1021 587)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="905.0" y="623.0" text-anchor="middle" font-size="15" font-weight="500">Domeingebonden besluiten nemen</text>
+<text x="905.0" y="641.0" text-anchor="middle" font-size="15" font-weight="500">en beheren</text>
+</g>
+<g><title>SD-C09 | Ontwikkeling en participatie naar vermogen ondersteunen | Werk-/participatiedoelen, kansen, instrumenten en duurzaam vervolg op passende wijze organiseren. | BC-001/003 (related) | VS-002 F030–F060; BP-W01</title>
+<rect x="30" y="620" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="637" font-size="11.0" font-weight="bold" fill="#536176">SD-C09 · Capability</text>
+<g transform="translate(291 627)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="663.0" text-anchor="middle" font-size="15" font-weight="500">Ontwikkeling en participatie</text>
+<text x="175.0" y="681.0" text-anchor="middle" font-size="15" font-weight="500">naar vermogen ondersteunen</text>
+</g>
+<g><title>VS-002-F040 | Participatie realiseren | Aanbod, activiteiten en instrumenten organiseren, aanmelden, begeleiden; resultaten en plaatsing waar van toepassing zichtbaar maken. | Inwoner, werkcoach, UW, aanbieder, werkgever | Route en relevante afspraken/voorwaarden bepaald | Aanbod gestart of knelpunt opgevolgd; resultaten beschikbaar voor evaluatie | Inwoner ontwikkelt mogelijkheden, participeert of vindt werk</title>
+<rect x="405" y="746" width="255" height="84" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="415" y="763" font-size="11.0" font-weight="bold" fill="#536176">VS-002-F040 · Value Stream</text>
+<g transform="translate(631 753)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h10l9 8-9 8H2l8-8z"/></g>
+<text x="532.5" y="805.0" text-anchor="middle" font-size="15" font-weight="500">Participatie realiseren</text>
+</g>
+<g><title>ICRM-BC-003 | Klantrelaties onderhouden | Klantrelaties onderhouden: continuïteit van contact en opvolging; fit: onbekend</title>
+<rect x="30" y="714" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="731" font-size="11.0" font-weight="bold" fill="#536176">ICRM-BC-003 · Capability</text>
+<g transform="translate(291 721)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="766.0" text-anchor="middle" font-size="15" font-weight="500">Klantrelaties onderhouden</text>
+</g>
+<g><title>SD-C05 | Passend aanbod en instrumenten organiseren | Benodigd aanbod selecteren, afstemmen, deelname en resultaat opvolgen; geen leverancierskeuze. | BC-003 (related) | Alle F040; BP-05</title>
+<rect x="760" y="753" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="770" y="770" font-size="11.0" font-weight="bold" fill="#536176">SD-C05 · Capability</text>
+<g transform="translate(1021 760)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="905.0" y="796.0" text-anchor="middle" font-size="15" font-weight="500">Passend aanbod en instrumenten</text>
+<text x="905.0" y="814.0" text-anchor="middle" font-size="15" font-weight="500">organiseren</text>
+</g>
+<g><title>SD-C09 | Ontwikkeling en participatie naar vermogen ondersteunen | Werk-/participatiedoelen, kansen, instrumenten en duurzaam vervolg op passende wijze organiseren. | BC-001/003 (related) | VS-002 F030–F060; BP-W01</title>
+<rect x="30" y="793" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="810" font-size="11.0" font-weight="bold" fill="#536176">SD-C09 · Capability</text>
+<g transform="translate(291 800)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="836.0" text-anchor="middle" font-size="15" font-weight="500">Ontwikkeling en participatie</text>
+<text x="175.0" y="854.0" text-anchor="middle" font-size="15" font-weight="500">naar vermogen ondersteunen</text>
+</g>
+<g><title>VS-002-F050 | Arbeidsperspectief herijken | Voortgang, plaatsing, belemmeringen en doelbereik evalueren en naar behoefte profiel, route en plan bijstellen. | Inwoner, werkcoach, aanbieder/werkgever | Signaal, evaluatiemoment of resultaat | Beoordeling en aangepast of bevestigd vervolg | Ondersteuning blijft passend bij de actuele situatie</title>
+<rect x="405" y="919" width="255" height="84" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="415" y="936" font-size="11.0" font-weight="bold" fill="#536176">VS-002-F050 · Value Stream</text>
+<g transform="translate(631 926)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h10l9 8-9 8H2l8-8z"/></g>
+<text x="532.5" y="978.0" text-anchor="middle" font-size="15" font-weight="500">Arbeidsperspectief herijken</text>
+</g>
+<g><title>SD-C02 | Persoonlijke situatie en ontwikkelperspectief beoordelen | Voldoende actueel, onderbouwd algemeen en domeinspecifiek beeld; geen profielalgoritme. | BC-001 (related) | Alle F020/F050; BP-02/03/06</title>
+<rect x="30" y="887" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="904" font-size="11.0" font-weight="bold" fill="#536176">SD-C02 · Capability</text>
+<g transform="translate(291 894)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="930.0" text-anchor="middle" font-size="15" font-weight="500">Persoonlijke situatie en</text>
+<text x="175.0" y="948.0" text-anchor="middle" font-size="15" font-weight="500">ontwikkelperspectief beoordelen</text>
+</g>
+<g><title>SD-C03 | Individuele ondersteuning plannen | Doelen, route, afspraken en verantwoordelijke vervolgacties samenhangend bepalen. | BC-001/003 (related) | Alle F030/F050; BP-04/06</title>
+<rect x="760" y="887" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="770" y="904" font-size="11.0" font-weight="bold" fill="#536176">SD-C03 · Capability</text>
+<g transform="translate(1021 894)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="905.0" y="930.0" text-anchor="middle" font-size="15" font-weight="500">Individuele ondersteuning</text>
+<text x="905.0" y="948.0" text-anchor="middle" font-size="15" font-weight="500">plannen</text>
+</g>
+<g><title>SD-C06 | Individuele voortgang beoordelen en bijsturen | Doelbereik en belemmeringen beoordelen en vervolgkeuze maken; niet BC-005, dat de dienstkwaliteit op organisatieniveau betreft. | BC-001/003 (related) | Alle F050; BP-06</title>
+<rect x="30" y="966" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="983" font-size="11.0" font-weight="bold" fill="#536176">SD-C06 · Capability</text>
+<g transform="translate(291 973)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="1009.0" text-anchor="middle" font-size="15" font-weight="500">Individuele voortgang</text>
+<text x="175.0" y="1027.0" text-anchor="middle" font-size="15" font-weight="500">beoordelen en bijsturen</text>
+</g>
+<g><title>SD-C09 | Ontwikkeling en participatie naar vermogen ondersteunen | Werk-/participatiedoelen, kansen, instrumenten en duurzaam vervolg op passende wijze organiseren. | BC-001/003 (related) | VS-002 F030–F060; BP-W01</title>
+<rect x="760" y="966" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="770" y="983" font-size="11.0" font-weight="bold" fill="#536176">SD-C09 · Capability</text>
+<g transform="translate(1021 973)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="905.0" y="1009.0" text-anchor="middle" font-size="15" font-weight="500">Ontwikkeling en participatie</text>
+<text x="905.0" y="1027.0" text-anchor="middle" font-size="15" font-weight="500">naar vermogen ondersteunen</text>
+</g>
+<g><title>VS-002-F060 | Duurzaam vervolg borgen | Uitstroom naar werk, met instrumenten, zonder werk of met nazorg onderscheiden; overdracht en afsluiting verantwoorden. | Inwoner, werkcoach, TNA/BIV, voorzieningen, monitoring | Plaatsing, einde ondersteuning, andere beëindigingsgrond of transitie | Uitstroomreden en vervolg duidelijk; lopende ondersteuning/nazorg heeft eigenaar en afsluitconditie | Duurzaam vervolg, geen verlies van lopende ondersteuning of onjuiste afsluiting</title>
+<rect x="405" y="1092" width="255" height="84" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="415" y="1109" font-size="11.0" font-weight="bold" fill="#536176">VS-002-F060 · Value Stream</text>
+<g transform="translate(631 1099)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h10l9 8-9 8H2l8-8z"/></g>
+<text x="532.5" y="1151.0" text-anchor="middle" font-size="15" font-weight="500">Duurzaam vervolg borgen</text>
+</g>
+<g><title>ICRM-BC-003 | Klantrelaties onderhouden | Klantrelaties onderhouden: continuïteit van contact en opvolging; fit: onbekend</title>
+<rect x="30" y="1060" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="1077" font-size="11.0" font-weight="bold" fill="#536176">ICRM-BC-003 · Capability</text>
+<g transform="translate(291 1067)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="1112.0" text-anchor="middle" font-size="15" font-weight="500">Klantrelaties onderhouden</text>
+</g>
+<g><title>SD-C08 | Ondersteuningscontinuïteit borgen | Verantwoord overdragen, nazorg en afsluitcondities onderscheiden en bewaken. | BC-003/014 (related) | Alle F060; BP-08</title>
+<rect x="760" y="1099" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="770" y="1116" font-size="11.0" font-weight="bold" fill="#536176">SD-C08 · Capability</text>
+<g transform="translate(1021 1106)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="905.0" y="1142.0" text-anchor="middle" font-size="15" font-weight="500">Ondersteuningscontinuïteit</text>
+<text x="905.0" y="1160.0" text-anchor="middle" font-size="15" font-weight="500">borgen</text>
+</g>
+<g><title>SD-C09 | Ontwikkeling en participatie naar vermogen ondersteunen | Werk-/participatiedoelen, kansen, instrumenten en duurzaam vervolg op passende wijze organiseren. | BC-001/003 (related) | VS-002 F030–F060; BP-W01</title>
+<rect x="30" y="1139" width="290" height="70" rx="12" fill="#f4e3b1" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="1156" font-size="11.0" font-weight="bold" fill="#536176">SD-C09 · Capability</text>
+<g transform="translate(291 1146)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="13" width="6" height="6"/><rect x="7" y="7" width="6" height="12"/><rect x="13" y="1" width="6" height="18"/></g>
+<text x="175.0" y="1182.0" text-anchor="middle" font-size="15" font-weight="500">Ontwikkeling en participatie</text>
+<text x="175.0" y="1200.0" text-anchor="middle" font-size="15" font-weight="500">naar vermogen ondersteunen</text>
+</g>
+<path d="M30 1228 H1050" stroke="#d4dce4"/>
+<text x="30" y="1244" font-size="12" font-weight="bold">Relaties</text>
+<path d="M35 1268 H68" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#triangle)"/><text x="76" y="1272" font-size="11.5">Realization · realiseert</text>
+<path d="M375 1268 H408" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#open)"/><text x="416" y="1272" font-size="11.5">Serving · ondersteunt/bedient</text>
+<path d="M715 1268 H748" fill="none" stroke="#435268" stroke-width="1.8" marker-end="url(#solid)"/><text x="756" y="1272" font-size="11.5">Triggering · volgt op</text>
+</g></svg>

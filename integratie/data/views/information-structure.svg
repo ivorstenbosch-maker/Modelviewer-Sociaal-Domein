@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1074" height="906" viewBox="0 0 1074 906" role="img"><title>Information Structure View · informatiegebruik</title><desc>Selectie van conceptuele Business Objects en Access-relaties; geen opslagmodel, lees-/schrijfmodus nog te bepalen.</desc>
+<defs><marker id="open" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6 1 11" fill="none" stroke="#435268" stroke-width="1.5"/></marker><marker id="solid" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6 1 11z" fill="#435268"/></marker><marker id="triangle" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7 1 13z" fill="#fff" stroke="#435268" stroke-width="1.4"/></marker><marker id="diamond" markerWidth="17" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 6L8 1 15 6 8 11z" fill="#fff" stroke="#435268" stroke-width="1.4"/></marker><marker id="diamond-filled" markerWidth="17" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 6L8 1 15 6 8 11z" fill="#435268"/></marker><marker id="dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#435268"/></marker></defs>
+<rect width="1074" height="906" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#17283c">
+<text x="30" y="38" font-size="24" font-weight="bold">Information Structure View · informatiegebruik</text>
+<text x="30" y="64" font-size="12.5" fill="#526478">Selectie van conceptuele Business Objects en Access-relaties; geen opslagmodel, lees-/schrijfmodus nog te bepalen.</text>
+<text x="30" y="108" font-size="15" font-weight="bold" fill="#33465c">Business Objects</text>
+<text x="385" y="108" font-size="15" font-weight="bold" fill="#33465c">Businessproces</text>
+<text x="735" y="108" font-size="15" font-weight="bold" fill="#33465c">Business Objects</text>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M382.0 202.0 L340.0 186.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M662.0 202.0 L734.0 202.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M382.0 202.0 L340.0 218.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M382.0 372.0 L340.0 356.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M662.0 372.0 L734.0 372.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M382.0 372.0 L340.0 388.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M382.0 503.0 L340.0 503.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M662.0 503.0 L734.0 503.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M382.0 634.0 L340.0 618.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M662.0 634.0 L734.0 634.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M382.0 634.0 L340.0 650.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M382.0 765.0 L340.0 765.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>Access: Conceptuele informatiebehoefte; lees/schrijfmodus per handeling te bepalen</title><path d="M662.0 765.0 L734.0 765.0" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/></g>
+<g><title>BP-03 | Domeinperspectief bepalen | Werk- en/of inburgeringsprofiel met relevante onderbouwing | BR-04/05, BR-01 | alle F020/F050</title>
+<rect x="382" y="160" width="280" height="84" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="392" y="177" font-size="11.0" font-weight="bold" fill="#536176">BP-03 · Business Process</text>
+<g transform="translate(633 167)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="522.0" y="219.0" text-anchor="middle" font-size="15" font-weight="500">Domeinperspectief bepalen</text>
+</g>
+<g><title>BO-04 | Intakebevinding | Relevante waarneming, uitspraak of beoordeling uit brede of domeingerichte intake; herkomst en actualiteit herkenbaar</title>
+<rect x="30" y="128" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="145" font-size="11.0" font-weight="bold" fill="#536176">BO-04 · Business Object</text>
+<g transform="translate(311 135)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="185.0" y="180.0" text-anchor="middle" font-size="15" font-weight="500">Intakebevinding</text>
+</g>
+<g><title>BO-06 | Werkperspectief / werkprofiel | Domeinspecifiek inzicht in arbeidsmarktpositie, vaardigheden, ontwikkeling, belastbaarheid en belemmeringen voor zover relevant</title>
+<rect x="734" y="167" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="744" y="184" font-size="11.0" font-weight="bold" fill="#536176">BO-06 · Business Object</text>
+<g transform="translate(1015 174)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="889.0" y="219.0" text-anchor="middle" font-size="15" font-weight="500">Werkperspectief /  werkprofiel</text>
+</g>
+<g><title>BO-07 | Inburgeringsperspectief / inburgeringsprofiel | Domeinspecifieke situatie, leerbaarheid, route en voortgangsinzicht, onderscheiden van formele plicht-/besluitstatus</title>
+<rect x="30" y="206" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="223" font-size="11.0" font-weight="bold" fill="#536176">BO-07 · Business Object</text>
+<g transform="translate(311 213)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="185.0" y="249.0" text-anchor="middle" font-size="15" font-weight="500">Inburgeringsperspectief /</text>
+<text x="185.0" y="267.0" text-anchor="middle" font-size="15" font-weight="500">inburgeringsprofiel</text>
+</g>
+<g><title>BP-04 | Route en plan afspreken | Doelen, route, aanbodbehoefte, afspraken en voorwaarden | BR-04/05, BR-01 | alle F030/F050</title>
+<rect x="382" y="330" width="280" height="84" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="392" y="347" font-size="11.0" font-weight="bold" fill="#536176">BP-04 · Business Process</text>
+<g transform="translate(633 337)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="522.0" y="389.0" text-anchor="middle" font-size="15" font-weight="500">Route en plan afspreken</text>
+</g>
+<g><title>BO-08 | Doel | Gewenste persoonlijke uitkomst, bijvoorbeeld werkfit, maatschappelijk fit, taalontwikkeling; niet identiek aan een activiteit of route</title>
+<rect x="30" y="298" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="315" font-size="11.0" font-weight="bold" fill="#536176">BO-08 · Business Object</text>
+<g transform="translate(311 305)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="185.0" y="350.0" text-anchor="middle" font-size="15" font-weight="500">Doel</text>
+</g>
+<g><title>BO-09 | Ondersteuningsplan / inwonerplan | Samenhangende intenties, doelen, afspraken, aanbodbehoeften en vervolg van ondersteuning binnen toepasselijke context; integrale leesweergave kan meerdere bronnen omvatten</title>
+<rect x="734" y="337" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="744" y="354" font-size="11.0" font-weight="bold" fill="#536176">BO-09 · Business Object</text>
+<g transform="translate(1015 344)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="889.0" y="389.0" text-anchor="middle" font-size="15" font-weight="500">Ondersteuningsplan /  inwonerplan</text>
+</g>
+<g><title>BO-10 | Route / ontwikkelafspraak | Inhoudelijke richting/keuze en persoonlijke afspraken; POP en ontwikkelplan in bron kunnen relevante onderscheidingen vereisen</title>
+<rect x="30" y="376" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="393" font-size="11.0" font-weight="bold" fill="#536176">BO-10 · Business Object</text>
+<g transform="translate(311 383)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="185.0" y="428.0" text-anchor="middle" font-size="15" font-weight="500">Route /  ontwikkelafspraak</text>
+</g>
+<g><title>BP-07 | Formeel besluit beoordelen/vaststellen | Gemotiveerde besluituitkomst, status en wijziging waar vereist | BR-06; coach bereidt voor, mandaat toetsen | F030/F050 of afzonderlijke gebeurtenis</title>
+<rect x="382" y="461" width="280" height="84" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="392" y="478" font-size="11.0" font-weight="bold" fill="#536176">BP-07 · Business Process</text>
+<g transform="translate(633 468)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="522.0" y="511.0" text-anchor="middle" font-size="15" font-weight="500">Formeel besluit beoordelen/</text>
+<text x="522.0" y="529.0" text-anchor="middle" font-size="15" font-weight="500">vaststellen</text>
+</g>
+<g><title>BO-11 | Formeel besluit / rechtspositie | Bevoegd vastgestelde beslissing en relevante status/termijnen (bijv. PIP, recht/voorwaarden instrument, andere toepasselijke beslissing); niet gelijk aan BO-09</title>
+<rect x="30" y="468" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="485" font-size="11.0" font-weight="bold" fill="#536176">BO-11 · Business Object</text>
+<g transform="translate(311 475)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="185.0" y="520.0" text-anchor="middle" font-size="15" font-weight="500">Formeel besluit /  rechtspositie</text>
+</g>
+<g><title>BO-16 | Evaluatie/beoordeling | Betekenisvolle beoordeling van voortgang, doelbereik, omstandigheden en vervolg/bijstelling, inclusief argumentatie waar vereist</title>
+<rect x="734" y="468" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="744" y="485" font-size="11.0" font-weight="bold" fill="#536176">BO-16 · Business Object</text>
+<g transform="translate(1015 475)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="889.0" y="520.0" text-anchor="middle" font-size="15" font-weight="500">Evaluatie/ beoordeling</text>
+</g>
+<g><title>BP-05 | Aanbod inzetten en begeleiden | Passende aanmelding, uitvoering, relevante voortgang en resultaat | BR-04/05/07 | alle F040</title>
+<rect x="382" y="592" width="280" height="84" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="392" y="609" font-size="11.0" font-weight="bold" fill="#536176">BP-05 · Business Process</text>
+<g transform="translate(633 599)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="522.0" y="651.0" text-anchor="middle" font-size="15" font-weight="500">Aanbod inzetten en begeleiden</text>
+</g>
+<g><title>BO-12 | Aanbod | Beschikbare vorm van ondersteuning, activiteit of voorziening en functionele toepassingsvoorwaarden</title>
+<rect x="30" y="560" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="577" font-size="11.0" font-weight="bold" fill="#536176">BO-12 · Business Object</text>
+<g transform="translate(311 567)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="185.0" y="612.0" text-anchor="middle" font-size="15" font-weight="500">Aanbod</text>
+</g>
+<g><title>BO-13 | Inzet/aanmelding | Individuele inzet of aanmelding voor aanbod/instrument met betrokken verantwoordelijke; niet automatisch deelname of levering</title>
+<rect x="734" y="599" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="744" y="616" font-size="11.0" font-weight="bold" fill="#536176">BO-13 · Business Object</text>
+<g transform="translate(1015 606)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="889.0" y="651.0" text-anchor="middle" font-size="15" font-weight="500">Inzet/ aanmelding</text>
+</g>
+<g><title>BO-15 | Voortgang/resultaat | Feit, toets-/deelname-/plaatsingsresultaat of signaal over ontwikkeling en route; bronclaim onderscheiden van eigen beoordeling</title>
+<rect x="30" y="638" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="655" font-size="11.0" font-weight="bold" fill="#536176">BO-15 · Business Object</text>
+<g transform="translate(311 645)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="185.0" y="690.0" text-anchor="middle" font-size="15" font-weight="500">Voortgang/ resultaat</text>
+</g>
+<g><title>BP-08 | Overdragen, nazorg borgen en afronden | Vervolgverantwoordelijkheid, beoordeelde afsluitcondities | BR-04/05/08/09 | alle F060</title>
+<rect x="382" y="723" width="280" height="84" rx="12" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="392" y="740" font-size="11.0" font-weight="bold" fill="#536176">BP-08 · Business Process</text>
+<g transform="translate(633 730)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12V3l8 7-8 7v-4H1z"/></g>
+<text x="522.0" y="773.0" text-anchor="middle" font-size="15" font-weight="500">Overdragen, nazorg borgen en</text>
+<text x="522.0" y="791.0" text-anchor="middle" font-size="15" font-weight="500">afronden</text>
+</g>
+<g><title>BO-17 | Overdracht/beëindigingsgrond | Inhoudelijke aanleiding en betekenis van transfer of einde; begeleiding, plicht, besluit, traject en ondersteuning afzonderlijk duiden</title>
+<rect x="30" y="730" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="40" y="747" font-size="11.0" font-weight="bold" fill="#536176">BO-17 · Business Object</text>
+<g transform="translate(311 737)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="185.0" y="782.0" text-anchor="middle" font-size="15" font-weight="500">Overdracht/ beëindigingsgrond</text>
+</g>
+<g><title>BO-18 | Nazorg/vervolg | Vervolgondersteuning, verantwoordelijkheid, afspraken en afsluitconditie</title>
+<rect x="734" y="730" width="310" height="70" rx="3" fill="#fff4bd" stroke="#7d7054" stroke-width="1.3"/>
+<text x="744" y="747" font-size="11.0" font-weight="bold" fill="#536176">BO-18 · Business Object</text>
+<g transform="translate(1015 737)" fill="none" stroke="#3b495d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="16"/><path d="M2 7h18"/></g>
+<text x="889.0" y="782.0" text-anchor="middle" font-size="15" font-weight="500">Nazorg/ vervolg</text>
+</g>
+<path d="M30 826 H1044" stroke="#d4dce4"/>
+<text x="30" y="842" font-size="12" font-weight="bold">Relaties</text>
+<path d="M35 866 H68" fill="none" stroke="#435268" stroke-width="1.8" stroke-dasharray="3 4"/><text x="76" y="870" font-size="11.5">Access · informatiegebruik</text>
+</g></svg>
