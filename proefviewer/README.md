@@ -30,7 +30,7 @@ De generator neemt de projectie ongewijzigd over, vult lege objecttypedefinities
 
 ## Open punt
 
-De teksten in de projectie en de presentatie zijn overgenomen uit de bestaande publicatie en zijn daar niet op zinsbouw herzien. Tien van de zeventien lopende teksten in de presentatie bevatten een puntkomma-keten en zouden de AGM-zinsbouwregel niet halen. De generator herschrijft die teksten niet en toetst ze niet, omdat ze geen ontwerpbron zijn; herschrijven is een inhoudelijke stap in de ontwerp-repository, waarna een nieuwe projectie volgt.
+De teksten in de projectie en de presentatie zijn overgenomen uit de bestaande publicatie en zijn daar niet op zinsbouw herzien. Tien van de zeventien lopende teksten in de presentatie bevatten een puntkomma-keten en zouden de AGM-zinsbouwregel niet halen. De generator herschrijft die teksten niet en toetst ze niet, omdat ze geen ontwerpbron zijn; herschrijven is een inhoudelijke stap in de ontwerp-repository, waarna een nieuwe projectie volgt. Net als bij de 0.45-kandidaatweergave is de zinsbouwcontrole hier geen publicatieblokkade: het doel is juist om de bestaande tekst te beoordelen. Deze weergave accepteert die tekst niet.
 
 ## Beperking
 
