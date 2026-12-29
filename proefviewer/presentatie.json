@@ -1,0 +1,14 @@
+{
+  "start": {
+    "pagina": "samenhang",
+    "diagram": "conceptueel-plan",
+    "specificatie": "Plan"
+  },
+  "modellen": [
+    {
+      "id": "openplan",
+      "naam": "OpenPlan",
+      "actief": true
+    }
+  ]
+}

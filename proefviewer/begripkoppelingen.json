@@ -1,0 +1,24 @@
+{
+  "broncommit": "fced35f804a5a995ea27aea7bdeda0d72d9da44f",
+  "bronsha256": {
+    "logisch": "44dfc379aaadfab7f8432167399e166bba8af11c3d2455c917b27cac17f5d06c",
+    "conceptueel": "53200e4eb3b5c3fb5c09756c6a0bbd8956c9e61c8c90ae76af14c6a18920b9d3",
+    "begrippen": "064e2ac4f2836d82eee391082a12316b7e5e8bcc480177a717fa06d8f5be1560"
+  },
+  "objecttypen": {
+    "Plan": "urn:agm:sociaal-domein:begrip:openplan:p",
+    "Doel": "urn:agm:sociaal-domein:begrip:openplan:d",
+    "Subdoel": "urn:agm:sociaal-domein:begrip:openplan:s",
+    "Productbijdrage": "urn:agm:sociaal-domein:begrip:openplan:b",
+    "Productinzet": "urn:agm:sociaal-domein:begrip:openplan:i",
+    "Pakkettoepassing": "urn:agm:sociaal-domein:begrip:openplan:pa",
+    "Evaluatie": "urn:agm:sociaal-domein:begrip:openplan:e",
+    "Instemming": "urn:agm:sociaal-domein:begrip:openplan:in",
+    "Doeltype": "urn:agm:sociaal-domein:begrip:openplan:dt",
+    "Subdoeltype": "urn:agm:sociaal-domein:begrip:openplan:st",
+    "Verbeterrelatie": "urn:agm:sociaal-domein:begrip:openplan:g",
+    "Evaluatietype": "urn:agm:sociaal-domein:begrip:openplan:et",
+    "Verbeterpakket": "urn:agm:sociaal-domein:begrip:openplan:vp",
+    "Configuratie": "urn:agm:sociaal-domein:begrip:openplan:cfg"
+  }
+}
