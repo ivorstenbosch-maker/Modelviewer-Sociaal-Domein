@@ -4,14 +4,14 @@
 
 | Registratieontwerp | Actuele Home |
 | --- | --- |
-| OpenPlan | [OpenPlan](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact-proef.html#home) |
-| Brede Intake | [Brede Intake](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/brede-intake-compact.html#home) |
-| Werk | [Werk](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/werk-compact.html#home) |
-| Inburgering | [Inburgering](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/inburgering-compact.html#home) |
+| OpenPlan | [OpenPlan](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/openplan.html#home) |
+| Brede Intake | [Brede Intake](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/brede-intake.html#home) |
+| Werk | [Werk](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/werk.html#home) |
+| Inburgering | [Inburgering](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/inburgering.html#home) |
 
 ## Basis en bronverantwoordelijkheid
 
-De vier compacte HTML-viewers zijn gegenereerde, brongebonden publicaties van de ontwerpen in [ArchitectuurSociaalDomein](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein). De [AGM 2.0-viewergenerator en het viewercontract](https://github.com/ivorstenbosch-maker/AGM2.0/blob/main/activiteiten/Subtooling/modelviewer/VIEWERCONTRACT.md) beheren de ene generieke presentatielaag. Deze publicatierepository is geen tweede ontwerpbron. De bestaande bestandsnamen en deeplinks van de vier actuele viewers blijven behouden, ook de historische bestandsnaam `planviewer-compact-proef.html`. [Herkomst en regeneratie OpenPlan](proefviewer/README.md).
+De vier compacte HTML-viewers zijn gegenereerde, brongebonden publicaties van de ontwerpen in [ArchitectuurSociaalDomein](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein). De [AGM 2.0-viewergenerator en het viewercontract](https://github.com/ivorstenbosch-maker/AGM2.0/blob/main/activiteiten/Subtooling/modelviewer/VIEWERCONTRACT.md) beheren de ene generieke presentatielaag. Deze publicatierepository is geen tweede ontwerpbron. De vier actieve bestanden hebben gelijkwaardige canonieke namen (`openplan.html`, `brede-intake.html`, `werk.html`, `inburgering.html`). De oude actieve adressen verwijzen met behoud van URL-fragment naar hun opvolger, zodat ook bestaande feedbackcontexten bereikbaar blijven.
 
 - **Home:** de methode, scope, registratiebeschrijvingen en bronversie van het gekozen ontwerp.
 - **Raadplegen:** een alleen-lezen projectie van ontwerpgegevens (conceptuele GET), geen live registratie-API.
@@ -33,4 +33,24 @@ De grote, oudere detailviewers zijn uit de actieve publicatie gehaald. Hun inhou
 | Afzonderlijke Evaluatieviewer | [evaluatieviewer.html](https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/blob/d74a1f6e86f7b6078165b9f1d1277ed21d950763/evaluatieviewer.html) |
 | Oude logische leesinterface | [logische-interface.html](https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/blob/d74a1f6e86f7b6078165b9f1d1277ed21d950763/logische-interface.html) |
 
-Het losse `viewer-iteration.js` blijft voorlopig als klein compatibiliteitsbestand voor oudere gecachte HTML beschikbaar; de actuele vier viewers hebben de service ingebed. De [oude AGM-repository](https://github.com/ivorstenbosch-maker/AGM) is deprecated en alleen bedoeld voor historische herleidbaarheid.
+Het losse compatibiliteitsbestand `viewer-iteration.js` en de openbare documentatiemap `proefviewer/` zijn vervallen. Alle vier actuele viewers hebben de iteratieservice ingebed; ververs een eventueel nog gecachte oude pagina. De [oude AGM-repository](https://github.com/ivorstenbosch-maker/AGM) is deprecated en alleen bedoeld voor historische herleidbaarheid.
+
+
+## Herkomst en regeneratie
+
+De definitieve openbare bestandsnamen komen uit de vier projectconfiguraties; de broncommit, bronvergrendeling en ontwerpselectie zijn onveranderd. Genereer vanuit een checkout van ArchitectuurSociaalDomein met een naastgelegen AGM2.0-checkout:
+
+```sh
+python3 ../AGM2.0/activiteiten/Subtooling/modelviewer/genereer-compact.py --config "<projectconfiguratie>"
+```
+
+| Publicatie | Gezaghebbende projectconfiguratie |
+| --- | --- |
+| `openplan.html` | [OpenPlan](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein/blob/main/Registratieontwerpen/OpenPlan/publicatie/modelviewer-compact-proef.json) |
+| `brede-intake.html` | [Brede Intake](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein/blob/main/Registratieontwerpen/Profiel/Brede%20Intake/publicatie/modelviewer-compact.json) |
+| `werk.html` | [Werk](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein/blob/main/Registratieontwerpen/Profiel/Werk/publicatie/modelviewer-compact.json) |
+| `inburgering.html` | [Inburgering](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein/blob/main/Registratieontwerpen/Profiel/Inburgering/publicatie/modelviewer-compact.json) |
+
+De oude naam van de OpenPlan-configuratie blijft geldig als generatoraanroep. De [private OpenPlan-bronmap](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein/tree/main/Registratieontwerpen/OpenPlan/publicatie/proefviewer) bevat het effectieve specificatieprofiel, de projectpresentatie en bronvergrendeling; dit is geen tweede publieke viewer. De [historische bevroren projectie](https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/tree/46b8374cffdca6152cc50830d2de173e6f8ec417/proefviewer) blijft beschikbaar voor audit. Afgeleide HTML-projecties zijn geen ontwerpbronnen. Gebruik `--check` bij generatie met de vastgelegde bron en bouwomgeving. De bronstatus en itembeoordelingen blijven afzonderlijk herkenbaar; status van uitvoerproducten volgt uit de geconfigureerde bronnen.
+
+Deze naamswijziging heeft uitsluitend titel, publicatieroutes en bijbehorende presentatie-/configuratiehashes aangepast; de gegevensprojecties zijn inhoudelijk gelijk. De oorspronkelijke bouwmetadata is herkenbaar en wordt bij volledige regeneratie vernieuwd.
