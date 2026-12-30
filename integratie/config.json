@@ -1,85 +1,333 @@
 {
-  "architecture": {
-    "repo": "ivorstenbosch-maker/AI-COMMAND-CENTER",
-    "sha": "237dbbbfd0cc12ebfb6feece70e23c926859d1c2"
+  "contract": "agm.integratie/1.0",
+  "publicatie": {
+    "titel": "Sociaal Domein",
+    "scope": "Verken de historische businessarchitectuur en de vier afzonderlijke AGM-ontwerpbronnen in samenhang. De compacte registratieviewers volgen de actuele ontwerpversies. De versies verschillen bewust; bestaande proefkoppelingen zijn niet opnieuw inhoudelijk beoordeeld.",
+    "registratieviewer": {
+      "label": "Actuele registratieviewer",
+      "url": "index.html"
+    },
+    "methodeviewer": {
+      "label": "AGM-methodeviewer",
+      "url": "methodeviewer.html"
+    },
+    "configurl": "https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/tree/main/integratie"
   },
-  "agm": {
-    "repo": "ivorstenbosch-maker/AGM2.0",
-    "sha": "1cd91cfffd32ca82bec9efc5829b8fe335e6bd97"
+  "repositories": {
+    "architecture": {
+      "repo": "ivorstenbosch-maker/AI-COMMAND-CENTER",
+      "sha": "237dbbbfd0cc12ebfb6feece70e23c926859d1c2"
+    },
+    "agm": {
+      "repo": "ivorstenbosch-maker/AGM2.0",
+      "sha": "1cd91cfffd32ca82bec9efc5829b8fe335e6bd97"
+    }
   },
+  "models": [
+    {
+      "id": "architectuur",
+      "name": "Businessarchitectuur",
+      "adapter": "archimate-legacy",
+      "repository": "architecture",
+      "base": "Projects/architectuur-sociaal-domein/output/",
+      "model": "Projects/architectuur-sociaal-domein/output/archimate/model.json",
+      "handover": "Projects/architectuur-sociaal-domein/output/businessarchitectuur/overdracht/informatie-en-requirements.md",
+      "views": "Projects/architectuur-sociaal-domein/output/archimate/views/",
+      "viewPrefix": "",
+      "startView": "vs-002",
+      "documents": [
+        "architectuurvisie.md",
+        "capabilities-en-overdracht.md",
+        "businessarchitectuur/README.md",
+        "businessarchitectuur/overdracht/informatie-en-requirements.md",
+        "archimate/README.md"
+      ]
+    },
+    {
+      "id": "openplan",
+      "name": "OpenPlan",
+      "adapter": "agm-legacy",
+      "repository": "agm",
+      "base": "AGM - Sociaal Domein/OpenPlan/",
+      "files": {
+        "reg": "ontwerp/registratiearchitectuur.yaml",
+        "co": "ontwerp/conceptueel-ontwerp.yaml",
+        "lo": "ontwerp/logisch-ontwerp.yaml",
+        "need": "behoeften/registratiebehoeften.yaml",
+        "hn": "behoeften/handelingsbehoeften.yaml",
+        "rule": "behoeften/bedrijfsregels.yaml",
+        "action": "behoeften/handelingen.yaml"
+      },
+      "questions": "context/openstaande-vraagstukken.md",
+      "viewer": {
+        "label": "Actuele registratieviewer",
+        "url": "openplan.html#home"
+      }
+    },
+    {
+      "id": "brede-intake",
+      "name": "Brede Intake",
+      "adapter": "agm-legacy",
+      "repository": "agm",
+      "base": "AGM - Sociaal Domein/Profiel/Brede Intake/",
+      "files": {
+        "reg": "ontwerp/registratiearchitectuur.yaml",
+        "co": "ontwerp/conceptueel-ontwerp.yaml",
+        "lo": "ontwerp/logisch-ontwerp.yaml",
+        "need": "behoeften/registratiebehoeften.yaml",
+        "hn": "behoeften/handelingsbehoeften.yaml",
+        "rule": "behoeften/bedrijfsregels.yaml"
+      },
+      "questions": "context/openstaande-vraagstukken.md",
+      "viewer": {
+        "label": "Actuele registratieviewer",
+        "url": "brede-intake.html#home"
+      }
+    },
+    {
+      "id": "werk",
+      "name": "Werk",
+      "adapter": "agm-legacy",
+      "repository": "agm",
+      "base": "AGM - Sociaal Domein/Profiel/Werk/",
+      "files": {
+        "reg": "ontwerp/registratiearchitectuur.yaml",
+        "co": "ontwerp/conceptueel-ontwerp.yaml",
+        "lo": "ontwerp/logisch-ontwerp.yaml",
+        "need": "behoeften/registratiebehoeften.yaml",
+        "hn": "behoeften/handelingsbehoeften.yaml",
+        "rule": "behoeften/bedrijfsregels.yaml"
+      },
+      "questions": "context/openstaande-vraagstukken.md",
+      "viewer": {
+        "label": "Actuele registratieviewer",
+        "url": "werk.html#home"
+      }
+    },
+    {
+      "id": "inburgering",
+      "name": "Inburgering",
+      "adapter": "agm-legacy",
+      "repository": "agm",
+      "base": "AGM - Sociaal Domein/Profiel/Inburgering/",
+      "files": {
+        "reg": "ontwerp/registratiearchitectuur.yaml",
+        "co": "ontwerp/conceptueel-ontwerp.yaml",
+        "lo": "ontwerp/logisch-ontwerp.yaml",
+        "need": "behoeften/registratiebehoeften.yaml",
+        "hn": "behoeften/handelingsbehoeften.yaml",
+        "rule": "behoeften/bedrijfsregels.yaml"
+      },
+      "questions": "context/openstaande-vraagstukken.md",
+      "viewer": {
+        "label": "Actuele registratieviewer",
+        "url": "inburgering.html#home"
+      }
+    }
+  ],
   "links": [
-    [
-      "BN-02",
-      "brede-intake",
-      "BI-RB02",
-      "Het brede beeld vraagt een herleidbaar professioneel oordeel per leefgebied; niet elke intake vereist een nieuwe ZRM-beoordeling."
-    ],
-    [
-      "BN-03",
-      "werk",
-      "W-RB04",
-      "Belastbaarheid en beschikbaarheid ondersteunen de routeafweging."
-    ],
-    [
-      "BN-03",
-      "werk",
-      "W-RB06",
-      "Vaardigheden, opleiding en ervaring vormen onderdelen van het werkperspectief."
-    ],
-    [
-      "BN-03",
-      "werk",
-      "W-RB09",
-      "Historisch herleidbare positie ondersteunt de professionele routeafweging."
-    ],
-    [
-      "BN-04",
-      "inburgering",
-      "I-RB05",
-      "Route-eisen geven normatieve context aan het inburgeringsperspectief."
-    ],
-    [
-      "BN-04",
-      "inburgering",
-      "I-RB06",
-      "De individuele leerroute is relevant voor de routeafweging."
-    ],
-    [
-      "BN-04",
-      "inburgering",
-      "I-RB07",
-      "Voortgang per eis ondersteunt herziening van het perspectief."
-    ],
-    [
-      "BN-04",
-      "inburgering",
-      "I-RB09",
-      "Doelgroepindeling ondersteunt toepassing van de juiste norm."
-    ],
-    [
-      "BN-05",
-      "openplan",
-      "RB04",
-      "Planmatig werken ondersteunt samenhang en historie van afspraken."
-    ],
-    [
-      "BN-05",
-      "openplan",
-      "RB05",
-      "Beoogde veranderingen expliciteren persoonlijke uitkomsten."
-    ],
-    [
-      "BN-08",
-      "openplan",
-      "RB09",
-      "Integrale evaluatie ondersteunt heroverweging en herleidbaar vervolg."
-    ],
-    [
-      "BN-08",
-      "inburgering",
-      "I-RB07",
-      "Voortgang per eis kan als authentieke bron voor evaluatie worden gebruikt."
-    ]
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-02"
+      },
+      "to": {
+        "model": "brede-intake",
+        "kind": "registratiebehoefte",
+        "id": "BI-RB02"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Het brede beeld vraagt een herleidbaar professioneel oordeel per leefgebied; niet elke intake vereist een nieuwe ZRM-beoordeling.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-03"
+      },
+      "to": {
+        "model": "werk",
+        "kind": "registratiebehoefte",
+        "id": "W-RB04"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Belastbaarheid en beschikbaarheid ondersteunen de routeafweging.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-03"
+      },
+      "to": {
+        "model": "werk",
+        "kind": "registratiebehoefte",
+        "id": "W-RB06"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Vaardigheden, opleiding en ervaring vormen onderdelen van het werkperspectief.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-03"
+      },
+      "to": {
+        "model": "werk",
+        "kind": "registratiebehoefte",
+        "id": "W-RB09"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Historisch herleidbare positie ondersteunt de professionele routeafweging.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-04"
+      },
+      "to": {
+        "model": "inburgering",
+        "kind": "registratiebehoefte",
+        "id": "I-RB05"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Route-eisen geven normatieve context aan het inburgeringsperspectief.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-04"
+      },
+      "to": {
+        "model": "inburgering",
+        "kind": "registratiebehoefte",
+        "id": "I-RB06"
+      },
+      "label": "Proefkoppeling",
+      "detail": "De individuele leerroute is relevant voor de routeafweging.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-04"
+      },
+      "to": {
+        "model": "inburgering",
+        "kind": "registratiebehoefte",
+        "id": "I-RB07"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Voortgang per eis ondersteunt herziening van het perspectief.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-04"
+      },
+      "to": {
+        "model": "inburgering",
+        "kind": "registratiebehoefte",
+        "id": "I-RB09"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Doelgroepindeling ondersteunt toepassing van de juiste norm.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-05"
+      },
+      "to": {
+        "model": "openplan",
+        "kind": "registratiebehoefte",
+        "id": "RB04"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Planmatig werken ondersteunt samenhang en historie van afspraken.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-05"
+      },
+      "to": {
+        "model": "openplan",
+        "kind": "registratiebehoefte",
+        "id": "RB05"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Beoogde veranderingen expliciteren persoonlijke uitkomsten.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-08"
+      },
+      "to": {
+        "model": "openplan",
+        "kind": "registratiebehoefte",
+        "id": "RB09"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Integrale evaluatie ondersteunt heroverweging en herleidbaar vervolg.",
+      "status": "proef"
+    },
+    {
+      "from": {
+        "model": "architectuur",
+        "kind": "businessbehoefte",
+        "id": "BN-08"
+      },
+      "to": {
+        "model": "inburgering",
+        "kind": "registratiebehoefte",
+        "id": "I-RB07"
+      },
+      "label": "Proefkoppeling",
+      "detail": "Voortgang per eis kan als authentieke bron voor evaluatie worden gebruikt.",
+      "status": "proef"
+    }
+  ],
+  "leesroutes": [
+    {
+      "model": "architectuur",
+      "kind": "businessbehoefte",
+      "id": "BN-03"
+    },
+    {
+      "model": "architectuur",
+      "kind": "businessbehoefte",
+      "id": "BN-04"
+    },
+    {
+      "model": "architectuur",
+      "kind": "businessbehoefte",
+      "id": "BN-02"
+    },
+    {
+      "model": "architectuur",
+      "kind": "businessbehoefte",
+      "id": "BN-05"
+    }
   ],
   "files": [
     {

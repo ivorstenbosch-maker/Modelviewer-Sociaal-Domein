@@ -10,11 +10,11 @@ Deze statische viewer presenteert twee **afzonderlijke gezaghebbende ontwerpbron
 
 ## Reproduceren
 
-Vereisten: Node.js 20+ en de twee git-repositories met de vastgelegde commits lokaal beschikbaar. Vanuit de publicatierepository:
+Vereisten: Node.js 20+, een actuele checkout van de [generieke AGM-integratieservice](https://github.com/ivorstenbosch-maker/AGM2.0/tree/main/activiteiten/Subtooling/integratie) en de twee git-repositories met de vastgelegde commits lokaal beschikbaar. De lokale generator is een dunne compatibiliteitsingang; de implementatie en UI worden in AGM onderhouden. Vanuit de publicatierepository:
 
 ```sh
 node integratie/genereer.mjs ../AI-COMMAND-CENTER ../AGM2.0
 node integratie/genereer.mjs ../AI-COMMAND-CENTER ../AGM2.0 --check
 ```
 
-De generator leest de exacte commitobjecten, controleert de Git-blob-SHA's, en schrijft deterministisch de bestanden in `integratie/data/`. De config bevat beide broncommits, alle ingelezen bronbestanden met Git-blob-ID en de proefkoppelingen. Bij actualisering: beoordeel bronwijzigingen, wijzig de commit- en blob-ID's en herbeoordeel de proefkoppelingen. Open `integraal.html` lokaal of via GitHub Pages. De [actuele compacte registratieviewer](../index.html) is de afzonderlijke, canonieke detailweergave. De integrale viewer blijft een eigen architectuurproduct; historische detailviewers zijn via de Git-historie raadpleegbaar.
+De generator leest de exacte commitobjecten, controleert de Git-blob-SHA's, en schrijft deterministisch `integraal.html`, de UI-assets en de bestanden in `integratie/data/`. Het contract is `agm.integratie/1.0`. De historische bronkeuze en twaalf proefkoppelingen zijn niet gewijzigd. De config bevat beide broncommits, alle ingelezen bronbestanden met Git-blob-ID en de proefkoppelingen. Bij actualisering: beoordeel bronwijzigingen, wijzig de commit- en blob-ID's en herbeoordeel de proefkoppelingen. Open `integraal.html` lokaal of via GitHub Pages. De [actuele compacte registratieviewer](../index.html) is de afzonderlijke, canonieke detailweergave. De integrale viewer blijft een eigen architectuurproduct; historische detailviewers zijn via de Git-historie raadpleegbaar.
