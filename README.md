@@ -11,6 +11,8 @@
 
 ## Basis en bronverantwoordelijkheid
 
+Deze publicatie is de eerste toepassing van de [generieke doelarchitectuur voor Raadplegen, Integreren en Itereren](https://github.com/ivorstenbosch-maker/AGM2.0/blob/main/activiteiten/Subtooling/DOELARCHITECTUUR.md) (AGM-bron, toegang vereist). VTB is de tweede toepassing; de bestaande integratieproef is nog domeingebonden en wordt gecontroleerd gegeneraliseerd. De doelarchitectuur wordt centraal onderhouden in AGM2.0, niet in deze publicatierepository.
+
 De vier compacte HTML-viewers zijn gegenereerde, brongebonden publicaties van de ontwerpen in [ArchitectuurSociaalDomein](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein). De [AGM 2.0-viewergenerator en het viewercontract](https://github.com/ivorstenbosch-maker/AGM2.0/blob/main/activiteiten/Subtooling/modelviewer/VIEWERCONTRACT.md) beheren de ene generieke presentatielaag. Deze publicatierepository is geen tweede ontwerpbron. De vier actieve bestanden hebben gelijkwaardige canonieke namen (`openplan.html`, `brede-intake.html`, `werk.html`, `inburgering.html`). De oude actieve adressen verwijzen met behoud van URL-fragment naar hun opvolger, zodat ook bestaande feedbackcontexten bereikbaar blijven.
 
 - **Home:** de methode, scope, registratiebeschrijvingen en bronversie van het gekozen ontwerp.
