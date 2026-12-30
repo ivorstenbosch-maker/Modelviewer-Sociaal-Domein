@@ -15,12 +15,17 @@ De Evaluatieviewer toont de modelinhoud, verbindingen, kwalificaties, herleidbar
 De logische leesinterface is een gegenereerde, zelfstandige HTML-momentopname van het ontwerp en de daarin opgenomen bronnen. De viewer bevat een zoekfunctie, navigatie en inhoudelijke previews van verwijzingen. De gezaghebbende ontwerpbronnen en de generator worden afzonderlijk beheerd; de HTML wordt niet handmatig inhoudelijk bijgewerkt.
 
 
-## Brede Intake — iteratieproef
+## Generieke compacte registratieviewers — Home en itereren
 
-[Open Home](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/brede-intake-compact.html#home).
+- [OpenPlan](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact-proef.html#home)
+- [Brede Intake](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/brede-intake-compact.html#home)
+- [Werk](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/werk-compact.html#home)
+- [Inburgering](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/inburgering-compact.html#home)
 
-- Home toont de scope en gekoppelde registratiebeschrijvingen uit de bestaande bronprojectie; de methodeviewer en bronmanifest zijn rechtstreeks toegankelijk.
-- Feedbackmodus: ontgrendel met het proefwachtwoord uit de oplevering. Dit is uitsluitend een client-side UI-schakelaar, geen authenticatie. Gebruik geen persoonsgegevens. Feedback wordt in dezelfde browser bewaard (localStorage); exporteer het JSON-bestand vóór het wissen van browsergegevens.
-- De export (schema `modelviewer.iteratie`, versie 1) bevat broncommit, bronmanifest, AGM-methode en activiteiten, scope, registratie-ID's, bronverwijzingen en feedback per viewer, pagina, registratie of detail. Verwerk de feedback in de gezaghebbende ontwerpbronnen, niet in de HTML-projectie.
-- De service is voor deze proef afzonderlijk opgenomen in `viewer-iteration.js` met beperkte presentatiehooks in `brede-intake-compact.html`. De gecomprimeerde modeldata blijft geheel ongewijzigd. De compacte-viewergenerator wordt buiten deze repository beheerd; neem de hooks bij de eerstvolgende regeneratie over in die generator om de service te behouden. De andere registratieviewers zijn nog niet aangepast.
-- GET betekent hier raadpleging van een statische, brongebonden ontwerpprojectie. Er is geen nieuw live gegevenscontract, geen serveropslag en geen automatische mutatie van bronnen.
+Home, raadplegen en itereren zijn één generieke AGM-service. Home toont de scope en registratiebeschrijvingen uit de bronprojectie van het gekozen model; bestaande deeplinks blijven geldig. Ontgrendel de feedbackmodus met het eerder afgesproken proefwachtwoord. Dit is een client-side UI-schakelaar, geen authenticatie; gebruik geen persoonsgegevens.
+
+Feedback blijft lokaal in dezelfde browser en publicatiemap, ook bij het wisselen van registratieontwerp. De export (schema `modelviewer.iteratie`, versie 2) bevat één verzameling met per feedbackpunt een context-ID naar de bijbehorende methode, scope, broncommit, bronmanifest en bouwgegevens. Eerdere lokale Brede Intake-feedback wordt geïmporteerd. De oorspronkelijke opslag blijft intact.
+
+De service is structureel opgenomen in de [AGM-viewergenerator en het viewercontract](https://github.com/ivorstenbosch-maker/AGM2.0/blob/f0fb20db12d58d784d8955c04a881d9fc8a1f396/activiteiten/Subtooling/modelviewer/VIEWERCONTRACT.md). De vier gepubliceerde viewers gebruiken de ingebedde generieke UI-bundel met behoud van hun bestaande gecomprimeerde bronprojecties; de eerstvolgende volledige regeneratie actualiseert ook de bouwmetadata van de projectie. Het losse `viewer-iteration.js` blijft als compatibiliteitsbestand voor oudere gecachte HTML beschikbaar.
+
+GET betekent hier raadpleging van een statische, brongebonden ontwerpprojectie. Er is geen nieuw live gegevenscontract, geen serveropslag en geen automatische mutatie van bronnen. De historische beoordelingsviewer, de losse methodeviewer en de afzonderlijke integrale viewer blijven ongewijzigd.

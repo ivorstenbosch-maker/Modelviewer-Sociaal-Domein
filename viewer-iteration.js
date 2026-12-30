@@ -1,27 +1,43 @@
-/* Applicatieservice Itereren — proef voor de compacte registratieviewer. */
+"use strict";
+/* Applicatieservice Itereren — generieke compacte AGM-registratieviewer. */
 window.createViewerIteration = function(D,P,{E,append,button,source,go}) {
-  const VERSION="1.0.0-proef";
-  const storageKey="modelviewer.iteratie.brede-intake.v1";
+  const VERSION="2.0.0";
+  const storageKey="modelviewer.iteratie.v2:"+new URL(".",location.href).pathname;
+  const legacyKey="modelviewer.iteratie.brede-intake.v1";
   const sessionKey=storageKey+".unlocked";
   const model=P.modellen?.find(m=>m.actief);
+  const modelName=model?.naam||D.titel;
+  const modelId=model?.id||D.project||D.titel;
+  const viewerURL=()=>{const u=new URL(location.href);u.search="";u.hash="";return u.href;};
   const registry=D.categorieen.find(c=>c.id==="registraties")?.records||[];
-  const method={naam:"AGM 2.0",outputcontract:D.bouw?.outputcontract,url:"methodeviewer.html",bron:"https://github.com/ivorstenbosch-maker/AGM2.0",activiteiten:P.activiteiten};
+  const method={naam:"AGM 2.0",outputcontract:D.bouw?.outputcontract,url:new URL("methodeviewer.html",location.href).protocol==="file:"?"https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/methodeviewer.html":new URL("methodeviewer.html",location.href).href,bron:"https://github.com/ivorstenbosch-maker/AGM2.0",activiteiten:P.activiteiten};
   const scope={project:D.project,kern:D.kern,raadpleging:"GET (conceptueel): alleen-lezen projectie van gekoppelde ontwerpregistraties; geen live registratie-API of persoonsgegevens.",registraties:registry.map(r=>({id:r.id,naam:r.naam,doel:r.details?.Doel,afbakening:r.details?.Afbakening,verantwoordelijkheid:r.tekst,bron:r.bron,samenhang:r.samenhang,bronnen:r.bronnen})),onderdelen:D.categorieen.map(c=>({id:c.id,naam:c.naam,aantal:c.records.length}))};
   const version={viewer:VERSION,broncommit:D.broncommit,bouw:D.bouw};
-  let unlocked=false, entries=[], storageWarning="", memoryOnly=false;
-  try {unlocked=sessionStorage.getItem(sessionKey)==="1";}catch{}
+  const descriptor={naam:D.titel,url:viewerURL(),model:modelId,...version};
+  const contextId=JSON.stringify([D.project||modelId,D.broncommit||null,D.bouw?.config_sha256||null]);
+  const currentContext={viewer:descriptor,methode:method,scope,bronmanifest:D.bronmanifest||{}};
+  let unlocked=false, entries=[], contexts={}, storageWarning="", memoryOnly=false;
+  try {unlocked=sessionStorage.getItem(sessionKey)==="1"||sessionStorage.getItem(legacyKey+".unlocked")==="1";}catch{}
   function readEntries(){
     if(memoryOnly)return;
-    try {const stored=localStorage.getItem(storageKey);const v=stored?JSON.parse(stored):[];if(!Array.isArray(v)||v.some(e=>!e?.context||typeof e.tekst!=="string"))throw Error("Ongeldig formaat");entries=v;}
-    catch{memoryOnly=true;storageWarning="Lokale opslag kan niet worden gelezen. Exporteer eventuele nieuwe feedback vóór het sluiten.";}
+    try {
+      const stored=localStorage.getItem(storageKey);let migration=false;
+      if(stored){const v=JSON.parse(stored);if(!Array.isArray(v?.feedback)||!v.contexten||typeof v.contexten!=="object")throw Error("Ongeldig formaat");entries=v.feedback;contexts=v.contexten;}
+      else {const raw=localStorage.getItem(legacyKey);entries=raw?JSON.parse(raw):[];contexts={};migration=!!raw;}
+      if(!Array.isArray(entries)||entries.some(e=>!e?.context||typeof e.tekst!=="string"))throw Error("Ongeldig feedbackformaat");
+      entries=entries.map(e=>{if(e.contextId)return e;const key=JSON.stringify([e.project||e.viewer?.model||"brede-intake",e.viewer?.broncommit||null,e.viewer?.bouw?.config_sha256||null]);if(!Object.hasOwn(contexts,key)){contexts[key]={viewer:e.viewer,scope:{project:e.project,verwijzing:e.viewer?.url,opmerking:"Bestaand feedbackpunt uit de eerste proef; volledige context volgt wanneer dezelfde bronprojectie wordt geopend."},methode:{naam:"AGM 2.0",outputcontract:e.viewer?.bouw?.outputcontract,bron:method.bron,url:method.url},bronmanifest:{},legacy:true};}return {...e,contextId:key};});
+      migration=migration||contexts[contextId]?.legacy===true;
+      contexts[contextId]=currentContext;
+      if(migration)localStorage.setItem(storageKey,JSON.stringify({feedback:entries,contexten:contexts}));
+    }
+    catch{memoryOnly=true;entries=Array.isArray(entries)?entries.filter(e=>e?.context&&typeof e.tekst==="string"):[];contexts=contexts&&typeof contexts==="object"?contexts:{[contextId]:currentContext};contexts[contextId]=currentContext;storageWarning="Lokale opslag kan niet worden gelezen of bijgewerkt. Bestaande opslag wordt niet overschreven; exporteer feedback vóór het sluiten.";}
   }
   readEntries();
   function saveEntries(next){
-    try{if(memoryOnly)throw Error("Lokale opslag niet beschikbaar");localStorage.setItem(storageKey,JSON.stringify(next));entries=next;storageWarning="";}
+    try{if(memoryOnly)throw Error("Lokale opslag niet beschikbaar");contexts[contextId]=currentContext;localStorage.setItem(storageKey,JSON.stringify({feedback:next,contexten:contexts}));entries=next;storageWarning="";}
     catch{memoryOnly=true;entries=next;storageWarning="Lokale opslag is niet beschikbaar. Exporteer nu om je feedback te bewaren.";}
     refresh();
   }
-  const viewerURL=()=>new URL(location.pathname,location.origin).href;
   const pageURL=(page,id)=>viewerURL()+"#"+encodeURIComponent(page)+(id?"/"+encodeURIComponent(id):"");
   const pageTitle=page=>page==="home"?"Home":P.navigatie.labels[page]||D.categorieen.find(c=>c.id===page)?.naam||page;
   const targetPage=page=>({niveau:"pagina",pagina:page,label:pageTitle(page),url:pageURL(page),agmActiviteiten:P.paginaActiviteiten[page]||[]});
@@ -45,7 +61,7 @@ window.createViewerIteration = function(D,P,{E,append,button,source,go}) {
     if(count)count.textContent=entries.length+" feedbackpunt"+(entries.length===1?"":"en");
     if(review)review.textContent="Verzameling ("+entries.length+")";
   }
-  function setUnlocked(value){unlocked=value;try{if(value)sessionStorage.setItem(sessionKey,"1");else sessionStorage.removeItem(sessionKey);}catch{}refresh();}
+  function setUnlocked(value){unlocked=value;try{sessionStorage.removeItem(legacyKey+".unlocked");if(value)sessionStorage.setItem(sessionKey,"1");else sessionStorage.removeItem(sessionKey);}catch{}refresh();}
   function openModal(title){
     modal.replaceChildren();let h=E("h2",title);h.id="iteration-dialog-title";modal.append(h);if(!modal.open)modal.showModal();
   }
@@ -70,7 +86,7 @@ window.createViewerIteration = function(D,P,{E,append,button,source,go}) {
     input.id="iteration-feedback";input.required=true;input.maxLength=2000;input.placeholder="Wat moet anders, en waarom?";label.htmlFor=input.id;
     const submit=E("button","Toevoegen","primary");submit.type="submit";msg.setAttribute("role","alert");
     append(form,label,input,E("p","Gebruik geen persoonsgegevens of cliëntinformatie. Feedback wijzigt de bronnen niet.","notice"),msg,append(E("div",null,"actions"),button("Annuleren",()=>modal.close()),submit));modal.append(form);
-    form.onsubmit=e=>{e.preventDefault();const tekst=input.value.trim();if(!tekst){msg.textContent="Voer feedback in.";return;}readEntries();saveEntries([...entries,{id:crypto.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2),tijdstip:new Date().toISOString(),tekst,context:target,project:D.project,viewer:{url:viewerURL(),model:model?.id,...version}}]);if(storageWarning){showReview();}else modal.close();};
+    form.onsubmit=e=>{e.preventDefault();const tekst=input.value.trim();if(!tekst){msg.textContent="Voer feedback in.";return;}readEntries();saveEntries([...entries,{id:crypto.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2),tijdstip:new Date().toISOString(),tekst,context:target,contextId,project:D.project,viewer:descriptor}]);if(storageWarning){showReview();}else modal.close();};
     input.focus();
   }
   function note(target,text="Feedback"){
@@ -79,16 +95,17 @@ window.createViewerIteration = function(D,P,{E,append,button,source,go}) {
   }
   function exportFile(){
     if(!unlocked)return;readEntries();
-    const payload={schema:"modelviewer.iteratie",schemaVersie:1,gegenereerdOp:new Date().toISOString(),viewer:{naam:D.titel,url:viewerURL(),model:model?.id,...version},methode:{...method,url:new URL(method.url,location.href).href},scope,bronmanifest:D.bronmanifest,verwerkingsinstructie:"Beoordeel elk feedbackpunt binnen de aangegeven methode en scope. Verwerk geaccepteerde punten structureel in de gezaghebbende ontwerpbronnen, herleid via broncommit, bronpad, bronveld en ID. Verifieer wijzigingen en genereer vervolgens de viewer opnieuw; verander geen brondata zonder beoordeling.",feedback:entries};
-    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+"\n"],{type:"application/json"})),a=E("a");a.href=url;a.download="brede-intake-iteratie-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    const used=new Set([contextId,...entries.map(e=>e.contextId).filter(Boolean)]);
+    const payload={schema:"modelviewer.iteratie",schemaVersie:2,gegenereerdOp:new Date().toISOString(),viewer:descriptor,methode:method,scope,bronmanifest:D.bronmanifest||{},ontwerpcontexten:Object.fromEntries([...used].filter(k=>Object.hasOwn(contexts,k)).map(k=>[k,contexts[k]])),verwerkingsinstructie:"Gebruik contextId van elk feedbackpunt om de corresponderende ontwerpcontext, scope, methode en bronversie op te zoeken. Beoordeel elk feedbackpunt binnen die afbakening. Verwerk geaccepteerde punten structureel in de gezaghebbende ontwerpbronnen, herleid via broncommit, bronpad, bronveld en ID. Verifieer wijzigingen en genereer vervolgens de viewer opnieuw; verander geen brondata zonder beoordeling.",feedback:entries};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+"\n"],{type:"application/json"})),a=E("a");a.href=url;a.download="modelviewer-iteratie-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   function showReview(){
     if(!unlocked)return;readEntries();refresh();openModal("Feedbackverzameling");warning();
-    modal.append(E("p",entries.length+" feedbackpunten · lokaal in deze browser opgeslagen. Exporteer om de iteratie over te dragen. Exporteren verwijdert niets.","notice"));
+    modal.append(E("p",entries.length+" feedbackpunten uit de gekoppelde ontwerpviewers · lokaal in deze browser opgeslagen. Exporteer om de iteratie over te dragen. Exporteren verwijdert niets.","notice"));
     if(!entries.length)modal.append(E("p","Nog geen feedback verzameld."));
     for(const entry of entries){
       const item=E("article",null,"iteration-item");
-      append(item,E("strong",entry.context.niveau+" · "+entry.context.label),E("p",entry.tekst),E("small",entry.context.id||entry.context.pagina||"Viewer"),E("div",null,"actions"));
+      append(item,E("strong",(entry.viewer?.naam||entry.viewer?.model||entry.project||"Viewer")+" · "+entry.context.niveau+" · "+entry.context.label),E("p",entry.tekst),E("small",entry.context.id||entry.context.pagina||"Viewer"),E("div",null,"actions"));
       item.lastElementChild.append(source(entry.context.url,"Naar context"),button("Verwijderen",()=>{if(confirm("Dit feedbackpunt verwijderen?")){readEntries();saveEntries(entries.filter(x=>x.id!==entry.id));showReview();}}));modal.append(item);
     }
     const exp=button("Exporteer JSON",exportFile,"primary");exp.disabled=!entries.length;
@@ -100,26 +117,27 @@ window.createViewerIteration = function(D,P,{E,append,button,source,go}) {
     review=button("Verzameling",showReview,"iteration-only");
     count=E("span",null,"iteration-only iteration-count");count.setAttribute("role","status");
     append(controls,toggle,note(targetViewer(),"Feedback op viewer"),review,count);document.querySelector("header").append(controls);
-    window.addEventListener("storage",e=>{if(e.key===storageKey){readEntries();refresh();}});
+    window.addEventListener("storage",e=>{if(e.key===storageKey||e.key===legacyKey){readEntries();refresh();}});
     refresh();
   }
   function home(main){
     const pageHead=E("div",null,"iteration-header");append(pageHead,E("h2","Home"),note(targetPage("home")));main.append(pageHead);
     const grid=E("div",null,"iteration-home");
     const intro=E("section",null,"iteration-intro");
-    append(intro,E("h3","Brede Intake — doel en scope"),E("p",scope.kern),E("p","Deze viewer ontsluit het registratieontwerp en de samenhang met gekoppelde registraties als alleen-lezen projectie (GET). Het is een brongebonden momentopname van ontwerpgegevens, geen live bevraging van registraties of opslag van cliëntgegevens."),E("p",D.status,"notice"),append(E("div",null,"iteration-links"),button("Bekijk begrippen",()=>go("begrippen")),button("Bekijk conceptuele samenhang",()=>go("samenhang")),button("Bekijk situering",()=>go("registraties"))));grid.append(intro);
+    append(intro,E("h3",modelName+" — doel en scope"),scope.kern?E("p",scope.kern):null,E("p","Deze viewer ontsluit het registratieontwerp en de samenhang met gekoppelde registraties als alleen-lezen projectie (GET). Het is een brongebonden momentopname van ontwerpgegevens, geen live bevraging van registraties of opslag van cliëntgegevens."),E("p",D.status,"notice"),append(E("div",null,"iteration-links"),...([["begrippen","Bekijk begrippen"],["samenhang","Bekijk conceptuele samenhang"],["registraties","Bekijk situering"]].filter(([id])=>D.categorieen.some(c=>c.id===id)).map(([id,label])=>button(label,()=>go(id))))));grid.append(intro);
     const cards=E("div",null,"outputlist"),m=E("section",null,"outputcard"),v=E("section",null,"outputcard");
     append(m,E("h3","Methode — AGM 2.0"),E("p","De viewer volgt de AGM-activiteiten van behoeftebepaling en registratiearchitectuur tot conceptueel, logisch en technisch ontwerp."),append(E("div",null,"iteration-links"),source(method.url,"Open methodeviewer"),source(method.bron,"AGM-bron")),E("p","Outputcontract: "+(method.outputcontract||"niet gespecificeerd"),"notice"));
-    append(v,E("h3","Applicatieservices"),E("p","Raadplegen: bekijk de ontwerpregistraties, hun samenhang en herleidbare broninhoud."),E("p","Itereren: ontgrendel de feedbackmodus, geef feedback op viewer, pagina, registratie of detail en exporteer een gebundeld iteratiebestand."),button("Feedbackmodus openen",()=>unlocked?showReview():unlock()));append(cards,m,v);grid.append(cards);
+    append(v,E("h3","Applicatieservices"),E("p","Raadplegen: bekijk de ontwerpregistraties, hun samenhang en herleidbare broninhoud."),E("p","Itereren: ontgrendel de feedbackmodus, geef feedback op viewer, pagina, registratie of detail. De verzameling is gedeeld met de andere compacte ontwerpviewers in dezelfde browser; exporteer één gebundeld iteratiebestand."),button("Feedbackmodus openen",()=>unlocked?showReview():unlock()));append(cards,m,v);grid.append(cards);
     const regs=E("section",null,"iteration-reg-list");regs.append(E("h3","Scope van gekoppelde registraties"));
+    if(!registry.length)regs.append(E("p","Deze bronprojectie bevat geen afzonderlijke registratiebeschrijvingen. Raadpleeg de beschikbare modelonderdelen.","notice"));
     for(const r of registry){
       let card=E("article"),title=E("div",null,"iteration-header");append(title,append(E("h3"),button(r.naam,()=>go("registraties",r.id),"rowbtn")),note(targetRecord("registraties",r)));card.append(title);
       if(r.details?.Doel)append(card,E("strong","Doel"),E("p",r.details.Doel));
       if(r.details?.Afbakening)append(card,E("strong","Afbakening"),E("p",r.details.Afbakening));
-      append(card,E("p",r.tekst),source(r.bron,"Registratiebeschrijving"));regs.append(card);
+      append(card,E("p",r.tekst),r.bron?source(r.bron,"Registratiebeschrijving"):null);regs.append(card);
     }
     grid.append(regs);
-    const src=E("details",null,"outputcard");src.append(E("summary","Bronmanifest en versie"),E("p","Broncommit: "+D.broncommit,"notice"));for(const [k,b] of Object.entries(D.bronmanifest||{}))src.append(append(E("p"),source(b.url,k)));grid.append(src);main.append(grid);
+    const src=E("details",null,"outputcard");src.append(E("summary","Bronmanifest en versie"),E("p","Broncommit: "+(D.broncommit||"niet gespecificeerd"),"notice"));for(const [k,b] of Object.entries(D.bronmanifest||{}))src.append(append(E("p"),source(b.url,k)));grid.append(src);main.append(grid);
   }
   return {mount,home,note,targetPage,targetRecord,diagramTarget};
 };
