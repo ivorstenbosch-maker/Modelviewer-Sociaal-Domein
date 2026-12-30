@@ -1,31 +1,36 @@
 # Modelviewer Sociaal Domein
 
-Interactieve gegevensmodellen voor het sociaal domein.
+**[Open de actuele modelviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/)** — generieke compacte registratieviewer volgens AGM 2.0. De hoofdingang opent OpenPlan; met de ontwerpselector wissel je tussen de vier registratieontwerpen.
 
-- **[Integrale modelviewer — businessarchitectuur en AGM 2.0](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/integraal.html)** (architectuur v0.2; OpenPlan logisch 0.84.0; Brede Intake, Werk en Inburgering logisch 0.1.0; twaalf expliciet als proef gemarkeerde koppelingen). [Bronmanifest en generator](integratie/README.md).
+| Registratieontwerp | Actuele Home |
+| --- | --- |
+| OpenPlan | [OpenPlan](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact-proef.html#home) |
+| Brede Intake | [Brede Intake](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/brede-intake-compact.html#home) |
+| Werk | [Werk](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/werk-compact.html#home) |
+| Inburgering | [Inburgering](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/inburgering-compact.html#home) |
 
-- [Bestaande modelviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/)
-- [Planregistratie — compacte Planviewer, beoordelingsversie](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact.html) (logisch ontwerp 0.82.0, conceptueel ontwerp 6.21.0; selectieve leesroute vanuit Plan en Evaluatie met integrale begrippenlijst in volzinnen, het integrale object- en attribuutoverzicht en de ontwerpbesluiten bij de opgenomen begrippen en relaties)
-- [Planregistratie — compacte proefviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact-proef.html) (proefmigratie 0.45.0, gegenereerd uit een bevroren projectie; [projectie, configuratie en regeneratie](proefviewer/README.md))
-- [Logisch ontwerp — interactieve leesinterface](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/logische-interface.html) (logisch ontwerp 0.82.0, conceptueel ontwerp 6.21.0)
-- [Evaluatie — interactieve proefprojectie](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/evaluatieviewer.html) (metamodel 0.37.0; aparte leesweergave)
+## Basis en bronverantwoordelijkheid
 
-De Evaluatieviewer toont de modelinhoud, verbindingen, kwalificaties, herleidbare broninhoud en afzonderlijke proefinformatie. Het betreft een afgebakende projectieproef, geen tweede gezaghebbend ontwerp.
+De vier compacte HTML-viewers zijn gegenereerde, brongebonden publicaties van de ontwerpen in [ArchitectuurSociaalDomein](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein). De [AGM 2.0-viewergenerator en het viewercontract](https://github.com/ivorstenbosch-maker/AGM2.0/blob/main/activiteiten/Subtooling/modelviewer/VIEWERCONTRACT.md) beheren de ene generieke presentatielaag. Deze publicatierepository is geen tweede ontwerpbron. De bestaande bestandsnamen en deeplinks van de vier actuele viewers blijven behouden, ook de historische bestandsnaam `planviewer-compact-proef.html`. [Herkomst en regeneratie OpenPlan](proefviewer/README.md).
 
-De logische leesinterface is een gegenereerde, zelfstandige HTML-momentopname van het ontwerp en de daarin opgenomen bronnen. De viewer bevat een zoekfunctie, navigatie en inhoudelijke previews van verwijzingen. De gezaghebbende ontwerpbronnen en de generator worden afzonderlijk beheerd; de HTML wordt niet handmatig inhoudelijk bijgewerkt.
+- **Home:** de methode, scope, registratiebeschrijvingen en bronversie van het gekozen ontwerp.
+- **Raadplegen:** een alleen-lezen projectie van ontwerpgegevens (conceptuele GET), geen live registratie-API.
+- **Itereren:** ontgrendel de feedbackmodus met het eerder afgesproken proefwachtwoord. Feedback wordt lokaal gedeeld tussen de vier viewers in dezelfde browser en publicatiemap. Exporteren levert één JSON-bestand (`modelviewer.iteratie`, schema 2) met per feedbackpunt de broncontext, methode, scope en identificatie. Geen automatische bronmutaties, geen persoonsgegevens; het wachtwoord is een UI-schakelaar, geen authenticatie.
 
+## Afzonderlijke producten
 
-## Generieke compacte registratieviewers — Home en itereren
+- [AGM 2.0-methodeviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/methodeviewer.html) — leesweergave van de methode, rechtstreeks bereikbaar vanuit Home.
+- [Integrale architectuurviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/integraal.html) — apart architectuurproduct (businessarchitectuur en registratieoverstijgende samenhang), met [eigen bronmanifest en generator](integratie/README.md). De detailregistratieviewers zijn de canonieke AGM-weergave; de integrale viewer is geen tweede registratieontwerp.
 
-- [OpenPlan](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/planviewer-compact-proef.html#home)
-- [Brede Intake](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/brede-intake-compact.html#home)
-- [Werk](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/werk-compact.html#home)
-- [Inburgering](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/inburgering-compact.html#home)
+## Historische publicaties
 
-Home, raadplegen en itereren zijn één generieke AGM-service. Home toont de scope en registratiebeschrijvingen uit de bronprojectie van het gekozen model; bestaande deeplinks blijven geldig. Ontgrendel de feedbackmodus met het eerder afgesproken proefwachtwoord. Dit is een client-side UI-schakelaar, geen authenticatie; gebruik geen persoonsgegevens.
+De grote, oudere detailviewers zijn uit de actieve publicatie gehaald. Hun inhoud is volledig aanwezig in de [vastgelegde publicatie vóór opschoning](https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/tree/d74a1f6e86f7b6078165b9f1d1277ed21d950763); de oude URL's geven een korte doorverwijzing in plaats van een 404. Historische hashes worden niet automatisch vertaald naar nieuwe modelelementen.
 
-Feedback blijft lokaal in dezelfde browser en publicatiemap, ook bij het wisselen van registratieontwerp. De export (schema `modelviewer.iteratie`, versie 2) bevat één verzameling met per feedbackpunt een context-ID naar de bijbehorende methode, scope, broncommit, bronmanifest en bouwgegevens. Eerdere lokale Brede Intake-feedback wordt geïmporteerd. De oorspronkelijke opslag blijft intact.
+| Historische publicatie | Vastgelegde HTML |
+| --- | --- |
+| Oude startviewer | [index.html](https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/blob/d74a1f6e86f7b6078165b9f1d1277ed21d950763/index.html) |
+| Oude Planviewer | [planviewer-compact.html](https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/blob/d74a1f6e86f7b6078165b9f1d1277ed21d950763/planviewer-compact.html) |
+| Afzonderlijke Evaluatieviewer | [evaluatieviewer.html](https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/blob/d74a1f6e86f7b6078165b9f1d1277ed21d950763/evaluatieviewer.html) |
+| Oude logische leesinterface | [logische-interface.html](https://github.com/ivorstenbosch-maker/Modelviewer-Sociaal-Domein/blob/d74a1f6e86f7b6078165b9f1d1277ed21d950763/logische-interface.html) |
 
-De service is structureel opgenomen in de [AGM-viewergenerator en het viewercontract](https://github.com/ivorstenbosch-maker/AGM2.0/blob/f0fb20db12d58d784d8955c04a881d9fc8a1f396/activiteiten/Subtooling/modelviewer/VIEWERCONTRACT.md). De vier gepubliceerde viewers gebruiken de ingebedde generieke UI-bundel met behoud van hun bestaande gecomprimeerde bronprojecties; de eerstvolgende volledige regeneratie actualiseert ook de bouwmetadata van de projectie. Het losse `viewer-iteration.js` blijft als compatibiliteitsbestand voor oudere gecachte HTML beschikbaar.
-
-GET betekent hier raadpleging van een statische, brongebonden ontwerpprojectie. Er is geen nieuw live gegevenscontract, geen serveropslag en geen automatische mutatie van bronnen. De historische beoordelingsviewer, de losse methodeviewer en de afzonderlijke integrale viewer blijven ongewijzigd.
+Het losse `viewer-iteration.js` blijft voorlopig als klein compatibiliteitsbestand voor oudere gecachte HTML beschikbaar; de actuele vier viewers hebben de service ingebed. De [oude AGM-repository](https://github.com/ivorstenbosch-maker/AGM) is deprecated en alleen bedoeld voor historische herleidbaarheid.
