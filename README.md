@@ -11,7 +11,7 @@
 
 ## Basis en bronverantwoordelijkheid
 
-Deze publicatie is de eerste toepassing van de [generieke doelarchitectuur voor Raadplegen, Integreren en Itereren](https://github.com/ivorstenbosch-maker/AGM2.0/blob/main/activiteiten/Subtooling/DOELARCHITECTUUR.md) (AGM-bron, toegang vereist). VTB is de tweede toepassing; de bestaande integratieproef is nog domeingebonden en wordt gecontroleerd gegeneraliseerd. De doelarchitectuur wordt centraal onderhouden in AGM2.0, niet in deze publicatierepository.
+Deze publicatie is de eerste toepassing van de [generieke doelarchitectuur voor Raadplegen, Integreren en Itereren](https://github.com/ivorstenbosch-maker/AGM2.0/blob/main/activiteiten/Subtooling/DOELARCHITECTUUR.md) (AGM-bron, toegang vereist). VTB is de tweede toepassing; de integratieservice is generiek. OpenZaak-iteratie is de baselinegedreven proef. De doelarchitectuur wordt centraal onderhouden in AGM2.0, niet in deze publicatierepository.
 
 De vier compacte HTML-viewers zijn gegenereerde, brongebonden publicaties van de ontwerpen in [ArchitectuurSociaalDomein](https://github.com/ivorstenbosch-maker/ArchitectuurSociaalDomein). De [AGM 2.0-viewergenerator en het viewercontract](https://github.com/ivorstenbosch-maker/AGM2.0/blob/main/activiteiten/Subtooling/modelviewer/VIEWERCONTRACT.md) beheren de ene generieke presentatielaag. Deze publicatierepository is geen tweede ontwerpbron. De vier actieve bestanden hebben gelijkwaardige canonieke namen (`openplan.html`, `brede-intake.html`, `werk.html`, `inburgering.html`). De oude actieve adressen verwijzen met behoud van URL-fragment naar hun opvolger, zodat ook bestaande feedbackcontexten bereikbaar blijven.
 
@@ -21,7 +21,7 @@ De vier compacte HTML-viewers zijn gegenereerde, brongebonden publicaties van de
 
 ## Afzonderlijke producten
 
-- [AGM 2.0-methodeviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/methodeviewer.html) — leesweergave van de methode, rechtstreeks bereikbaar vanuit Home.
+- [AGM 2.0-methodeviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/methodeviewer.html) — afgeleide leesweergave van de centrale AGM-bronnen in dezelfde vormgeving als de registratieviewers, rechtstreeks bereikbaar vanuit Home. Genereer in AGM2.0 met `node activiteiten/Subtooling/modelviewer/genereer-methode.mjs`, controleer met `--check` en publiceer de exacte gegenereerde HTML in deze repository. Bewerk de gepubliceerde HTML niet handmatig.
 - [Integrale architectuurviewer](https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/integraal.html) — apart architectuurproduct (businessarchitectuur en registratieoverstijgende samenhang), met [eigen bronmanifest en generator](integratie/README.md). De detailregistratieviewers zijn de canonieke AGM-weergave; de integrale viewer is geen tweede registratieontwerp.
 
 ## Historische publicaties
