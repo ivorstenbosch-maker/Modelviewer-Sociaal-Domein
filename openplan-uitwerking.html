@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Registratieviewer</title>
+<style>
+:root{--surface:#fff;--bg:#f4f6f7;--ink:#172e3b;--muted:#506472;--line:#d6e0e2;--accent:#116b63;--pale:#e2f2ee;--focus:#2669ad}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button,a,input,select,textarea{outline-offset:3px}button:focus-visible,a:focus-visible{outline:2px solid var(--focus)}a{color:var(--accent)}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:8px 12px}button:hover{background:#eef5f3}header{background:#163b43;color:white;padding:19px 29px;display:flex;align-items:center;gap:16px;justify-content:space-between}header h1{font-size:23px;margin:0;font-weight:650}header p{font-size:13px;margin:3px 0 0;color:#d4e5e5}.layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:calc(100vh - 83px)}aside{background:white;border-right:1px solid var(--line);padding:21px 13px}nav{position:sticky;top:0;z-index:3;max-height:100vh;overflow-y:auto}nav button{display:block;width:100%;text-align:left;background:transparent;border:0;margin:3px 0;font-weight:560;padding:10px 12px}nav button[aria-current=page]{background:var(--pale);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}nav h2{color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:16px 12px 7px}main{min-width:0;padding:27px 32px 50px;max-width:1700px;width:100%;margin:auto}h2{font-size:27px;line-height:1.2;margin:0 0 9px}h3{margin:0 0 7px;font-size:18px}p{margin:0 0 12px}.modeloverview{padding:14px 18px;max-width:90ch}.modeloverview p{margin-bottom:8px}.phase{font-weight:650;color:var(--accent);margin-bottom:8px}.context{max-width:80ch;margin-bottom:8px}.intro{color:var(--muted);max-width:80ch;margin-bottom:20px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:180px}.toolbar input,.toolbar select,textarea,select{border:1px solid #b9c9cd;border-radius:6px;padding:9px 11px;background:white;color:var(--ink)}.tablewrap{border:1px solid var(--line);border-radius:10px;overflow:auto;background:white}table{width:100%;border-collapse:collapse;min-width:580px}th{text-align:left;font-size:12px;color:var(--muted);font-weight:650;padding:11px 17px;background:#edf2f3}td{padding:15px 17px;border-top:1px solid var(--line);vertical-align:top}td.name{width:28%;font-weight:650}td.text{max-width:68ch}.termusage{font-size:12px;color:var(--muted);font-weight:500;margin-top:8px}.termdefinition{font-weight:570;margin:0 0 11px}.termnote strong,.termexample strong,.relatedterms strong{display:block;color:var(--muted);font-weight:650;font-size:12px;margin:6px 0 3px}.termnote p,.termexample p{margin:0 0 9px}.termexample{border-left:3px solid #a4c7b9;background:#f2f8f6;padding:7px 10px;margin:9px 0}.relatedterms{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap;margin-top:8px}.relatedterms strong{flex-basis:100%}.relatedlink{padding:1px 5px;background:#eef5f3;color:var(--accent);border:1px solid #d5e5e0;font-size:12px}.term-toggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.term-toggle input{flex:none;min-width:0}.profilefield{min-width:145px;font-weight:650}.profilevalue{white-space:pre-wrap;overflow-wrap:anywhere;min-width:250px;max-width:660px}.profilefull{white-space:pre-wrap;margin-top:8px}.profilevalue summary{cursor:pointer;color:var(--accent)}.rowbtn{text-align:left;border:0;background:transparent;padding:0;color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:3px;white-space:normal}.pill{display:inline-block;font-size:12px;padding:4px 8px;border-radius:5px;background:#edf0f2;color:#435662}.pill.aanpassen{background:#ffedc8;color:#795013}.drawer{margin:0;background:#f8fafb;border-left:3px solid var(--accent);padding:17px 20px;max-width:1100px}.drawer h4{margin:0 0 9px;font-size:15px}.drawer dl{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:10px 0 20px;font-size:14px}.drawer dt{font-weight:600;color:var(--muted)}.drawer dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.notice{font-size:13px;color:var(--muted);margin:8px 0}.diagramhead{display:grid;grid-template-columns:1fr auto;align-items:start;gap:10px}.panel{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}.modeltoolbar{display:flex;gap:8px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.modeltoolbar select{flex:1;min-width:180px}.modeltoolbar button{min-width:39px}.canvas{height:clamp(340px,65vh,800px);background:#fff;overflow:auto;position:relative;padding:16px;overscroll-behavior:contain}.canvas svg{display:block;max-width:none;max-height:none;transform-origin:top left;margin:auto}.canvas .node[data-clickable=true]{cursor:pointer}.canvas .node[data-clickable=true]:hover polygon{stroke:#116b63;stroke-width:2}.sourcebar{padding:11px 15px;border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px}.sourcebar button{font-size:13px}.sourcecode{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f6;padding:15px;margin:0;font-size:12px}.diagramworkspace{display:grid;grid-template-columns:minmax(0,7fr) minmax(230px,3fr);min-width:0}.diagramworkspace .canvas{height:clamp(310px,54vh,660px)}.diagramworkspace .nodeinfo{min-width:0;background:#f1f7f5;padding:17px 19px;border-left:1px solid var(--line);overflow-wrap:anywhere;max-height:clamp(310px,54vh,660px);overflow:auto}.nodeinfo .notice{font-size:14px}.diagram-inline{margin:0}.diagram-inline td{padding:10px 16px 18px;background:#f7faf9}.diagram-inline[hidden]{display:none}.diagram-toggle{margin-top:5px;font-size:13px;font-weight:600;color:var(--accent)}.diagramrefs{margin-top:20px}.diagramrefs details{background:white;border:1px solid var(--line);border-radius:8px;margin:9px 0}.diagramrefs summary{cursor:pointer;font-weight:600;padding:14px 16px}.diagramrefs .panel{border-radius:0 0 8px 8px;border-width:1px 0 0}.diagramworkspace .node[data-selected=true] polygon{stroke:#116b63;stroke-width:2.4}.diagramworkspace .node[data-selected=true]{outline:1px solid #116b63}.diagramworkspace .modeltoolbar{gap:6px}@media(max-width:1100px){.diagramworkspace{grid-template-columns:minmax(0,1fr)}.diagramworkspace .nodeinfo{border-left:0;border-top:1px solid var(--line);max-height:none}}.nodeinfo h3{margin-bottom:5px}.empty{padding:28px;color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:850px){header{padding:15px 17px;align-items:start;flex-wrap:wrap}.layout{display:flex;flex-direction:column}aside{position:sticky;top:0;z-index:6;padding:9px 12px;border-right:0;border-bottom:1px solid var(--line)}nav{position:static;display:flex;gap:4px;overflow:auto}nav h2{display:none}nav button{width:auto;white-space:nowrap}main{margin:0 auto;padding:20px 14px}.drawer dl{grid-template-columns:1fr}.drawer dd{margin-bottom:7px}.canvas{height:56vh}} 
+.rulelabel{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--accent);background:var(--pale);border:1px solid #cfe3dd;border-radius:5px;padding:1px 7px;margin-bottom:7px}td.rule{width:54%}td.rulemeta{font-size:14px}td.rulemeta .pill{margin-bottom:10px}
+/* Compact navigation and a single model workspace. */
+:root{--header-height:83px}
+header{position:sticky;top:0;z-index:20;min-height:76px}
+.model-switch{display:flex;align-items:center;gap:12px;flex-shrink:0;color:#e3eeee;font-size:13px;font-weight:600}
+.model-switch select{min-width:170px;color:white;background:#24535a;border:1px solid #6c9296;border-radius:7px;padding:8px 32px 8px 12px}
+.model-switch option{background:white;color:var(--ink)}
+.layout{grid-template-columns:258px minmax(0,1fr)}
+aside{padding:18px 13px;background:#f8fafb}
+nav{top:calc(var(--header-height) + 10px);max-height:calc(100dvh - var(--header-height) - 25px);padding:3px;scrollbar-width:thin}
+.navgroup{margin-bottom:20px;background:white;border:1px solid #d6e0e2;border-radius:9px;overflow:hidden}
+nav .navgroup h2{display:block;color:#193e46;background:#e6eeef;border-bottom:1px solid #d6e0e2;margin:0;padding:13px 15px;font-size:15px;line-height:1.35;letter-spacing:0;text-transform:none;font-weight:740}
+.navgroup.active h2{background:#dcece8;color:#10534e;border-color:#c7ded7}
+.navitems{padding:6px 6px 8px 13px;border-left:2px solid #d9e8e4;margin-left:10px}
+nav .navitems button{width:100%;margin:2px 0;padding:8px 9px;font-size:14px;line-height:1.4;font-weight:500;white-space:normal;border-radius:5px}
+nav .navitems button[aria-current=page]{font-weight:700;background:#dcefea;box-shadow:inset 3px 0 var(--accent)}
+main{margin:0 auto}
+.intro,.context,.modeloverview{max-width:none;line-height:1.6}
+.intro{margin-bottom:22px}
+.ruletext{font-weight:400;color:var(--ink);line-height:1.6;margin:4px 0 10px}
+.rule-open{font-size:13px;color:var(--accent);border:1px solid #d5e5e0;background:#f5faf8;padding:5px 10px;margin-bottom:5px}
+[data-record],[data-diagram-id]{scroll-margin-top:calc(var(--header-height) + 18px)}
+.profiletabs{display:flex;gap:3px;align-items:end;overflow-x:auto;border-bottom:1px solid #b9c9cd;margin:22px 0 14px;padding:0 3px;scrollbar-width:thin}
+.profiletabs button{white-space:nowrap;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;padding:12px 14px;color:var(--muted);font-weight:600}
+.profiletabs button[aria-selected=true]{border-bottom-color:var(--accent);background:#e2f2ef;color:#075c55}
+.profile-context{color:var(--muted);margin:0 0 14px}
+.modellist{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:12px 0 26px}
+.modelcard{display:flex;gap:16px;justify-content:space-between;align-items:center;text-align:left;background:white;border:1px solid #d6e0e2;padding:17px 18px;border-radius:9px;width:100%;font-weight:660}
+.modelcard small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:5px}
+.modelcard .arrow{color:var(--accent);font-size:19px}
+.model-dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#f4f6f7;color:var(--ink)}
+.model-dialog[open]{display:flex;flex-direction:column}
+.model-dialog::backdrop{background:#163b43}
+body.workspace-open{overflow:hidden}
+.workspace-head{display:flex;align-items:center;gap:16px;justify-content:space-between;background:#163b43;padding:13px 22px;color:white;flex:none}
+.workspace-head h2{font-size:20px;margin:0;line-height:1.4}
+.workspace-head p{margin:3px 0 0;color:#d4e5e5;font-size:12px}
+.workspace-head button{flex:none;color:white;background:#24535a;border-color:#6c9296}
+.model-dialog .panel{border:0;border-radius:0;flex:1;min-height:0;display:flex;flex-direction:column}
+.model-dialog .modeltoolbar{flex:none;background:white;gap:7px}
+.model-dialog .modeltoolbar .hint{font-size:12px;color:var(--muted);margin-left:7px}
+.model-dialog .diagramworkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);flex:1;min-height:0}
+.model-dialog .diagramworkspace.sidebar-closed{grid-template-columns:minmax(0,1fr)}
+.model-dialog .canvas{height:100%;min-height:0;cursor:grab;overscroll-behavior:contain;padding:22px;background:#fff}
+.model-dialog .canvas.dragging{cursor:grabbing;user-select:none}
+.model-dialog .canvas svg{margin:0 auto}
+.model-dialog .nodeinfo{max-height:none;min-height:0;overflow:auto;border-top:0;border-left:1px solid var(--line);background:#f4f8f7}
+.model-dialog .nodeinfo[hidden]{display:none}
+.model-dialog .nodeinfo h3{margin-top:6px}
+.model-dialog .nodeinfo dl{display:grid;grid-template-columns:1fr;gap:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.model-dialog .nodeinfo dt{color:var(--muted);font-weight:650;font-size:12px}
+.model-dialog .nodeinfo dd{margin:0 0 9px;font-size:14px}
+.model-dialog .nodeinfo .profile-link{margin:7px 0;display:block;width:100%;text-align:left;color:var(--accent)}
+.model-dialog .sourcebar{flex:none;background:white}
+.model-dialog .sourcecode{max-height:24vh;overflow:auto;flex:none}
+@media(max-width:850px){
+ header{gap:8px;padding:12px 15px}
+ .model-switch{gap:7px}.model-switch select{min-width:130px}
+ aside{top:var(--header-height);padding:6px 9px;background:#f8fafb}
+ nav{display:flex;max-height:none;gap:8px;padding:2px 0}
+ .navgroup{flex:none;margin:0}
+ nav .navgroup h2{font-size:12px;padding:5px 9px}
+ .navitems{display:flex;border:0;margin:0;padding:3px}
+ nav .navitems button{width:auto;white-space:nowrap;padding:6px 8px;font-size:12px}
+ [data-record],[data-diagram-id]{scroll-margin-top:calc(var(--header-height) + 94px)}
+ .model-dialog .diagramworkspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(110px,29vh)}
+ .model-dialog .diagramworkspace.sidebar-closed{grid-template-rows:minmax(0,1fr)}
+ .model-dialog .nodeinfo{border-left:0;border-top:1px solid var(--line)}
+ .model-dialog .modeltoolbar .hint{display:none}
+ .workspace-head{padding:10px 13px}.workspace-head h2{font-size:16px}
+}
+
+/* Separate inline conceptual views and the detailed model workspace. */
+.decision-title{display:block;margin:4px 0 7px;font-size:15px;line-height:1.45}
+.method-context{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;color:var(--accent);font-size:13px;font-weight:650;margin:0 0 10px}
+.method-context a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.navbottom{border-top:1px solid var(--line);margin:9px 0 4px;padding-top:10px}
+nav .navbottom button{background:white;border:1px solid var(--line);font-size:14px;font-weight:650;padding:12px}
+nav .navbottom button[aria-current=page]{background:var(--pale);box-shadow:inset 3px 0 var(--accent)}
+.inline-model{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.inline-model .diagramworkspace{grid-template-columns:minmax(0,7fr) minmax(210px,3fr)}
+.inline-model .canvas{height:clamp(280px,52vh,620px);cursor:grab}
+.inline-model .canvas.dragging{cursor:grabbing;user-select:none}
+.inline-model .nodeinfo{max-height:clamp(280px,52vh,620px)}
+.inline-model .diagramworkspace.sidebar-closed{grid-template-columns:minmax(0,1fr)}
+.inline-model .nodeinfo[hidden]{display:none}
+.outputlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+.outputcard{background:white;border:1px solid var(--line);padding:20px;border-radius:9px}
+.outputcard p{margin:8px 0 12px;color:var(--muted)}
+@media(max-width:850px){.inline-model .diagramworkspace{grid-template-columns:minmax(0,1fr)}.inline-model .nodeinfo{border-left:0;border-top:1px solid var(--line);max-height:none}.navbottom{flex:none;padding:0;border:0;margin:0;align-self:center}nav .navbottom button{white-space:nowrap;margin:0}}
+
+.canvas .attribute-row[data-clickable=true]{cursor:pointer}
+.canvas .attribute-row[data-clickable=true]:hover polygon,.canvas .attribute-row[data-selected=true] polygon,.canvas .attribute-row[data-clickable=true]:focus-visible polygon{fill:#d8eee8;stroke:#116b63;stroke-width:2}
+.canvas .attribute-row[data-selected=true] text{font-weight:600;fill:#0c554d}
+.nodeinfo .enum-values dt{font-size:14px;color:var(--ink)}.nodeinfo .enum-values dd{color:var(--muted);margin-bottom:6px}
+.canvas .edge[data-clickable=true]{cursor:pointer}.canvas .edge[data-clickable=true]:hover path,.canvas .edge[data-selected=true] path{stroke:#116b63;stroke-width:2.5}.profilevalue .pill{margin-top:8px}
+
+/* Situering: source-bound, comparable registration descriptions. */
+.situ-list{display:grid;gap:18px}.situ-card{border:1px solid var(--line);border-radius:10px;background:white;overflow:hidden}.situ-card.situ-selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.situ-head{padding:18px 22px 14px;background:#edf5f4;border-bottom:1px solid var(--line)}.situ-head h3{margin:0;color:#155a55;font-size:19px}.situ-subtitle{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:12px;margin:6px 0}.situ-subtitle span+span:before{content:"·";padding-right:12px}.situ-purpose{margin:8px 0 0;font-weight:550;line-height:1.55}.situ-status{background:#fffaec;border-left:3px solid #d5ab45;padding:9px 13px;color:#664f25;font-size:13px;margin:8px 0 18px}
+.situ-body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;padding:17px 22px}.situ-body.situ-single{grid-template-columns:1fr}.situ-side{border-left:1px solid var(--line);padding-left:22px}.situ-single .situ-side{display:none}.situ-section h4,.situ-relation-group h4{font-size:13px;color:var(--muted);margin:0 0 7px;font-weight:700}.situ-section p,.situ-section ul{margin:0 0 15px;line-height:1.55}.situ-section ul{padding-left:19px}.situ-section li+li{margin-top:5px}.situ-relations{border-top:1px solid var(--line);padding:11px 22px}.situ-relations summary{cursor:pointer;color:var(--accent);font-weight:650;font-size:14px}.situ-relations[open] summary{margin-bottom:13px}.situ-relation-group dl{display:grid;grid-template-columns:minmax(155px,1fr) minmax(0,3fr);gap:8px 14px;margin:0 0 18px}.situ-relation-group dd{margin:0;line-height:1.5}.situ-relation-group dt button{text-align:left;white-space:normal}.situ-sources{padding-left:18px;margin:10px 0}.situ-sources li{margin:5px 0;overflow-wrap:anywhere}
+@media(max-width:850px){.situ-body{grid-template-columns:1fr;gap:12px}.situ-side{border-left:0;border-top:1px solid var(--line);padding:15px 0 0}.situ-relation-group dl{grid-template-columns:1fr;gap:4px}.situ-relation-group dd{margin:0 0 10px}.situ-head,.situ-body,.situ-relations{padding-left:15px;padding-right:15px}}
+.outputcard details{margin:12px 0}.outputcard summary{cursor:pointer;line-height:1.55}.outputcard summary div{font-weight:400;overflow-wrap:anywhere;font-family:monospace;font-size:.88rem}.outputcard pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30rem;overflow:auto;background:#f3f6f7;padding:12px;border:1px solid #d5e0e3;border-radius:4px;font-size:.8rem}.outputcard td{vertical-align:top}.outputcard td:first-child{width:7rem;font-weight:600}.outputcard .tablewrap{overflow-x:auto}
+
+/* Objecttype details: attributes are structured content, not source metadata. */
+.object-attributes{margin-bottom:20px}
+.attribute-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.object-attributes table{min-width:560px;width:100%;border-collapse:collapse;table-layout:auto}
+.object-attributes th,.object-attributes td{padding:10px 12px;vertical-align:top;overflow-wrap:anywhere;white-space:normal}
+.object-attributes tbody th{background:var(--surface);border-top:1px solid var(--line);font-size:14px;color:var(--ink);font-weight:600;min-width:120px}
+.object-attributes tbody td{font-size:14px}
+.object-attributes td:last-child,.object-attributes thead th:last-child{white-space:nowrap}
+
+/* Object-centred logical models: source attributes and relation roles in one card. */
+.diagram-mode,.diagram-zoom{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.diagram-zoom[hidden],.logical-cards[hidden]{display:none}
+.diagram-mode{padding:3px;background:#edf2f3;border-radius:8px}
+.diagram-mode button{border-color:transparent;background:transparent;padding:7px 10px}
+.diagram-mode button[aria-pressed=true]{background:white;border-color:#b4ccc5;color:var(--accent);font-weight:650;box-shadow:0 1px 2px #172e3b15}
+.model-dialog .canvas.object-mode{cursor:auto;background:#f4f6f7}
+.logical-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;gap:18px}
+.logical-card{min-width:0;background:white;border:1px solid #bdcfce;border-radius:9px;overflow:hidden}
+.logical-card-title{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;border:0;border-bottom:1px solid #bdcfce;border-radius:0;background:#e4efed;color:#153f42;font-size:16px;font-weight:700;padding:12px 14px;overflow-wrap:anywhere}
+.logical-card h4{margin:0;padding:8px 13px 5px;color:var(--muted);background:#f7f9f9;border-top:1px solid var(--line);font-size:12px;font-weight:650}
+.logical-property{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(30px,auto);align-items:start;gap:8px;text-align:left;border:0;border-radius:0;border-top:1px solid #edf1f1;padding:9px 13px;font-size:13px;overflow-wrap:anywhere}
+.logical-property .property-name{font-weight:600}.logical-property .property-type{color:var(--muted)}.logical-property .property-card{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.logical-property .external-label{display:block;color:#506472;font-size:11px}
+.logical-property[data-selected=true],.logical-card-title[data-selected=true]{background:#d8eee8;box-shadow:inset 3px 0 var(--accent)}
+.logical-card button:focus-visible{outline-offset:-3px}
+
+/* Explicit, accessible metadata labels shared by every glossary perspective. */
+.termmeta{line-height:1.45;margin-top:3px;white-space:normal;overflow-wrap:anywhere}
+.termmeta strong{font-weight:600;color:inherit}
+.term-legend{margin:0 0 12px;padding:10px 12px;border:1px solid #d5dfe6;border-radius:6px;background:#fff}
+.term-legend summary{cursor:pointer;font-weight:600}
+.term-legend dl{display:grid;grid-template-columns:minmax(125px,200px) 1fr;gap:6px 12px;margin:12px 0 0}
+.term-legend dt{font-weight:600}.term-legend dd{margin:0}
+@media(max-width:650px){.term-legend dl{display:block}.term-legend dd{margin:0 0 8px}}
+
+/* Source-bound overview perspectives. */
+.model-overview[hidden]{display:none}
+.model-overview{max-width:1180px;margin:0 auto}
+.overview-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.overview-tabs button{font-weight:600;background:white}
+.overview-tabs button[aria-pressed=true]{background:#e4efed;color:#155a55;border-color:#76a29b}
+.overview-body{background:#fff;border:1px solid #bdcfce;border-radius:10px;padding:20px;overflow:auto}
+.overview-body h3{margin:0 0 12px;font-size:17px;color:#153f42;font-weight:650}
+.overview-body>svg{display:block;width:100%;height:auto;max-height:520px;min-height:180px;margin:0 auto;overflow:visible}
+.overview-body .node[data-clickable=true]{cursor:pointer}
+.overview-body .node[data-selected=true] path,.overview-body .node[data-clickable=true]:hover path,.overview-body .node[data-clickable=true]:focus-visible path{fill:#c9e6de;stroke:#116b63;stroke-width:2}
+.overview-choices{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:grid;gap:8px}
+.overview-choices h4{margin:0;color:var(--ink);font-size:14px}
+.overview-choice{display:grid;gap:4px;text-align:left;white-space:normal;padding:11px 14px;background:#f7faf9}
+.overview-choice span{color:#155a55;font-weight:600}.overview-choice small{color:var(--muted)}
+.overview-choice[data-selected=true]{background:#d8eee8;border-color:#116b63}
+.overview-legend{font-size:12px;color:var(--muted);margin:14px 0 0}
+
+/* Structured effective specifications; no flattened source previews. */
+.profilevalue{white-space:normal;vertical-align:top}
+.profile-structure{display:grid;grid-template-columns:minmax(105px, min(30%, 180px)) minmax(0,1fr);gap:7px 12px;margin:0;white-space:normal;overflow-wrap:anywhere;align-items:start}
+.profile-structure dt{font-weight:600;color:var(--muted);margin:0}
+.profile-structure dd{margin:0;min-width:0}
+.profile-list{margin:0;padding-left:1.2em;line-height:1.55}
+.profile-list li+li{margin-top:3px}
+.profile-details h4{margin:16px 0 8px}
+.profile-details h4:first-child{margin-top:0}
+.profile-details .profile-structure{margin-bottom:14px}
+@media(max-width:680px){.profile-structure{display:block}.profile-structure dt{margin-top:8px}.profile-structure dd{margin:2px 0 6px}}
+
+/* Rule and operation references are substantive reading text, not compact tags. */
+.profilevalue .relatedlink,.profile-details .relatedlink{font-size:inherit;text-align:left;white-space:normal;padding:0;border:0;background:transparent;text-decoration:underline;text-underline-offset:2px}
+.profile-roles{grid-template-columns:minmax(115px,42%) minmax(0,1fr);gap:10px 14px}
+@media(max-width:680px){.profile-roles{display:block}}
+
+/* Source-bound functional summary for composed viewers. */
+.functional-summary>h4{margin:24px 0 10px;font-size:1.04rem}
+.functional-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.functional-card{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--surface);min-width:0}
+.functional-card h4{margin:0 0 5px;font-size:1.05rem}
+.functional-card .rowbtn,.functional-support .rowbtn{font-size:inherit;text-align:left}
+.functional-role{font-weight:600;color:var(--accent);margin:0 0 10px}
+.functional-card p{margin:8px 0 12px}
+.functional-card strong{font-size:.92em}
+.functional-concepts{margin:6px 0 14px;padding-left:20px}
+.functional-wide{grid-column:1/-1;border-color:var(--accent)}
+.functional-functions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.functional-functions>section{border:1px solid var(--line);border-radius:6px;padding:14px;background:#f7faf9}
+.functional-functions h5{margin:0;font-size:1rem}
+.functional-support{display:grid;grid-template-columns:minmax(160px,30%) 1fr;gap:0;margin:0}
+.functional-support dt,.functional-support dd{border-top:1px solid var(--line);margin:0;padding:10px 4px;overflow-wrap:anywhere}
+.functional-cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:8px 0 10px}
+.functional-cycle li{padding:10px 12px;border-left:3px solid var(--accent);background:#f7faf9;border-radius:4px}
+.functional-cycle p{margin:3px 0 0}
+@media(max-width:1100px){.functional-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.functional-cycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.functional-cards,.functional-functions,.functional-cycle,.functional-support{grid-template-columns:1fr}.functional-support dd{border-top:0;padding-top:0}}
+
+/* Consistent, source-bound reading order for registration summaries. */
+.registration-home-section{margin:14px 0}
+.registration-home-section h4{font-size:.98rem;margin:0 0 4px;color:var(--ink)}
+.registration-home-section p{margin:4px 0 8px;line-height:1.55}
+.registration-home-section ul,.registration-home-questions ul{margin:6px 0 8px;padding-left:22px}
+.registration-home-questions{margin:12px 0}
+.registration-home-questions summary{font-weight:600;cursor:pointer}
+</style></head>
+<body><header><div><h1 id="title"></h1><p id="status"></p></div><div class="model-switch"><label for="model-select">Registratieontwerp</label><select id="model-select"></select></div></header>
+<div class="layout"><aside><nav id="nav" aria-label="Onderdelen"></nav></aside><main id="main"></main></div><dialog class="model-dialog" id="workspace" aria-labelledby="workspace-title"></dialog>
+<script id="data" type="application/octet-stream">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</script>
+<script>"use strict";
+/* Applicatieservice Itereren — generieke compacte AGM-registratieviewer. */
+window.createViewerIteration = function(D,P,{E,append,button,source,go}) {
+  const VERSION="2.3.0";
+  const storageKey="modelviewer.iteratie.v2:"+new URL(".",location.href).pathname;
+  const legacyKey="modelviewer.iteratie.brede-intake.v1";
+  const sessionKey=storageKey+".unlocked";
+  const model=P.modellen?.find(m=>m.actief);
+  const modelName=model?.naam||D.titel;
+  const modelId=model?.id||D.project||D.titel;
+  const viewerURL=()=>{const u=new URL(location.href);u.search="";u.hash="";return u.href;};
+  const registry=D.categorieen.find(c=>c.id==="registraties")?.records||[];
+  const method={naam:"AGM 2.0",outputcontract:D.bouw?.outputcontract,url:P.methodeviewerUrl||(new URL("methodeviewer.html",location.href).protocol==="file:"?"https://ivorstenbosch-maker.github.io/Modelviewer-Sociaal-Domein/methodeviewer.html":new URL("methodeviewer.html",location.href).href),bron:"https://github.com/ivorstenbosch-maker/AGM2.0",activiteiten:P.activiteiten};
+  const scope={project:D.project,kern:D.kern,raadpleging:D.begrippenprofiel?"GET (conceptueel): alleen-lezen projectie van het centrale begrippenkader; geen live registratiegegevens.":"GET (conceptueel): alleen-lezen projectie van gekoppelde ontwerpregistraties; geen live registratie-API of persoonsgegevens.",...(D.begrippenprofiel?{begrippenkader:D.begrippenprofiel}:{}),...(D.domeinprofiel?{domeinprofiel:D.domeinprofiel}:{}),...(D.begrippenprojectie?{begrippenprojectie:D.begrippenprojectie}:{}),registraties:registry.map(r=>({id:r.id,naam:r.naam,doel:r.details?.Doel,afbakening:r.details?.Afbakening,verantwoordelijkheid:r.tekst,conceptuele_inhoud:r.details?.["Conceptuele inhoud"],open_vragen:r.details?.["Open vragen"],bron:r.bron,samenhang:r.samenhang,bronnen:r.bronnen})),onderdelen:D.categorieen.map(c=>({id:c.id,naam:c.naam,aantal:c.records.length}))};
+  const version={viewer:VERSION,broncommit:D.broncommit,bouw:D.bouw};
+  const descriptor={naam:D.titel,url:viewerURL(),model:modelId,...version};
+  const contextId=JSON.stringify([D.project||modelId,D.broncommit||null,D.bouw?.config_sha256||null]);
+  const currentContext={viewer:descriptor,methode:method,scope,bronmanifest:D.bronmanifest||{},...(D.baseline?{baseline:D.baseline}: {})};
+  // Only an explicit receipt for this project and exact exported context acknowledges a point.
+  const receipt=D.feedbackafhandeling;
+  const acknowledged=new Set((receipt?.schema==="agm.iteratie-afhandeling/1.0"&&receipt.project===D.project&&Array.isArray(receipt.afgehandeld)?receipt.afgehandeld:[])
+    .filter(x=>x?.status==="verwerkt"&&typeof x.id==="string"&&typeof x.contextId==="string")
+    .map(x=>JSON.stringify([x.id,x.contextId])));
+  const isAcknowledged=e=>e.project===D.project&&acknowledged.has(JSON.stringify([e.id,e.contextId]));
+  function reconcile(next){
+    const pending=next.filter(e=>!isAcknowledged(e));
+    const used=new Set([contextId,...pending.map(e=>e.contextId)]);
+    for(const key of Object.keys(contexts))if(!used.has(key))delete contexts[key];
+    return pending;
+  }
+  let unlocked=false, entries=[], contexts={}, storageWarning="", memoryOnly=false;
+  try {unlocked=sessionStorage.getItem(sessionKey)==="1"||sessionStorage.getItem(legacyKey+".unlocked")==="1";}catch{}
+  function readEntries(){
+    if(memoryOnly)return;
+    try {
+      const stored=localStorage.getItem(storageKey);let migration=false;
+      if(stored){const v=JSON.parse(stored);if(!Array.isArray(v?.feedback)||!v.contexten||typeof v.contexten!=="object")throw Error("Ongeldig formaat");entries=v.feedback;contexts=v.contexten;}
+      else {const raw=localStorage.getItem(legacyKey);entries=raw?JSON.parse(raw):[];contexts={};migration=!!raw;}
+      if(!Array.isArray(entries)||entries.some(e=>!e?.context||typeof e.tekst!=="string"))throw Error("Ongeldig feedbackformaat");
+      entries=entries.map(e=>{if(e.contextId)return e;const key=JSON.stringify([e.project||e.viewer?.model||"brede-intake",e.viewer?.broncommit||null,e.viewer?.bouw?.config_sha256||null]);if(!Object.hasOwn(contexts,key)){contexts[key]={viewer:e.viewer,scope:{project:e.project,verwijzing:e.viewer?.url,opmerking:"Bestaand feedbackpunt uit de eerste proef; volledige context volgt wanneer dezelfde bronprojectie wordt geopend."},methode:{naam:"AGM 2.0",outputcontract:e.viewer?.bouw?.outputcontract,bron:method.bron,url:method.url},bronmanifest:{},legacy:true};}return {...e,contextId:key};});
+      migration=migration||contexts[contextId]?.legacy===true;
+      contexts[contextId]=currentContext;
+      const before=entries.length;
+      entries=reconcile(entries);
+      if(migration||entries.length!==before)localStorage.setItem(storageKey,JSON.stringify({feedback:entries,contexten:contexts}));
+    }
+    catch{memoryOnly=true;entries=Array.isArray(entries)?entries.filter(e=>e?.context&&typeof e.tekst==="string"):[];contexts=contexts&&typeof contexts==="object"?contexts:{[contextId]:currentContext};contexts[contextId]=currentContext;storageWarning="Lokale opslag kan niet worden gelezen of bijgewerkt. Bestaande opslag wordt niet overschreven; exporteer feedback vóór het sluiten.";}
+  }
+  readEntries();
+  function saveEntries(next){
+    next=reconcile(next);
+    try{if(memoryOnly)throw Error("Lokale opslag niet beschikbaar");contexts[contextId]=currentContext;localStorage.setItem(storageKey,JSON.stringify({feedback:next,contexten:contexts}));entries=next;storageWarning="";}
+    catch{memoryOnly=true;entries=next;storageWarning="Lokale opslag is niet beschikbaar. Exporteer nu om je feedback te bewaren.";}
+    refresh();
+  }
+  const pageURL=(page,id)=>viewerURL()+"#"+encodeURIComponent(page)+(id?"/"+encodeURIComponent(id):"");
+  const pageTitle=page=>page==="home"?"Home":P.navigatie.labels[page]||D.categorieen.find(c=>c.id===page)?.naam||page;
+  const targetPage=page=>({niveau:"pagina",pagina:page,label:pageTitle(page),url:pageURL(page),agmActiviteiten:P.paginaActiviteiten[page]||[]});
+  const targetViewer=()=>({niveau:"viewer",label:D.titel,url:pageURL("home")});
+  function targetRecord(page,r,extra={}){
+    const linkId=page==="specificaties"?r.niveau+"|"+r.onderdeel:r.id;
+    return {...targetPage(page),niveau:page==="registraties"?"registratie":"detail",id:r.id,label:[r.element,r.naam].filter(Boolean).join(" — ")||r.id,url:pageURL(page,linkId),bron:r.bron,bronpad:r.bronpad,bronveld:r.bronveld,sha256:r.sha256,registratieId:page==="registraties"?r.id:r.registratie_id||((r.niveau==="registratie"||r.niveau==="registermetadata")?r.onderdeel:undefined),specificatieniveau:r.niveau,onderdeel:r.onderdeel,bronverwijzing:r.details?.Bronverwijzing,...(r.baselineTarget?{baselineTarget:r.baselineTarget}:{}),...(r.broncontext?{broncontext:r.broncontext}:{}),...extra};
+  }
+  function diagramTarget(d,element){
+    const page=(d.perspectief==="conceptueel-samenhang"||(d.perspectief==="conceptueel"&&d.registraties?.length!==1))?"samenhang":"modellen";
+    return {...targetPage(page),niveau:"detail",id:d.id,label:d.titel,bron:d.bron,bronpad:d.bronpad,bronveld:d.bronveld,sha256:d.sha256,diagramId:d.id,registraties:d.registraties,url:page==="samenhang"?pageURL(page,"diagram")+"/"+encodeURIComponent(d.id):pageURL(page,d.id),...element};
+  }
+  // Only feedback on this source projection is marked; the collection retains other versions.
+  const markers=new WeakMap();
+  function targetKey(t){
+    // A concept or objecttype selected through a diagram is the same catalogue record.
+    const diagramSpecific=t.pagina==="modellen"||t.pagina==="samenhang"&&t.diagramId;
+    return JSON.stringify([t.niveau,t.pagina,t.id,t.specificatieniveau,t.onderdeel,diagramSpecific?t.diagramId:null,diagramSpecific?t.diagramElementId:null]);
+  }
+  const diagramPages=new Map((D.diagrammen||[]).map(d=>[d.id,diagramTarget(d).pagina]));
+  function feedbackCount(target,scope){
+    return entries.filter(e=>e.contextId===contextId&&(
+      scope==="pagina"?(e.context.pagina===target.pagina||diagramPages.get(e.context.diagramId)===target.pagina):
+      scope==="diagram"?e.context.diagramId===target.diagramId:
+      targetKey(e.context)===targetKey(target))).length;
+  }
+  function updateMarker(el){
+    const m=markers.get(el);if(!m)return;
+    const n=feedbackCount(m.target,m.scope), label=n+" feedbackpunt"+(n===1?"":"en")+" op deze bronversie";
+    el.setAttribute("data-feedback-count",String(n));
+    if(m.kind==="note"){
+      el.textContent=m.text+(n?" · 💬 "+n:"");
+      el.setAttribute("aria-label",m.label+(n?" — "+label:""));
+    }else if(m.kind==="diagram"){
+      el.setAttribute("aria-label",m.label+(unlocked&&n?" — "+label:""));
+    }else{
+      el.hidden=!n;el.textContent=n?"💬 "+n:"";el.setAttribute("aria-label",label);el.title=label;
+    }
+  }
+  function bindMarker(el,target,scope,kind,text,label){
+    markers.set(el,{target,scope,kind,text,label});el.setAttribute("data-iteration-marker","");updateMarker(el);return el;
+  }
+  const marker=(target,scope)=>bindMarker(E("span",null,"iteration-only iteration-marker"),target,scope,"badge");
+  const markDiagramElement=(el,target,label)=>bindMarker(el,target,"exact","diagram",null,label);
+  const style=E("style");
+  style.textContent=".iteration-only{display:none!important}body.iteration-enabled .iteration-only{display:inline-flex!important}.iteration-note{font-size:12px;padding:4px 8px;color:var(--accent);border:1px solid #b5d4cb;background:#f4faf8;margin:6px 6px 2px 0;align-items:center;gap:4px}.iteration-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.iteration-controls button{font-size:13px}.iteration-controls .iteration-toggle{background:#24535a;color:white;border:1px solid #6c9296}.iteration-controls .iteration-toggle[aria-pressed=true]{background:#e2f2ee;color:#10534e}.iteration-count{color:#d4e5e5;font-size:12px}.iteration-header{display:flex;gap:10px;justify-content:space-between;align-items:start;flex-wrap:wrap}.iteration-home{display:grid;gap:18px}.iteration-intro{background:#e5f1ee;border:1px solid #c9ded7;border-radius:10px;padding:20px 24px}.iteration-home h3{margin-bottom:10px}.iteration-home .outputlist{margin:0}.iteration-reg-list{display:grid;gap:10px}.iteration-reg-list article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}.iteration-reg-list p{margin:6px 0}.iteration-reg-list strong{color:var(--muted);font-size:13px}.iteration-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.iteration-dialog{color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:23px;width:min(92vw,640px);max-height:88dvh;overflow:auto;box-shadow:0 12px 50px #163b4340}.iteration-dialog::backdrop{background:#163b4380}.iteration-dialog h2{font-size:22px}.iteration-dialog textarea,.iteration-dialog input{width:100%;margin:7px 0 12px;padding:9px;border:1px solid #b9c9cd;border-radius:6px}.iteration-dialog textarea{min-height:110px;resize:vertical}.iteration-dialog .primary{background:var(--accent);color:white;border-color:var(--accent)}.iteration-dialog .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}.iteration-item{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.iteration-item p{white-space:pre-wrap;margin:6px 0}.iteration-item small{color:var(--muted)}.iteration-error{color:#874416;font-size:13px}.iteration-dialog label{display:block;font-weight:650}.iteration-dialog .notice{margin:8px 0}@media(max-width:850px){.iteration-controls{flex-wrap:wrap}.iteration-intro{padding:16px}.iteration-header{gap:4px}}";
+  style.textContent+=".iteration-marker{align-items:center;font-size:12px;font-weight:650;white-space:nowrap;color:#754407;background:#fff0ca;border:1px solid #d6ad66;border-radius:12px;padding:2px 6px;margin-left:6px}.iteration-marker[hidden]{display:none!important}.iteration-note:not([data-feedback-count=\"0\"]){color:#754407;background:#fff0ca;border-color:#d6ad66}body.iteration-enabled .canvas .node[data-iteration-marker]:not([data-feedback-count=\"0\"]){outline:2px dashed #956000;outline-offset:3px}body.iteration-enabled .canvas .edge[data-iteration-marker]:not([data-feedback-count=\"0\"]) path{stroke:#956000;stroke-width:3;stroke-dasharray:6 3}";
+  document.head.append(style);
+  const modal=E("dialog",null,"iteration-dialog");modal.setAttribute("aria-labelledby","iteration-dialog-title");document.body.append(modal);
+  let controls,toggle,count,review;
+  function refresh(){
+    document.body.classList.toggle("iteration-enabled",unlocked);
+    if(toggle){toggle.textContent=unlocked?"Feedbackmodus sluiten":"Feedbackmodus";toggle.setAttribute("aria-pressed",String(unlocked));}
+    if(count)count.textContent=entries.length+" feedbackpunt"+(entries.length===1?"":"en");
+    if(review)review.textContent="Verzameling ("+entries.length+")";
+    for(const el of document.querySelectorAll("[data-iteration-marker]"))updateMarker(el);
+  }
+  function setUnlocked(value){unlocked=value;try{sessionStorage.removeItem(legacyKey+".unlocked");if(value)sessionStorage.setItem(sessionKey,"1");else sessionStorage.removeItem(sessionKey);}catch{}refresh();}
+  function openModal(title){
+    modal.replaceChildren();let h=E("h2",title);h.id="iteration-dialog-title";modal.append(h);if(!modal.open)modal.showModal();
+  }
+  function actions(...buttons){const row=E("div",null,"actions");append(row,...buttons);modal.append(row);}
+  function warning(){if(storageWarning)modal.append(E("p",storageWarning,"iteration-error"));}
+  function unlock(){
+    openModal("Feedbackmodus ontgrendelen");
+    modal.append(E("p","Voer het proefwachtwoord in. Dit is een lokale modus voor de publieke viewer, geen echte toegangsbeveiliging.","notice"));
+    const form=E("form"),label=E("label","Wachtwoord"),pw=E("input"),msg=E("p",null,"iteration-error");
+    pw.type="password";pw.required=true;pw.id="iteration-password";label.htmlFor=pw.id;pw.autocomplete="off";msg.setAttribute("role","alert");
+    const submit=E("button","Ontgrendelen","primary");submit.type="submit";
+    append(form,label,pw,msg,append(E("div",null,"actions"),button("Annuleren",()=>modal.close()),submit));modal.append(form);
+    form.onsubmit=e=>{e.preventDefault();if(pw.value!=="itereren"){msg.textContent="Onjuist wachtwoord.";pw.focus();return;}setUnlocked(true);modal.close();};
+    pw.focus();
+  }
+  function capture(target){
+    if(!unlocked)return;
+    openModal("Feedback toevoegen");
+    modal.append(E("p",target.niveau+" · "+target.label,"notice"));
+    if(target.id)modal.append(E("p","Identificatie: "+target.id,"notice"));
+    const form=E("form"),label=E("label","Verbeterpunt of vraag"),input=E("textarea"),msg=E("p",null,"iteration-error");
+    input.id="iteration-feedback";input.required=true;input.maxLength=2000;input.placeholder="Wat moet anders, en waarom?";label.htmlFor=input.id;
+    const submit=E("button","Toevoegen","primary");submit.type="submit";msg.setAttribute("role","alert");
+    append(form,label,input,E("p","Gebruik geen persoonsgegevens of cliëntinformatie. Feedback wijzigt de bronnen niet.","notice"),msg,append(E("div",null,"actions"),button("Annuleren",()=>modal.close()),submit));modal.append(form);
+    form.onsubmit=e=>{e.preventDefault();const tekst=input.value.trim();if(!tekst){msg.textContent="Voer feedback in.";return;}readEntries();saveEntries([...entries,{id:crypto.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2),tijdstip:new Date().toISOString(),tekst,context:target,contextId,project:D.project,viewer:descriptor}]);if(storageWarning){showReview();}else modal.close();};
+    input.focus();
+  }
+  function note(target,text="Feedback"){
+    const b=button(text,()=>capture(target),"iteration-only iteration-note");
+    return bindMarker(b,target,"exact","note",text,"Feedback op "+target.niveau+": "+target.label);
+  }
+  function exportFile(){
+    if(!unlocked)return;readEntries();refresh();
+    const used=new Set([contextId,...entries.map(e=>e.contextId).filter(Boolean)]);
+    const payload={schema:"modelviewer.iteratie",schemaVersie:2,gegenereerdOp:new Date().toISOString(),viewer:descriptor,methode:method,scope,bronmanifest:D.bronmanifest||{},ontwerpcontexten:Object.fromEntries([...used].filter(k=>Object.hasOwn(contexts,k)).map(k=>[k,contexts[k]])),...(D.baseline?{baseline:D.baseline}:{}),verwerkingsinstructie:"Gebruik contextId van elk feedbackpunt om de corresponderende ontwerpcontext, scope, methode en bronversie op te zoeken. Beoordeel elk feedbackpunt binnen die afbakening. Bij een samengestelde projectie is broncontext (indien aanwezig) de bronidentiteit en broncommit van het exacte detail; de algemene viewercommit is niet noodzakelijk de ontwerpcommit. Verwerk geaccepteerde punten structureel in de gezaghebbende ontwerpbronnen, herleid via broncommit, bronpad, bronveld en ID. Bij een baselineprofiel: wijzig nooit de bevroren upstreambron, leg het voorstel vast in de afzonderlijke delta op de exacte baselineTarget en bronhash. Verifieer wijzigingen, voeg uitsluitend daadwerkelijk verwerkte ID/contextId-paren toe aan de cumulatieve projectgebonden feedbackafhandeling (agm.iteratie-afhandeling/1.0, status verwerkt), en genereer vervolgens de viewer opnieuw; verander geen brondata zonder beoordeling.",feedback:entries};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+"\n"],{type:"application/json"})),a=E("a");a.href=url;a.download="modelviewer-iteratie-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  function showReview(){
+    if(!unlocked)return;readEntries();refresh();openModal("Feedbackverzameling");warning();
+    modal.append(E("p",entries.length+" feedbackpunten uit de gekoppelde ontwerpviewers · lokaal in deze browser opgeslagen. Exporteer om de iteratie over te dragen. Exporteren verwijdert niets. Bevestigd verwerkte feedback verdwijnt automatisch bij een nieuwe publicatie.","notice"));
+    if(!entries.length)modal.append(E("p","Nog geen feedback verzameld."));
+    for(const entry of entries){
+      const item=E("article",null,"iteration-item");
+      append(item,E("strong",(entry.viewer?.naam||entry.viewer?.model||entry.project||"Viewer")+" · "+entry.context.niveau+" · "+entry.context.label),E("p",entry.tekst),E("small",entry.context.id||entry.context.pagina||"Viewer"),E("div",null,"actions"));
+      item.lastElementChild.append(source(entry.context.url,"Naar context"),button("Verwijderen",()=>{if(confirm("Dit feedbackpunt verwijderen?")){readEntries();saveEntries(entries.filter(x=>x.id!==entry.id));showReview();}}));modal.append(item);
+    }
+    const exp=button("Exporteer JSON",exportFile,"primary");exp.disabled=!entries.length;
+    actions(button("Sluiten",()=>modal.close()),exp);
+  }
+  function mount(){
+    controls=E("div",null,"iteration-controls");
+    toggle=button("Feedbackmodus",()=>unlocked?setUnlocked(false):unlock(),"iteration-toggle");
+    review=button("Verzameling",showReview,"iteration-only");
+    count=E("span",null,"iteration-only iteration-count");count.setAttribute("role","status");
+    append(controls,toggle,note(targetViewer(),"Feedback op viewer"),review,count);document.querySelector("header").append(controls);
+    window.addEventListener("storage",e=>{if(e.key===storageKey||e.key===legacyKey){readEntries();refresh();}});
+    refresh();
+  }
+  function functionalHome(spec){
+    const section=E("section",null,"outputcard functional-summary");
+    append(section,E("h3","Functionele samenhang van de registraties"),E("p",spec.inleiding));
+    const regTitle=(r)=>button(r.titel,()=>go("registraties",r.id),"rowbtn");
+    const content=(items)=>{const ul=E("ul",null,"functional-concepts");for(const item of items)ul.append(E("li",item));return ul;};
+    const cards=E("div",null,"functional-cards");
+    for(const r of spec.registraties){
+      const card=E("article",null,"functional-card"+(r.functies?" functional-wide":""));
+      append(card,append(E("h4"),regTitle(r)),E("p",r.rol,"functional-role"),E("p",r.verantwoordelijkheid));
+      if(r.inhoud)append(card,E("strong","Conceptuele inhoud"),content(r.inhoud));
+      if(r.functies){const functions=E("div",null,"functional-functions");for(const f of r.functies)append(functions,append(E("section"),E("h5",f.titel),E("p",f.tekst),content(f.inhoud)));card.append(functions);}
+      if(r.samenhang)card.append(E("p",r.samenhang));
+      const sourceReg=registry.find(x=>x.id===r.id);if(sourceReg?.viewerlink)card.append(source(sourceReg.viewerlink,"Bekijk registratieontwerp"));
+      cards.append(card);
+    }
+    section.append(cards,E("h4","Ondersteunende registraties"));
+    const dl=E("dl",null,"functional-support");
+    for(const r of spec.ondersteunende_registraties)append(dl,append(E("dt"),regTitle(r)),E("dd",r.tekst));
+    section.append(dl,E("h4","Samenhang in de verbetercyclus"));
+    const cycle=E("ol",null,"functional-cycle");
+    for(const step of spec.cyclus)append(cycle,append(E("li"),E("strong",step.titel),E("p",step.tekst)));
+    append(section,cycle,E("p",spec.cyclus_toelichting));
+    if(D.domeinprofiel.architectuururl)section.append(source(D.domeinprofiel.architectuururl,"Open integrale businessarchitectuur"));
+    return section;
+  }
+  function home(main){
+    const pageHead=E("div",null,"iteration-header");append(pageHead,E("h2","Home"),note(targetPage("home")));main.append(pageHead);
+    const grid=E("div",null,"iteration-home");
+    const intro=E("section",null,"iteration-intro");
+    append(intro,E("h3",modelName+" — doel en scope"),scope.kern?E("p",scope.kern):null,E("p",D.domeinprofiel?"Deze viewer combineert expliciete, eerder gepubliceerde ontwerpversies. Beoordeel betekenis, modelgebruik en bronafhankelijkheden zonder deze perspectieven automatisch te harmoniseren.":D.begrippenprofiel?"Deze viewer ontsluit het centrale begrippenkader als alleen-lezen projectie (GET). Begripsbetekenis wordt hier beoordeeld, onafhankelijk van selectie in een registratieontwerp.":"Deze viewer ontsluit het registratieontwerp en de samenhang met gekoppelde registraties als alleen-lezen projectie (GET). Het is een brongebonden momentopname van ontwerpgegevens, geen live bevraging van registraties of opslag van cliëntgegevens."),E("p",D.status,"notice"),append(E("div",null,"iteration-links"),...([["begrippen","Bekijk begrippen"],["betekenisrelaties","Bekijk betekenisrelaties"],["betekenisrelatievoorstellen","Bekijk relatievoorstellen"],["samenhang","Bekijk conceptuele samenhang"],["registraties","Bekijk situering"]].filter(([id])=>D.categorieen.some(c=>c.id===id)).map(([id,label])=>button(label,()=>go(id))))));grid.append(intro);
+    const functional=D.domeinprofiel?.functionele_samenhang;if(functional)grid.append(functionalHome(functional));
+    if(D.baseline){
+      const b=D.baseline,card=E("section",null,"outputcard");append(card,E("h3","Baseline en doorontwikkeling"),
+      E("p",b.selectie),E("p","Upstreamcommit "+b.commit,"notice"),E("p",b.afbakening),
+      ...b.apis.map(a=>append(E("p"),E("strong",a.titel+" · "+a.contractversie),E("span"," — "+a.paden+" paden, "+a.schemaAantal+" schema’s"),source(a.bron," · API-bron"))),
+      append(E("div",null,"iteration-links"),source(b.bron,"Bevroren upstreambron"),source(b.deltaBron,"Wijzigingsvoorstellen"),button("API-operaties",()=>go("api-operaties")),button("Objecttypen",()=>go("objecttypen")),button("API-attributen",()=>go("attributen"))),
+      E("p","Bronfeiten, gereconstrueerde implementatieobjecten en voorstellen zijn gescheiden. De viewer wijzigt de baseline nooit.","notice"));grid.append(card);
+    }
+    const cards=E("div",null,"outputlist"),m=E("section",null,"outputcard"),v=E("section",null,"outputcard");
+    append(m,E("h3","Methode — AGM 2.0"),E("p",D.begrippenprofiel?"AGM gebruikt het centrale NL-SBB-begrippenmodel als semantische grondslag. Begripsrelaties zijn geen UML-associaties.":D.baseline?"AGM baselinegedreven: broncontract en implementatie raadplegen, ontwerpbetekenis reconstrueren en wijzigingen afzonderlijk beoordelen.":"De viewer volgt de AGM-activiteiten van behoeftebepaling en registratiearchitectuur tot conceptueel, logisch en technisch ontwerp."),append(E("div",null,"iteration-links"),source(method.url,"Open methodeviewer"),source(method.bron,"AGM-bron")),E("p","Outputcontract: "+(method.outputcontract||"niet gespecificeerd"),"notice"));
+    append(v,E("h3","Applicatieservices"),E("p",D.begrippenprofiel?"Raadplegen: bekijk begrippen, betekenisrelaties, voorstellen en herleidbare bronnen.":"Raadplegen: bekijk de ontwerpregistraties, hun samenhang en herleidbare broninhoud."),E("p","Itereren: ontgrendel de feedbackmodus, geef feedback op viewer, pagina, registratie of detail. De verzameling is gedeeld met andere compacte ontwerpviewers in dezelfde browser en publicatiemap; exporteer één gebundeld iteratiebestand. 💬 geeft aan hoeveel feedbackpunten op de huidige bronversie zijn opgeslagen; het is geen beoordeling. Bevestigd verwerkte feedback verdwijnt automatisch na publicatie."),button("Feedbackmodus openen",()=>unlocked?showReview():unlock()));append(cards,m,v);grid.append(cards);
+    const regs=E("section",null,"iteration-reg-list");regs.append(E("h3","Registraties en informatieverantwoordelijkheden"));
+    const regSection=(card,label,content)=>{
+      if(!content||Array.isArray(content)&&!content.length)return;
+      const section=E("section",null,"registration-home-section");section.append(E("h4",label));
+      if(Array.isArray(content)){const ul=E("ul");for(const item of content)ul.append(E("li",item));section.append(ul);}
+      else for(const paragraph of String(content).split(/\n+/).filter(x=>x.trim()))section.append(E("p",paragraph));
+      card.append(section);
+    };
+    if(!registry.length)regs.append(E("p","Deze bronprojectie bevat geen afzonderlijke registratiebeschrijvingen. Raadpleeg de beschikbare modelonderdelen.","notice"));
+    for(const r of registry){
+      let card=E("article"),title=E("div",null,"iteration-header");append(title,append(E("h3"),button(r.naam,()=>go("registraties",r.id),"rowbtn")),note(targetRecord("registraties",r)));card.append(title);
+      regSection(card,"Doel",r.details?.Doel);
+      regSection(card,"Informatieverantwoordelijkheid",r.tekst);
+      regSection(card,"Conceptuele inhoud",r.details?.["Conceptuele inhoud"]);
+      regSection(card,"Afbakening",r.details?.Afbakening);
+      const questions=r.details?.["Open vragen"];
+      if(questions&&(!Array.isArray(questions)||questions.length)){
+        const details=E("details",null,"registration-home-questions");details.append(E("summary","Open vraagstukken"));
+        const ul=E("ul");for(const q of Array.isArray(questions)?questions:[questions])ul.append(E("li",q));details.append(ul);card.append(details);
+      }
+      if(r.status)card.append(E("p",r.status,"notice"));
+      append(card,r.bron?source(r.bron,"Registratiebeschrijving"):null);regs.append(card);
+    }
+    if(D.domeinprofiel){if(!functional){const card=E("section",null,"outputcard");card.append(E("h3","Scope per dimensie"),E("p","De aantallen zijn bronrecords per ontwerp, niet automatisch unieke domeinobjecten."));const dl=E("dl");for(const c of D.categorieen)append(dl,append(E("dt"),button(c.naam,()=>go(c.id),"relatedlink")),E("dd",String(c.records.length)));card.append(dl);if(D.domeinprofiel.architectuururl)card.append(source(D.domeinprofiel.architectuururl,"Open integrale businessarchitectuur"));grid.append(card);}}else if(!D.begrippenprofiel)grid.append(regs);else {const g=E("section",null,"outputcard");append(g,E("h3","Begrippenkader"),E("p",D.begrippenprofiel.naam+" · "+D.begrippenprofiel.standaard),E("p",D.begrippenprofiel.status,"notice"),E("p","Herkomstgroepen: "+D.begrippenprofiel.groepen.join(", ")));grid.append(g)}
+    if(D.begrippenprojectie){const c=E("section",null,"outputcard");append(c,E("h3","Centraal begrippenkader en integrale viewer"),E("p","Selectie op ontwerpcommit "+D.begrippenprojectie.selectiebron+"; betekenis op "+D.begrippenprojectie.begrippenbron+"."),source(D.begrippenprojectie.url,"Open integraal domeinperspectief"));grid.append(c);}
+    const src=E("details",null,"outputcard");src.append(E("summary","Bronmanifest en versie"),E("p","Broncommit: "+(D.broncommit||"niet gespecificeerd"),"notice"));for(const [k,b] of Object.entries(D.bronmanifest||{}))src.append(append(E("p"),source(b.url,k)));grid.append(src);main.append(grid);
+  }
+  return {mount,home,note,marker,markDiagramElement,targetPage,targetRecord,diagramTarget};
+};
+
+
+"use strict";
+(async()=>{
+const compressed=Uint8Array.from(atob(document.getElementById("data").textContent),x=>x.charCodeAt(0));
+const D=JSON.parse(await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"))).text()), $=id=>document.getElementById(id);
+document.title=D.titel;$("title").textContent=D.titel;$("status").textContent=D.status;
+// Render limited inline Markdown as DOM text and elements; never interpret source text as HTML.
+function inlineMarkup(el,text){
+ const raw=String(text);const pattern=/\*\*([^*\n]+)\*\*|__([^_\n]+)__|(?<!\*)\*([^*\n]+)\*(?!\*)|`([^`\n]+)`/g;
+ let end=0;for(const m of raw.matchAll(pattern)){el.append(document.createTextNode(raw.slice(end,m.index)));const node=document.createElement(m[1]||m[2]?"strong":m[3]?"em":"code");node.textContent=m[1]||m[2]||m[3]||m[4];el.append(node);end=m.index+m[0].length;}el.append(document.createTextNode(raw.slice(end)));return el;
+}
+const E=(tag,text,cls)=>{let e=document.createElement(tag);if(text!==undefined&&text!==null){if(["p","dd","td","li","span","div","h2","h3","h4","summary"].includes(tag)&&typeof text==="string")inlineMarkup(e,text);else e.textContent=text;}if(cls)e.className=cls;return e};
+const append=(p,...children)=>{children.filter(Boolean).forEach(e=>p.append(e));return p};
+const all=new Map();
+for(const cat of D.categorieen)for(const r of cat.records)all.set(cat.id+"|"+r.id,{...r,categorie:cat.id});
+for(const r of D.specificatieprofiel?.records||[])all.set("specificaties|"+r.id,{...r,categorie:"specificaties"});
+const P=D.presentatie;
+const modelSelect=$("model-select");
+if(D.begrippenprofiel||D.domeinprofiel||D.begrippenprojectie)document.querySelector("label[for=model-select]").textContent="Viewer";
+for(const m of P.modellen||[]){const o=E("option",m.naam);o.value=m.id;o.selected=!!m.actief;modelSelect.append(o)}
+modelSelect.onchange=()=>{const m=(P.modellen||[]).find(x=>x.id===modelSelect.value);if(m&&!m.actief&&m.url)location.assign(m.url)};
+if(!P.modellen?.length)modelSelect.parentElement.hidden=true;
+const syncHeader=()=>document.documentElement.style.setProperty("--header-height",document.querySelector("header").offsetHeight+"px");
+syncHeader();new ResizeObserver(syncHeader).observe(document.querySelector("header"));
+const descriptions=P.beschrijvingen,metaPages=P.meta.paginas,metaLabel=P.meta.labels,metaContext=P.meta.context,metaSkip=P.meta.verberg;
+const rowMeta=(category,r)=>metaPages.includes(category)?Object.keys(r.details||{}).filter(k=>!(metaSkip[category]||[]).includes(k)&&r.details[k]!==null&&r.details[k]!==undefined&&r.details[k]!==""&&!(Array.isArray(r.details[k])&&!r.details[k].length)):[];
+const noteText=v=>Array.isArray(v)?v.map(x=>value(x)).join(", "):value(v);
+const source=(url,text="Naar bron")=>{let a=E("a",text);try{const u=new URL(url,location.href);if(u.protocol==="https:"||u.protocol==="http:")a.href=u.href;else throw Error("Onveilige URL")}catch{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}a.target="_blank";a.rel="noopener noreferrer";return a};
+const button=(text,fn,cls)=>{let b=E("button",text,cls);b.type="button";b.onclick=fn;return b};
+const iteration=window.createViewerIteration(D,P,{E,append,button,source,go});
+function pageHeader(main,page,title,intro){
+ main.append(append(E("div",null,"iteration-header"),E("h2",title),iteration.note(iteration.targetPage(page))));
+ const refs=E("div",null,"method-context");
+ for(const n of P.paginaActiviteiten[page]||[]){const a=P.activiteiten[String(n)];refs.append(source(a.url,"AGM · Activiteit "+n+" — "+a.naam))}
+ if(refs.children.length)main.append(refs);
+ if(intro)main.append(E("p",intro,"intro"));
+}
+const hasSamenhang=D.categorieen.some(c=>c.id==="samenhang");
+const crossDiagram=d=>hasSamenhang&&(d.perspectief==="conceptueel-samenhang"||(d.perspectief==="conceptueel"&&d.registraties.length!==1));
+const diagramsById=new Map(D.diagrammen.map(d=>[d.id,d]));
+let current=P.start.pagina,openRecord=null,query="";
+const inlineOpen=new Set();
+/* Menugroepen: eerst de voorbereiding (begrippen, behoeften, conceptueel model), daarna de logische uitwerking. */
+const navLabels={...P.navigatie.labels,home:"Home"};
+const navGroups=P.navigatie.groepen;
+function nav(){
+ const n=$("nav");n.replaceChildren();const names=new Map(D.categorieen.map(c=>[c.id,c.naam])),placed=new Set();
+ const available=id=>(id==="home"||!D.begrippenprofiel&&!D.domeinprofiel&&id==="modellen"&&(!D.baseline||D.diagrammen.length>0)||!D.baseline&&!D.begrippenprofiel&&!D.domeinprofiel&&["api","overige-output"].includes(id))||(id==="specificaties"?!!D.specificatieprofiel:names.has(id));
+ function group(title,ids){
+  const items=ids.filter(id=>available(id)&&!placed.has(id));if(!items.length)return;
+  const section=E("section",null,"navgroup"+(items.includes(current)?" active":""));section.setAttribute("aria-label",title);
+  const links=E("div",null,"navitems");
+  for(const id of items){placed.add(id);const b=button(navLabels[id]||names.get(id)||id,()=>go(id));b.append(iteration.marker(iteration.targetPage(id),"pagina"));b.dataset.section=id;if(id===current)b.setAttribute("aria-current","page");links.append(b)}
+  append(section,E("h2",title),links);n.append(section)
+ }
+ group("Viewer",["home"]);
+ for(const [title,ids] of navGroups)group(title,ids);
+ group("Overig",D.categorieen.map(c=>c.id).filter(id=>!P.navigatie.onderaan.includes(id)));
+ const bottom=E("div",null,"navbottom");for(const id of P.navigatie.onderaan){if(!available(id)||placed.has(id))continue;const b=button(navLabels[id]||id,()=>go(id));b.append(iteration.marker(iteration.targetPage(id),"pagina"));b.dataset.section=id;if(id===current)b.setAttribute("aria-current","page");bottom.append(b)}if(bottom.children.length)n.append(bottom)
+}
+function go(id,record=null,diagram=null){
+ const dialog=$("workspace");if(dialog.open){workspaceOrigin=null;dialog.close();document.body.classList.remove("workspace-open")}
+ let requested=null;
+ if(id==="modellen"&&record&&diagramsById.has(record)){
+  requested=diagramsById.get(record);
+  if(crossDiagram(requested))id="samenhang";
+  record=null;
+ }
+ if(id==="samenhang"&&record==="diagram"&&diagram){requested=diagramsById.get(diagram);record=null}
+ if(!["home","modellen","api","overige-output"].includes(id)&&!(id==="specificaties"&&D.specificatieprofiel)&&!D.categorieen.some(c=>c.id===id))id=hasSamenhang?"samenhang":"modellen";
+ if((D.begrippenprofiel||D.domeinprofiel)&&!["home",...D.categorieen.map(c=>c.id)].includes(id)){id="begrippen";record=null}
+ current=id;openRecord=record;query="";
+ history.replaceState(null,"","#"+encodeURIComponent(id)+(record?"/"+encodeURIComponent(record):""));render();
+ if(record)requestAnimationFrame(()=>{
+  const target=[...document.querySelectorAll("[data-record]")].find(b=>b.dataset.record===record);target?.scrollIntoView({block:"start"})
+ });else window.scrollTo(0,0);
+ if(requested){if(crossDiagram(requested))openInline(requested.id);else openWorkspace(requested)}
+}
+function render(){nav();let main=$("main");main.replaceChildren();if(current==="home")iteration.home(main);else if(D.domeinprofiel)catalog(main);else if(current==="modellen")models(main);else if(current==="specificaties")profile(main);else if(current==="registraties")situering(main);else if(["api","overige-output"].includes(current))outputs(main);else if(D.baseline)baselineCatalog(main);else catalog(main)}
+function value(x){if(typeof x==="string")return x;if(Array.isArray(x)){return x.map(v=>typeof v==="object"?value(v):String(v)).join("\n")}if(x&&typeof x==="object")return Object.entries(x).map(([k,v])=>k.replaceAll("_"," ")+": "+value(v)).join("\n");return String(x??"")}
+
+function referenceButton(page,id,label){
+ if(D.categorieen.some(c=>c.id===page&&c.records.some(r=>r.id===id)))return button(label,()=>go(page,id),"relatedlink");
+ if(D.begrippenprojectie?.url)return source(D.begrippenprojectie.url+"#"+page+"/"+encodeURIComponent(id),label+" ↗");
+ return E("span",label);
+}
+function termMeta(label,value,explanation){
+ const el=append(E("div",null,"termusage termmeta"),E("strong",label+": "),E("span",value||"Niet vastgelegd"));el.title=explanation;return el;
+}
+function termContent(r,rich){let box=E("div",null,"termcontent");box.append(E("p",r.tekst,"termdefinition"));if(rich){if(r.uitleg)box.append(append(E("div",null,"termnote"),E("strong","Uitleg"),E("p",r.uitleg)));if(r.toelichting)box.append(append(E("div",null,"termnote"),E("strong","Toelichting"),E("p",r.toelichting)));if(r.voorbeelden?.length)box.append(append(E("div",null,"termexample"),E("strong","Illustratief voorbeeld"),...r.voorbeelden.map(x=>E("p",x))));if(r.alternatieve_termen?.length)box.append(append(E("div",null,"termnote"),E("strong","Alternatieve termen"),E("p",r.alternatieve_termen.join(", "))));if(r.verwante_begrippen?.length){let list=E("div",null,"relatedterms");list.append(E("strong","Verwante begrippen"));for(const rel of r.verwante_begrippen){let a=referenceButton("begrippen",rel.id,rel.type&&rel.type!=="is gerelateerd aan"?rel.type+" · "+rel.naam:rel.naam);list.append(a)}box.append(list)}if(r.relatievoorstellen?.length){let list=E("div",null,"relatedterms");list.append(E("strong","Voorgestelde betekenisrelaties — ter beoordeling"));for(const rel of r.relatievoorstellen)list.append(referenceButton("betekenisrelatievoorstellen",rel.relatie_id,rel.type+" · "+rel.naam));box.append(list)}}return box}
+// Explicit owner + attribute identity: one shared reading projection for the
+// catalogue and the diagram. Never join attributes on name alone.
+function buildAttributeIndex(data){
+ const profileAttrs=new Map();
+ for(const r of data.specificatieprofiel?.records||[])if(r.niveau==="attribuut"){
+  if(!profileAttrs.has(r.onderdeel))profileAttrs.set(r.onderdeel,new Map());
+  profileAttrs.get(r.onderdeel).set(r.naam,r);
+ }
+ const rawAttrs=new Map();
+ for(const r of data.diagramattributen||[]){
+  const key=r.eigenaar+"."+r.naam;
+  rawAttrs.set(key,rawAttrs.has(key)?null:r);
+ }
+ const present=r=>r&&r.status!=="open"&&r.status!=="niet van toepassing"&&r.waarde!=null&&r.waarde!=="";
+ const attrValue=(rows,field,fallback)=>present(rows?.get(field))?rows.get(field).waarde:fallback;
+ return {profileAttrs,rawAttrs,attrValue};
+}
+const attributeData=buildAttributeIndex(D);
+function objectAttributeRows(r){
+ const {profileAttrs,rawAttrs,attrValue}=attributeData,names=new Map();
+ // Source order first; effective inherited/other profile attributes follow.
+ for(const raw of D.diagramattributen||[])if(raw.eigenaar===r.naam&&rawAttrs.get(r.naam+"."+raw.naam))names.set(raw.naam,raw);
+ for(const raw of Array.isArray(r.details?.Attributen)?r.details.Attributen:[])if(raw?.naam&&!names.has(raw.naam))names.set(raw.naam,{...raw,bron:r.bron});
+ for(const [key,rows] of profileAttrs){
+  const prefix=[r.naam,r.id].find(owner=>key.startsWith(owner+".")&&rows.get("Naam")?.waarde===key.slice(owner.length+1));
+  if(prefix){const name=key.slice(prefix.length+1);if(!names.has(name))names.set(name,null)}
+ }
+ return [...names].map(([naam,raw])=>{
+  const keys=[...new Set([r.naam+"."+naam,r.id+"."+naam])].filter(key=>profileAttrs.has(key));
+  const key=keys.length===1?keys[0]:null,rows=key?profileAttrs.get(key):null;
+  return {naam,key,bron:raw?.bron,definitie:attrValue(rows,"Definitie",raw?.definitie),datatype:attrValue(rows,"Datatype",raw?.datatype),kardinaliteit:attrValue(rows,"Kardinaliteit",raw?.kardinaliteit)};
+ });
+}
+function attributeSummary(r){
+ const attrs=objectAttributeRows(r);if(!attrs.length)return null;
+ const section=E("section",null,"object-attributes"),wrap=E("div",null,"attribute-tablewrap"),table=E("table"),head=E("tr"),body=E("tbody");
+ table.setAttribute("aria-label","Attributen van "+r.naam);
+ for(const label of ["Naam","Definitie","Datatype","Kardinaliteit"]){const th=E("th",label);th.setAttribute("scope","col");head.append(th)}
+ const cell=v=>E("td",v==null||v===""?"Niet gespecificeerd":value(v));
+ for(const a of attrs){
+  const row=E("tr"),name=E("th");name.setAttribute("scope","row");
+  if(a.key)name.append(button(a.naam,()=>go("specificaties","attribuut|"+a.key),"rowbtn"));
+  else if(a.bron)name.append(source(a.bron,a.naam));
+  else name.textContent=a.naam;
+  append(row,name,cell(a.definitie),cell(a.datatype),cell(a.kardinaliteit));body.append(row);
+ }
+ append(table,append(E("thead"),head),body);wrap.append(table);
+ return append(section,E("h4","Attributen"),wrap);
+}
+// Functionele registratiebeschrijving: bronvolgorde is geen leesvolgorde.
+function registrationSection(parent,label,content){
+ if(content===undefined||content===null||content===""||Array.isArray(content)&&!content.length)return;
+ const b=E("section",null,"situ-section");b.append(E("h4",label));
+ if(Array.isArray(content)){const ul=E("ul");for(const item of content)ul.append(E("li",value(item)));b.append(ul)}
+ else for(const paragraph of value(content).split(/\n+/).filter(x=>x.trim()))b.append(E("p",paragraph));
+ parent.append(b);
+}
+function registrationDescription(panel,r){
+ const d=r.details||{};
+ for(const [label,content] of [["Doel",d.Doel],["Informatieverantwoordelijkheid",r.tekst],["Conceptuele inhoud",d["Conceptuele inhoud"]],["Afbakening",d.Afbakening],["Open vraagstukken",d["Open vragen"]]])registrationSection(panel,label,content);
+}
+function detailPanel(category,r){
+ let panel=E("div",null,"drawer"),dl=E("dl");
+ if(category==="registraties")registrationDescription(panel,r);
+ if(category==="objecttypen"&&!D.domeinprofiel){const attrs=attributeSummary(r);if(attrs)panel.append(attrs)}
+ for(const [k,v] of Object.entries({...r.details,"Bronstatus":category==="specificaties"?null:r.status,"Beoordeling":r.beoordeling?.status,"Beoordelingstoelichting":r.beoordeling?.toelichting,"Bronidentificatie":r.broncontext?.id||r.id})){
+  if(category==="objecttypen"&&k==="Attributen"&&!D.domeinprofiel)continue;
+  if(category==="registraties"&&["Doel","Conceptuele inhoud","Afbakening","Open vragen"].includes(k))continue;
+  if(rowMeta(category,r).includes(k)||(category==="registratiebehoeften"&&k==="Waarom")||(category==="handelingsbehoeften"&&k==="Beoogd resultaat")||(category==="samenhang"&&["Verantwoordelijkheden","Open ontwerpvraag"].includes(k)))continue;
+  if(v===null||v===undefined||v===""||Array.isArray(v)&&!v.length)continue;
+  append(dl,E("dt",k),E("dd",value(v)));
+ }
+ append(dl,E("dt","Bronbestand"),append(E("dd"),source(r.bron,"Open bronbestand")));
+ append(panel,E("h4",category==="begrippen"?"Bron, modelgebruik en herkomst":metaPages.includes(category)?"Bron en herkomst":"Toelichting en herkomst"),dl);
+ if(r.viewerlink)panel.append(source(r.viewerlink,r.viewerlabel||"Open in bronviewer"));
+ if(D.specificatieprofiel&&category==="registraties")panel.append(button("Bekijk modelspecificaties",()=>go("specificaties","registratie|"+r.id)));
+ if(r.behoeftekoppelingen?.length){let list=E("div",null,"relatedterms");list.append(E("strong",category==="samenhang"?"Relevante registratiebehoeften":category==="handelingsbehoeften"?"Benodigde informatie":"Ondersteunde handelingsbehoeften"));for(const rel of r.behoeftekoppelingen)list.append(button(rel.naam,()=>go(rel.categorie,rel.id),"relatedlink"));panel.append(list)}
+ if(r.begripkoppelingen?.length){let list=E("div",null,"relatedterms");list.append(E("strong","Betrokken begrippen"));for(const rel of r.begripkoppelingen)list.append(referenceButton("begrippen",rel.id,rel.naam));panel.append(list)}
+ return panel;
+}
+let drawRows=()=>{};
+function catalog(main){const cat=D.categorieen.find(c=>c.id===current),needs=["registratiebehoeften","handelingsbehoeften"].includes(current);pageHeader(main,current,navLabels[current]||cat.naam);if(needs&&cat.context)main.append(E("p",cat.context,"context"));if(metaPages.includes(current)&&metaContext[current])main.append(E("p",metaContext[current],"context"));main.append(E("p",descriptions[current],"intro"));
+
+let tools=E("div",null,"toolbar"), search=E("input");let rich=true,usage="all",origin="all",design="all";search.type="search";search.placeholder="Zoeken in "+cat.naam.toLowerCase();search.setAttribute("aria-label",search.placeholder);search.value=query;append(tools,search);if(current==="begrippen"){let use=E("select");use.setAttribute("aria-label","Modelgebruik");for(const [v,t] of [["all","Alle begrippen"],["model","Informatieconcepten en handelingen"],["context","Context en eigenschappen"],["geparkeerd","Geparkeerd"]]){let opt=E("option",t);opt.value=v;use.append(opt)}let toggle=E("label",null,"term-toggle"),check=E("input");check.type="checkbox";check.checked=true;append(toggle,check,E("span","Toelichting en voorbeelden"));append(tools,use,toggle);if(D.begrippenprofiel||D.begrippenprojectie||D.domeinprofiel){const g=E("select");g.setAttribute("aria-label","Herkomstgroep");for(const v of ["all",...new Set(cat.records.map(r=>r.herkomstgroep).filter(Boolean))]){let o=E("option",v==="all"?"Alle herkomstgroepen":v);o.value=v;g.append(o)}tools.insertBefore(g,toggle);g.onchange=()=>{origin=g.value;drawRows()}}use.onchange=()=>{usage=use.value;drawRows()};check.onchange=()=>{rich=check.checked;drawRows()}
+ const legend=E("details",null,"term-legend");legend.append(E("summary","Wat betekenen de labels?"),
+ E("p","NL-SBB beschrijft de betekenis: term, definitie, toelichting, voorbeelden, bronnen en betekenisrelaties. De volgende labels zijn aanvullende AGM- en beheermetadata."),
+ append(E("dl"),E("dt","Beheerstatus"),E("dd","Status in de betekenisbron; ter beoordeling betekent nog niet vastgesteld."),E("dt","Modelgebruik (AGM)"),E("dd","Rol in het ontwerp. Een informatieconcept kan aanleiding zijn voor een informatieobject; het is niet automatisch een objecttype."),E("dt","Herkomstgroep"),E("dd","Herkomst van het begrip, niet het exclusieve gebruik in een domein."),E("dt","Ontwerpselectie"),E("dd","Expliciet geselecteerd in een gepubliceerd registratieontwerp; geen bewijs van realisatie.")));
+ main.append(legend);
+ if(D.begrippenprojectie){main.append(append(E("p",null,"notice"),E("span","Ontwerpselectie en actuele betekenisbron worden afzonderlijk bijgehouden. ↗ verwijst naar het integrale begrippenkader. "),source(D.begrippenprojectie.url+"#begrippen","Volledige begrippenkader")));}
+ }
+ if(D.domeinprofiel){const g=E("select");g.setAttribute("aria-label","Registratieontwerp");for(const v of ["all",...D.domeinprofiel.ontwerpen,...(current==="begrippen"?["unselected"]:[])]){let o=E("option",v==="all"?"Alle registratieontwerpen":v==="unselected"?"Nog niet geselecteerd":v);o.value=v;g.append(o)}g.onchange=()=>{design=g.value;drawRows()};tools.append(g)}
+ main.append(tools);const resultCount=(D.begrippenprofiel||D.begrippenprojectie||D.domeinprofiel)?E("p",null,"notice"):null;if(resultCount){resultCount.setAttribute("aria-live","polite");main.append(resultCount)}
+let wrap=E("div",null,"tablewrap"), table=E("table"), body=E("tbody"), hr=E("tr");append(hr,E("th",metaLabel[current]||"Naam"));append(hr,E("th",current==="begrippen"?"Definitie":metaPages.includes(current)?(P.meta.kolommen?.[current]||"Metadata"):needs?"Behoefte":current==="registraties"?"Doel":"Betekenis"));append(table,append(E("thead"),hr),body);wrap.append(table);main.append(wrap);
+drawRows=()=>{body.replaceChildren();let rows=cat.records.filter(r=>(r.naam+" "+r.tekst+" "+value(r.details)+" "+value(r.toelichting)+" "+value(r.uitleg)+" "+value(r.voorbeelden)+" "+value(r.alternatieve_termen)+" "+[...(r.verwante_begrippen||[]),...(r.relatievoorstellen||[])].map(x=>(x.type||"")+" "+x.naam).join(" ")).toLowerCase().includes(query.toLowerCase())&&(origin==="all"||r.herkomstgroep===origin)&&(design==="all"||design==="unselected"&&!r.ontwerpen?.length||r.ontwerpen?.includes(design))&&(usage==="all"||usage==="geparkeerd"&&r.modelgebruik==="geparkeerd"||usage==="model"&&["informatieconcept","extern informatieconcept","conceptuele handeling"].includes(r.modelgebruik)||usage==="context"&&!["informatieconcept","extern informatieconcept","conceptuele handeling","geparkeerd"].includes(r.modelgebruik)));if(resultCount)resultCount.textContent=rows.length+" van "+cat.records.length+" resultaten";if(current==="begrippen")rows.sort((a,b)=>a.naam.localeCompare(b.naam,"nl"));for(const r of rows){let tr=E("tr"), name=E("td",null,metaPages.includes(current)?"name rule":"name");let b=button(current==="regels"?"Details en bron":r.naam,()=>{openRecord=openRecord===r.id?null:r.id;drawRows();history.replaceState(null,"","#"+current+(openRecord?"/"+encodeURIComponent(openRecord):""))},current==="regels"?"rule-open":current==="besluiten"?"rowbtn decision-title":"rowbtn");b.setAttribute("aria-expanded",String(openRecord===r.id));if(metaPages.includes(current)){if(r.id!==r.naam)name.append(E("span",r.id,"rulelabel"));b.setAttribute("aria-label",current==="regels"?"Details en bron "+r.id:(r.id===r.naam?"":r.id+" — ")+r.naam)}if(current==="regels")name.append(E("p",r.naam,"ruletext"));if(current==="besluiten"&&r.id===r.naam)b.classList.remove("decision-title");name.append(b,iteration.note(iteration.targetRecord(current,r)));if(current==="begrippen")name.append(termMeta("Beheerstatus",r.status,"Status in de betekenisbron; ter beoordeling = nog niet vastgesteld"));else if(r.status&&!metaPages.includes(current))name.append(E("div",r.status,"termusage"));if(r.beoordeling){const status=E("div",r.beoordeling.status==="akkoord"?"Beoordeling: akkoord":"Beoordeling: "+r.beoordeling.status,"termusage");name.append(status)}if(current==="begrippen"){name.append(termMeta("Modelgebruik (AGM)",r.modelgebruik,"Rol binnen AGM, niet automatisch een objecttype"),termMeta("Herkomstgroep",r.herkomstgroep,"Bronherkomst, niet exclusief domeingebruik"));if(r.ontwerpen)name.append(termMeta("Ontwerpselectie",r.ontwerpen.join(", ")||"Nog niet geselecteerd","Expliciete selectie in gepubliceerde registratieontwerpen"));}else if(r.ontwerpen?.length)name.append(termMeta("Registratieontwerp",r.ontwerpen.join(", "),"Bronperspectief; niet automatisch gelijk aan andere ontwerpen"));if(r.viewerlink)name.append(append(E("div",null,"termusage"),source(r.viewerlink,r.viewerlabel||"Open bronviewer")));if(metaPages.includes(current)&&r.tekst){let paragraph=E("p",r.tekst);paragraph.style.fontWeight="400";paragraph.style.marginTop="6px";name.append(paragraph)}b.dataset.record=r.id;tr.append(name);let td=E("td",null,"text");if(current==="begrippen")td.append(termContent(r,rich));else if(current==="samenhang"){td.append(E("p",r.tekst));for(const label of ["Verantwoordelijkheden","Open ontwerpvraag"]){if(r.details[label])td.append(append(E("div",null,"termnote"),E("strong",label),E("p",value(r.details[label]))))}if(r.diagram&&diagramsById.has(r.diagram)){let toggle=button(inlineOpen.has(r.diagram)?"Diagram inklappen":"UML-diagram uitklappen",()=>toggleInline(r.diagram),"diagram-toggle");toggle.dataset.inlineToggle=r.diagram;toggle.setAttribute("aria-expanded",String(inlineOpen.has(r.diagram)));td.append(toggle,iteration.marker(iteration.diagramTarget(diagramsById.get(r.diagram)),"diagram"))}}else if(needs){td.append(E("p",r.tekst));let label=current==="registratiebehoeften"?"Waarom":"Beoogd resultaat",summary=r.details[label];if(summary)td.append(append(E("div",null,"termnote"),E("strong",label),E("p",summary)))}else if(metaPages.includes(current)){td.className="text rulemeta";if(current==="objecttypen"){if(r.details.Registratie)td.append(append(E("div",null,"termnote"),E("strong","Registratie"),r.registratie_id?button(r.details.Registratie,()=>go("registraties",r.registratie_id),"relatedlink"):E("p",r.details.Registratie)));if(r.details.Gegevensgroepen?.length){let box=append(E("div",null,"termnote"),E("strong","Gegevensgroepen"));for(const g of r.details.Gegevensgroepen)box.append(E("p",g.naam+" · "+g.type+" ["+g.kardinaliteit+"]"));td.append(box)}if(r.herbruikbare_specificaties?.length){let box=append(E("div",null,"termnote"),E("strong","Herbruikbare specificaties"));for(const spec of r.herbruikbare_specificaties){let a=source(spec.bron,spec.naam);if(spec.definitie)a.title=spec.definitie;box.append(append(E("p"),a))}td.append(box)}else if(r.details["Herbruikbare specificatie"])td.append(append(E("div",null,"termnote"),E("strong","Herbruikbare specificatie"),E("p",noteText(r.details["Herbruikbare specificatie"]))));if(r.status)td.append(append(E("div",null,"termnote"),E("strong","Ontwerpstatus"),E("span",r.status,"pill")));if(D.specificatieprofiel)td.append(button("Bekijk modelspecificaties",()=>go("specificaties","object|"+r.id),"relatedlink"))}else{if(r.status)td.append(E("span",r.status,"pill "+(/^voorlopig/.test(r.status)?"aanpassen":"")));for(const label of rowMeta(current,r))td.append(append(E("div",null,"termnote"),E("strong",label),E("p",noteText(r.details[label]))))}}else if(current==="registraties")inlineMarkup(td,r.details?.Doel||r.tekst);else inlineMarkup(td,r.tekst);tr.append(td);body.append(tr);if(current==="samenhang"&&r.diagram&&diagramsById.has(r.diagram)){const dr=E("tr",null,"diagram-inline"),dt=E("td");dr.dataset.inlineDiagram=r.diagram;dr.hidden=!inlineOpen.has(r.diagram);dt.colSpan=2;dr.append(dt);body.append(dr);if(!dr.hidden)dt.append(diagramViewer(diagramsById.get(r.diagram),true))}if(openRecord===r.id){let dr=E("tr"), dt=E("td");dt.colSpan=2;dt.append(detailPanel(cat.id,r));dr.append(dt);body.append(dr)}}if(!rows.length){let r=E("tr"),c=E("td","Geen overeenkomende resultaten.","empty");c.colSpan=2;r.append(c);body.append(r)}};
+search.oninput=()=>{query=search.value;drawRows()};drawRows();
+if(current==="samenhang"){const extra=D.diagrammen.filter(d=>crossDiagram(d)&&!d.beoordelingspunt&&!cat.records.some(r=>r.diagram===d.id));if(extra.length){let section=E("section",null,"diagramrefs");section.append(E("h3","Volledige brondiagrammen"));for(const d of extra){const details=E("details"),summary=E("summary",d.titel);details.dataset.inlineExtra=d.id;details.append(summary);details.open=inlineOpen.has(d.id);const mount=()=>{if(details.open){inlineOpen.add(d.id);if(details.children.length===1)details.append(diagramViewer(d,true))}else{inlineOpen.delete(d.id);while(details.children.length>1)details.lastElementChild.remove()}};details.ontoggle=mount;if(details.open)mount();section.append(details)}main.append(section)}}
+}
+function toggleInline(id){
+ const row=[...document.querySelectorAll("[data-inline-diagram]")].find(x=>x.dataset.inlineDiagram===id),b=[...document.querySelectorAll("[data-inline-toggle]")].find(x=>x.dataset.inlineToggle===id);if(!row||!b)return;
+ if(inlineOpen.has(id)){inlineOpen.delete(id);row.hidden=true;row.firstElementChild.replaceChildren();b.textContent="UML-diagram uitklappen";b.setAttribute("aria-expanded","false");history.replaceState(null,"","#samenhang")}
+ else{inlineOpen.add(id);row.hidden=false;row.firstElementChild.append(diagramViewer(diagramsById.get(id),true));b.textContent="Diagram inklappen";b.setAttribute("aria-expanded","true");history.replaceState(null,"","#samenhang/diagram/"+encodeURIComponent(id))}
+}
+function openInline(id){
+ const b=[...document.querySelectorAll("[data-inline-toggle]")].find(x=>x.dataset.inlineToggle===id);
+ if(b&&!inlineOpen.has(id))toggleInline(id);
+ const extra=[...document.querySelectorAll("[data-inline-extra]")].find(x=>x.dataset.inlineExtra===id);if(extra)extra.open=true;
+ (b||extra)?.scrollIntoView({block:"start"})
+}
+
+
+// Source-bound registration architecture. No registration names, project prose
+// or inferred information-flow direction are defined by the UI.
+function situering(main){
+ const cat=D.categorieen.find(c=>c.id==="registraties");
+ pageHeader(main,"registraties",navLabels.registraties,descriptions.registraties);
+ if(cat.status)main.append(E("p",cat.status,"situ-status"));
+ const tools=E("div",null,"toolbar"), search=E("input"), list=E("div",null,"situ-list");
+ search.type="search";search.placeholder="Zoeken in registraties";search.setAttribute("aria-label",search.placeholder);search.value=query;append(tools,search);append(main,tools,list);
+ const section=registrationSection;
+ function draw(){
+  list.replaceChildren();let rows=cat.records.filter(r=>(r.naam+" "+value(r.tekst)+" "+value(r.details)+" "+value(r.samenhang)+" "+value(r.samenhang_vanuit)).toLowerCase().includes(query.toLowerCase()));
+  for(const [i,r] of rows.entries()){
+   const d=r.details||{}, card=E("article",null,"situ-card"),head=E("div",null,"situ-head"),title=E("h3",r.naam);card.dataset.record=r.id;
+   if(openRecord===r.id)card.classList.add("situ-selected");
+   const subtitle=E("div",null,"situ-subtitle");if(d.Soort)subtitle.append(E("span",d.Soort));if(d.Domein)subtitle.append(E("span",d.Domein));
+   append(head,title,subtitle,d.Doel?E("p",d.Doel,"situ-purpose"):null,iteration.note(iteration.targetRecord("registraties",r)));card.append(head);
+   const body=E("div",null,"situ-body"),content=E("div"),side=E("div",null,"situ-side");
+   section(content,"Informatieverantwoordelijkheid",r.tekst);section(content,"Conceptuele inhoud",d["Conceptuele inhoud"]);section(content,"Afbakening",d.Afbakening);
+   section(side,"Realisatierichting",d.Realisatierichting);section(side,"Realisatiecomponent",d.Realisatiecomponent);section(side,"Open vraagstukken",d["Open vragen"]);
+   if(r.status)section(side,"Ontwerpstatus",r.status);
+   append(body,content,side);if(!side.children.length)body.classList.add("situ-single");card.append(body);
+   const direct=r.samenhang||[], inverse=r.samenhang_vanuit||[];
+   if(direct.length||inverse.length){
+    const details=E("details",null,"situ-relations"),summary=E("summary","Samenhang met andere registraties");details.append(summary);details.open=openRecord===r.id||(!openRecord&&i===0);
+    for(const [heading,rels] of [["Vastgelegd bij deze registratie",direct],["Vastgelegd bij andere registraties",inverse]]){
+     if(!rels.length)continue;const group=E("div",null,"situ-relation-group");group.append(E("h4",heading));
+     const dl=E("dl");for(const rel of rels){append(dl,append(E("dt"),button(rel.naam,()=>go("registraties",rel.id),"relatedlink")),E("dd",rel.tekst))}group.append(dl);details.append(group);
+    }card.append(details);
+   }
+   const refs=E("details",null,"situ-relations");refs.append(E("summary","Motivatie en bronnen"));section(refs,"Motivatie",d.Motivatie);
+   const ul=E("ul",null,"situ-sources");ul.append(append(E("li"),source(r.bron,"Registratiebeschrijving in Git")));for(const b of r.bronnen||[])ul.append(append(E("li"),source(b.url,b.naam)));refs.append(ul);
+   if(D.specificatieprofiel?.records.some(x=>x.niveau==="registratie"&&x.onderdeel===r.id))refs.append(button("Bekijk modelspecificaties",()=>go("specificaties","registratie|"+r.id),"relatedlink"));card.append(refs);list.append(card);
+  }
+  if(!rows.length)list.append(E("p","Geen overeenkomende registraties.","empty"))
+ }
+ drawRows=draw;search.oninput=()=>{query=search.value;draw()};draw();
+}
+
+/* Baselinecatalogus — dezelfde generieke feedback- en navigatieservice.
+   Alleen voor bronprofielen met D.baseline; geen domeinlogica. */
+function baselineCatalog(main){
+ const cat=D.categorieen.find(c=>c.id===current);
+ pageHeader(main,current,navLabels[current]||cat.naam,descriptions[current]);
+ const tools=E("div",null,"toolbar"), search=E("input"), count=E("span",null,"notice");
+ search.type="search";search.placeholder="Zoeken in "+cat.naam.toLowerCase();search.setAttribute("aria-label",search.placeholder);search.value=query;
+ const select=E("select");select.setAttribute("aria-label","Sortering");
+ for(const [v,t] of [["bron","Bronvolgorde"],["naam","Naam A–Z"]]){const opt=E("option",t);opt.value=v;select.append(opt)}
+ append(tools,search,select,count);main.append(tools);
+ const wrap=E("div",null,"tablewrap"),table=E("table"),body=E("tbody");
+ append(table,append(E("thead"),append(E("tr"),E("th","Element"),E("th","Bronstatus en specificatie"))),body);wrap.append(table);main.append(wrap);
+ const pager=E("div",null,"toolbar");main.append(pager);
+ const limit=40;let page=0,first=true;
+ const indexed=cat.records.map(r=>({r,search:(r.naam+" "+r.id+" "+r.tekst+" "+r.samenvatting+" "+r.status).toLowerCase()}));
+ function draw(){
+  let rows=indexed.filter(x=>x.search.includes(query.toLowerCase())).map(x=>x.r);
+  if(select.value==="naam")rows.sort((a,b)=>a.naam.localeCompare(b.naam,"nl"));
+  if(first&&openRecord){const i=rows.findIndex(r=>r.id===openRecord);if(i>=0)page=Math.floor(i/limit)}
+  first=false;const pages=Math.max(1,Math.ceil(rows.length/limit));page=Math.min(page,pages-1);
+  count.textContent=rows.length+" van "+cat.records.length+" elementen";
+  body.replaceChildren();pager.replaceChildren();
+  for(const r of rows.slice(page*limit,(page+1)*limit)){
+    const row=E("tr"),name=E("td",null,"name"),text=E("td",null,"text");
+    const b=button(r.naam,()=>{openRecord=openRecord===r.id?null:r.id;history.replaceState(null,"","#"+encodeURIComponent(current)+(openRecord?"/"+encodeURIComponent(openRecord):""));draw();},"rowbtn");
+    b.dataset.record=r.id;b.setAttribute("aria-expanded",String(openRecord===r.id));append(name,b,iteration.note(iteration.targetRecord(current,r)));
+    append(text,E("span",r.status,"pill"),E("p",r.samenvatting||""),E("p",r.tekst.length>360?r.tekst.slice(0,357)+"…":r.tekst));append(row,name,text);body.append(row);
+    if(openRecord===r.id){
+      const dr=E("tr"),td=E("td"),panel=E("div",null,"drawer"),dl=E("dl");td.colSpan=2;
+      if(r.tekst.length>360)panel.append(E("p",r.tekst));
+      for(const [k,v] of Object.entries(r.details||{})){
+        if(v==null||v===""||Array.isArray(v)&&!v.length)continue;
+        const val=E("dd");
+        if(typeof v==="object"){const d=E("details");append(d,E("summary","Bekijk "+k.toLowerCase()),E("pre",JSON.stringify(v,null,2)));val.append(d)}
+        else val.append(E("span",String(v)));
+        append(dl,E("dt",k),val);
+      }
+      append(dl,E("dt","Exacte bronselector"),E("dd",r.bronveld||r.id),E("dt","Bron"),append(E("dd"),source(r.bron,"Open vergrendelde bron")));
+      panel.append(dl);
+      if(r.gerelateerd?.length){const related=E("details",null,"diagramrefs");related.open=true;related.append(E("summary","Gekoppelde elementen ("+r.gerelateerd.length+")"));
+        const list=E("div",null,"relatedterms");for(const rel of r.gerelateerd){list.append(button(rel.naam,()=>go(rel.categorie,rel.id),"relatedlink"))}related.append(list);panel.append(related)}
+      td.append(panel);dr.append(td);body.append(dr);
+    }
+  }
+  if(!rows.length){const cell=E("td",cat.id==="wijzigingsvoorstellen"&&!query?"Nog geen wijzigingsvoorstellen geregistreerd. Verzamel feedback op de baseline; voorstellen worden na beoordeling afzonderlijk vastgelegd.":"Geen overeenkomende elementen.","empty");cell.colSpan=2;body.append(append(E("tr"),cell))}
+  const prev=button("Vorige",()=>{page--;draw();}),next=button("Volgende",()=>{page++;draw()});prev.disabled=page===0;next.disabled=page>=pages-1;
+  if(pages>1)append(pager,prev,E("span","Pagina "+(page+1)+" van "+pages,"notice"),next);
+ }
+ search.oninput=()=>{query=search.value;page=0;draw()};select.onchange=()=>{page=0;draw()};draw();
+}
+
+// Keep meaningful content in the overview and make the remaining fields accessible once.
+const profileMetaKeys=new Set(["motivatie_verwijzing","attribuutbron","broncontract","eigen_regels","nog_te_classificeren_inline_normen","operatiecontracten","structurele_relatieverwijzingen","status"]);
+const profileLabels={inhoudelijke_verantwoordelijkheid:"Inhoudelijke verantwoordelijkheid",regelverwijzingen:"Regelbindingen",bindingen:"Toetsbereik van de regels",objectrollen:"Operaties en objectrollen",gegevenseigenaarschap:"Gegevenseigenaarschap",persoonsrelatie:"Persoonsrelatie",registerkwalificatie:"Registratiekwalificatie",registercontext:"Registratiecontext",motivatie_verwijzing:"Motivatieverwijzing",voorwaardelijk:"Voorwaardelijk",broncontract:"Broncontract",eigen_regels:"Eigen regels",nog_te_classificeren_inline_normen:"Nog te classificeren normen",attribuutbron:"Attribuutbron",operatiecontracten:"Operatiecontracten",structurele_relatieverwijzingen:"Relatieverwijzingen"};
+function profileLabel(k){return profileLabels[k]||k.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase())}
+function profileObject(v){return v!==null&&typeof v==="object"&&!Array.isArray(v)}
+function profileReference(v,record){
+ if(typeof v!=="string"||!/^([A-Z][A-Z0-9-]*[0-9])$/.test(v))return null;
+ const matches=D.categorieen.filter(c=>["registraties","operaties","modeloperaties","relaties","regels","besluiten"].includes(c.id)).flatMap(c=>c.records.filter(r=>r.id===v&&r.naam&&r.naam!==v).map(r=>[c.id,r]));
+ if(matches.length===1){const [cat,r]=matches[0];const b=button(r.naam,()=>go(cat,r.id),"relatedlink");b.title=v;
+  if(cat==="regels"&&/voorlopig|open|nader|te toetsen|hoofdlijnen|voorstel|ter beoordeling/i.test(r.status||""))return append(E("span",null,"profile-rule"),b,E("span",r.status,"pill aanpassen"));
+  return b}
+ const ops=(D.specificatieprofiel?.records||[]).filter(r=>r.niveau==="operatie"&&r.onderdeel.startsWith(v+" × "));
+ const names=new Set(ops.map(r=>r.element.endsWith(" — "+r.onderdeel.split(" × ")[1])?r.element.slice(0,-(" — "+r.onderdeel.split(" × ")[1]).length):r.element));
+ if(names.size===1){const name=[...names][0], local=ops.find(r=>r.onderdeel===v+" × "+record?.onderdeel);if(local){const b=button(name,()=>go("specificaties","operatie|"+local.onderdeel),"relatedlink");b.title=v;return b}const e=E("span",name);e.title=v;return e}
+ return null;
+}
+// A completed default is a completed check, not an unresolved design question.
+function profileAuditOnly(r){
+ if(!["vastgelegd","afgeleid","niet van toepassing"].includes(r.status))return false;
+ if(r.weergave==="toetsing")return true;
+ if(r.naam==="Abstractie"&&r.niveau==="object"&&r.waarde==="concreet")return true;
+ if(["Sorteerbaarheid","Zoekbaarheid"].includes(r.naam)&&profileObject(r.waarde)&&Object.keys(r.waarde).length&&Object.values(r.waarde).every(v=>v===false))return true;
+ return false;
+}
+function profileRoles(roles,record){
+ const dl=E("dl",null,"profile-structure profile-roles");
+ for(const [id,role] of Object.entries(roles)){
+  const term=E("dt");term.append(profileReference(id,record)||E("span",id));
+  const dd=append(E("dd"),profileStructured(role,record));
+  const row=D.specificatieprofiel?.records.find(r=>r.niveau==="operatie"&&r.onderdeel===id+" × "+record.onderdeel&&r.naam==="Toepasselijkheid");
+  if(row&&["open","deels","voorstel","extern"].includes(row.status))dd.append(E("span",row.status,"pill aanpassen"));
+  append(dl,term,dd);
+ }
+ return dl;
+}
+function profileScalar(v,record){
+ if(v===null||v===undefined)return E("span","Niet gespecificeerd");
+ if(typeof v==="boolean")return E("span",v?"Ja":"Nee");
+ return profileReference(v,record)||E("span",String(v));
+}
+function profileStructured(v,record){
+ if(Array.isArray(v)){
+  if(!v.length)return E("span","Geen opgegeven");
+  const ul=E("ul",null,"profile-list");for(const x of v)ul.append(append(E("li"),profileStructured(x,record)));return ul;
+ }
+ if(profileObject(v)){
+  if(record?.naam==="Objectoperaties"&&Object.hasOwn(v,"objectrollen"))return profileRoles(v.objectrollen,record);
+  if(!Object.keys(v).length)return E("span","Niet gespecificeerd");
+  const dl=E("dl",null,"profile-structure");for(const [k,x] of Object.entries(v))append(dl,E("dt",profileLabel(k)),append(E("dd"),profileStructured(x,record)));return dl;
+ }
+ return profileScalar(v,record);
+}
+function profileSplit(r){
+ const v=r.waarde;
+ if(!profileObject(v))return {main:v,rest:{}};
+ // Only explicit presentations of known profile properties; never infer a norm.
+ if(r.naam==="Businessidentificatie"&&typeof v.status==="string"){
+  const {status,...rest}=v;return {main:status,rest};
+ }
+ if(["Zoekbaarheid","Sorteerbaarheid"].includes(r.naam)&&Object.values(v).every(x=>typeof x==="boolean"||profileObject(x)&&x.voorwaardelijk===true&&typeof x.voorwaarde==="string"&&Object.keys(x).every(k=>["voorwaardelijk","voorwaarde"].includes(k)))){
+  const yes=[],no=[],conditional=new Map();
+  for(const [k,x] of Object.entries(v)){if(x===true)yes.push(k);else if(x===false)no.push(k);else{if(!conditional.has(x.voorwaarde))conditional.set(x.voorwaarde,[]);conditional.get(x.voorwaarde).push(k)}}
+  const main={};if(yes.length)main.Attributen=yes;
+  if(conditional.size)main.Voorwaardelijk=[...conditional].map(([voorwaarde,attributen])=>({attributen,voorwaarde}));
+  const rest=no.length?{[r.naam==="Sorteerbaarheid"?"Geen sorteereis":"Geen zoekbehoefte"]:no}:{};
+  return {main:conditional.size?main:yes.length?yes:(r.naam==="Sorteerbaarheid"?"Geen sorteereis":"Geen zoekbehoefte"),rest};
+ }
+ if(r.naam==="Validatieregels"&&Array.isArray(v.regelverwijzingen)){
+  const {regelverwijzingen,bindingen,...rest}=v;
+  if(new Set(regelverwijzingen).size!==regelverwijzingen.length)throw Error("Dubbele regelverwijzing");
+  if(bindingen?.length)rest.bindingen=bindingen;
+  if(regelverwijzingen.length)return {main:regelverwijzingen,rest};
+  return {main:v.beperking||"Geen directe regelbinding aangetroffen",rest:Object.fromEntries(Object.entries(rest).filter(([k])=>k!=="beperking"))};
+ }
+ if(r.naam==="Validatieregels"&&profileObject(v.regelverwijzingen)&&Array.isArray(v.regelverwijzingen.direct)){
+  const {regelverwijzingen,...rest}=v;
+  rest.bindingen=regelverwijzingen.bindings||[];
+  if(regelverwijzingen.context_only?.length)rest["Contextregels (geen automatische controle)"]=regelverwijzingen.context_only;
+  return {main:regelverwijzingen.direct.length?regelverwijzingen.direct:"Geen directe regelbinding aangetroffen",rest};
+ }
+ if(r.naam==="Objectoperaties"&&profileObject(v.objectrollen)){
+  const {objectrollen,...rest}=v;return {main:{objectrollen},rest};
+ }
+ if(r.naam==="Validatieregels"&&["attribuut","relatie"].includes(r.niveau)){
+  const main=Object.fromEntries(Object.entries(v).filter(([k,x])=>["conditioneel","voorwaarde","keuzeregel","afleiding","open_voorwaarde"].includes(k)&&x!==null&&x!==undefined&&x!==""));
+  if(Object.keys(main).length)return {main,rest:Object.fromEntries(Object.entries(v).filter(([k])=>!Object.hasOwn(main,k)))};
+ }
+ const preferred={
+  Eigenaarschap:["gegevenseigenaarschap","inhoudelijke_verantwoordelijkheid"],
+  Archivering:["archivering","toepassing","hoofdobject"],
+  Persoonsgegevens:["persoonsrelatie","beperking"],
+  Regelherkomst:["kwalificatie","broncontract"],
+  Betrouwbaarheid:["granulariteit","kenmerken","attributen"],
+  Validatieregels:["beperking"],
+  Objectoperaties:["contracten","beperking"]
+ }[r.naam];
+ const main={},rest={};
+ const entries=preferred?[...preferred.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]]),...Object.entries(v).filter(([k])=>!preferred.includes(k))]:Object.entries(v);
+ for(const [k,x] of entries){
+  if(preferred?preferred.includes(k):(!profileMetaKeys.has(k)||k==="status")&&!profileObject(x)&&(!Array.isArray(x)||x.every(t=>!profileObject(t))))main[k]=x;else rest[k]=x;
+ }
+ // Scope legacy full registration context to the property in the overview; retain
+ // all other source content in details until the resolver supplies scoped values.
+ if(r.naam==="Eigenaarschap"&&profileObject(rest.context)){
+  const {eigenaar,actor,...other}=rest.context;
+  if(eigenaar!==undefined)main.eigenaar=eigenaar;
+  if(actor!==undefined)main.actor=actor;
+  if(Object.keys(other).length)rest.context=other;else delete rest.context;
+ }
+ if(r.naam==="Archivering"&&profileObject(rest.context)){
+  const ctx=rest.context.procescontext||rest.context;
+  if(ctx.beheer!==undefined)main.beheer=ctx.beheer;
+  if(ctx.beperking!==undefined)main.beperking=ctx.beperking;
+  const other={...ctx};delete other.beheer;delete other.beperking;
+  for(const k of Object.keys(other))if(other[k]===main.toepassing||other[k]===rest.voorbeeld)delete other[k];
+  if(rest.context.procescontext){const {procescontext,...outer}=rest.context;rest.context={...outer,procescontext:other}}else rest.context=other;
+ }
+ if(!Object.keys(main).length){const first=Object.keys(rest).find(k=>!profileMetaKeys.has(k));if(first){main[first]=rest[first];delete rest[first]}}
+ return {main:Object.keys(main).length?main:"Zie details",rest};
+}
+function profileDetails(r,rest){
+ const panel=E("div",null,"drawer profile-details");
+ if(Object.keys(rest).length)append(panel,E("h4","Aanvullende specificatie"),profileStructured(rest,r));
+ const meta=Object.fromEntries(Object.entries({...r.details,Herkomst:r.herkomst,"Specificatiestatus":r.status,"Bronidentificatie":r.id}).filter(([,v])=>v!==null&&v!==undefined&&v!==""));
+ append(panel,E("h4","Bron en herkomst"),profileStructured(meta,r),source(r.bron,"Open bronbestand"));
+ if(r.niveau==="object"&&["Eigenaarschap","Archivering","Persoonsgegevens","Regelherkomst"].includes(r.naam)){const reg=D.specificatieprofiel.records.find(x=>x.niveau==="object"&&x.onderdeel===r.onderdeel&&x.naam==="Authentieke bron")?.waarde;if(D.specificatieprofiel.records.some(x=>x.niveau==="registermetadata"&&x.onderdeel===reg))panel.append(append(E("p"),button("Volledige registratiekwalificaties",()=>go("specificaties","registermetadata|"+reg),"relatedlink")))}
+ return panel;
+}
+function profile(main){
+const report=D.specificatieprofiel, levels=P.teksten.profielNiveaus;
+pageHeader(main,"specificaties",navLabels.specificaties,P.teksten.specificatieprofiel);
+if(report.standaardurl)append(main,append(E("p",null,"notice"),source(report.standaardurl,"Ontwerpstandaard "+report.standaardversie)));
+let controls=E("div",null,"toolbar"),tabs=E("div",null,"profiletabs"),item=E("select"),filter=E("input"),status=E("select"),full=E("input"),wrap=E("div",null,"tablewrap");
+tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Specificatieniveau");item.setAttribute("aria-label","Kies inhoudelijk element");filter.type="search";filter.placeholder="Zoek een eigenschap of waarde";filter.setAttribute("aria-label",filter.placeholder);status.setAttribute("aria-label","Filter specificatiestatus");
+for(const [v,t] of [["all","Alle specificatiestatussen"],["open","Open / deels / voorstel / extern"],["vastgelegd","Vastgelegd"],["afgeleid","Afgeleid"],["niet van toepassing","Niet van toepassing"]]){let o=E("option",t);o.value=v;status.append(o)}
+let target=openRecord?.split("|");let activeLevel=target&&levels.some(l=>l[0]===target[0])?target[0]:"object";let activeItem=target?.slice(1).join("|")||(activeLevel==="object"?P.start.specificatie:"");let expanded=null;
+const context=E("p",null,"profile-context");wrap.id="profiel-panel";wrap.setAttribute("role","tabpanel");
+for(const [v,t] of levels){const b=button(t,()=>setLevel(v));b.id="profiel-tab-"+v;b.dataset.level=v;b.setAttribute("role","tab");b.setAttribute("aria-controls","profiel-panel");tabs.append(b)}
+function updateTabs(){for(const b of tabs.children){const selected=b.dataset.level===activeLevel;b.setAttribute("aria-selected",String(selected));b.tabIndex=selected?0:-1}wrap.setAttribute("aria-labelledby","profiel-tab-"+activeLevel);context.textContent=P.teksten.profielContext[activeLevel]||""}
+tabs.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const i=levels.findIndex(l=>l[0]===activeLevel);const next=e.key==="Home"?0:e.key==="End"?levels.length-1:(i+(e.key==="ArrowRight"?1:-1)+levels.length)%levels.length;setLevel(levels[next][0]);tabs.children[next].focus()}
+full.type="checkbox";const fullLabel=append(E("label",null,"term-toggle"),full,E("span","Volledig toetsingsprofiel"));append(controls,item,filter,status,fullLabel);append(main,tabs,context,controls,wrap);
+let tbl=E("table"),h=E("tr"),body=E("tbody");for(const v of P.teksten.specificatieKolommen)h.append(E("th",v));append(tbl,append(E("thead"),h),body);wrap.append(tbl);
+function items(){const groups=new Map();for(const r of report.records.filter(r=>r.niveau===activeLevel))groups.set(r.onderdeel,r.element);item.replaceChildren();let sorted=[...groups].sort((a,b)=>a[1].localeCompare(b[1],"nl"));for(const [v,t] of sorted){let o=E("option",t);o.value=v;item.append(o)}item.value=groups.has(activeItem)?activeItem:sorted[0]?.[0]||"";activeItem=item.value}
+function draw(){body.replaceChildren();const rows=report.records.filter(r=>r.niveau===activeLevel&&r.onderdeel===item.value&&(full.checked||filter.value.trim()||status.value!=="all"||!profileAuditOnly(r))&&(status.value==="all"||(status.value==="open"?["open","deels","voorstel","extern"].includes(r.status):r.status===status.value))&&(r.naam+" "+value(r.waarde)+" "+profileStructured(profileSplit(r).main,r).textContent+" "+r.herkomst+" "+r.status).toLowerCase().includes(filter.value.toLowerCase()));for(const r of rows){let tr=E("tr"),name=E("td",r.naam,"profilefield"),val=E("td",null,"profilevalue"),rv=E("td");const shown=profileSplit(r);val.append(profileStructured(shown.main,r));if(P.teksten.specificatieOpenStatus[r.status])val.append(E("span",P.teksten.specificatieOpenStatus[r.status],"pill aanpassen"));const det=button(expanded===r.id?"Verberg":"Details",()=>{expanded=expanded===r.id?null:r.id;draw()},"pill");det.setAttribute("aria-expanded",String(expanded===r.id));rv.append(det,iteration.note(iteration.targetRecord("specificaties",r)));append(tr,name,val,rv);body.append(tr);if(expanded===r.id){let dr=E("tr"),td=E("td");td.colSpan=3;td.append(profileDetails(r,shown.rest));dr.append(td);body.append(dr)}}if(!rows.length){let tr=E("tr"),td=E("td","Geen overeenkomende specificaties.","empty");td.colSpan=3;tr.append(td);body.append(tr)}}
+function updateHash(){history.replaceState(null,"","#specificaties/"+encodeURIComponent(activeLevel+"|"+item.value))}
+function setLevel(v){activeLevel=v;activeItem="";expanded=null;updateTabs();items();draw();updateHash()}
+drawRows=draw;item.onchange=()=>{activeItem=item.value;expanded=null;draw();updateHash()};filter.oninput=draw;status.onchange=draw;full.onchange=draw;updateTabs();items();draw();
+}
+
+function modelList(choices){
+ const list=E("div",null,"modellist");
+ for(const d of choices){const b=button("",()=>openWorkspace(d),"modelcard");b.dataset.diagramId=d.id;
+  const left=E("span",d.titel);if(d.registraties?.length)left.append(E("small",d.registraties.join(" · ")));
+  append(b,left,iteration.marker(iteration.diagramTarget(d),"diagram"),E("span","↗","arrow"));list.append(b)}
+ return list
+}
+function models(main){
+ pageHeader(main,"modellen",navLabels.modellen,D.baseline?"Afgeleide weergave van expliciete lokale Python-relatiedeclaraties. Geen vastgesteld logisch model en geen impliciete kardinaliteiten.":hasSamenhang?P.teksten.modellen:P.teksten.modellenZonderSamenhang);
+ const choices=D.diagrammen.filter(d=>!crossDiagram(d));
+ if(!choices.length){main.append(E("p","Geen registratiemodellen beschikbaar."));return}
+ for(const [key,title] of P.teksten.diagramgroepen){const models=choices.filter(d=>d.perspectief===key);if(models.length)append(main,E("h3",title),modelList(models))}
+}
+let workspaceOrigin=null;
+const dialog=$("workspace");
+dialog.addEventListener("close",()=>{document.body.classList.remove("workspace-open");if(workspaceOrigin){history.replaceState(null,"",workspaceOrigin.hash);workspaceOrigin.trigger?.focus();workspaceOrigin=null}dialog.replaceChildren()});
+function openWorkspace(d){
+ if(crossDiagram(d)){openInline(d.id);return}
+ if(dialog.open)return;
+ workspaceOrigin={hash:location.hash,trigger:document.activeElement};
+ const head=E("div",null,"workspace-head"),title=E("h2",d.titel),heading=E("div");
+ title.id="workspace-title";append(heading,title,E("p",d.registraties.join(" · ")));
+ append(head,heading,iteration.note(iteration.diagramTarget(d)),button("Sluiten ×",()=>dialog.close()));
+ const panel=diagramViewer(d);dialog.replaceChildren(head,panel);
+ document.body.classList.add("workspace-open");dialog.showModal();
+ history.replaceState(null,"",crossDiagram(d)?"#samenhang/diagram/"+encodeURIComponent(d.id):"#modellen/"+encodeURIComponent(d.id));
+}
+// Source-declared relation roles are displayed as properties, without changing their type.
+function logicalObjectCards(data,d,records){
+ if(d.perspectief!=="logisch"||!data.logischeStructuur)return [];
+ const names=new Set(Object.values(d.nodes)),structure=data.logischeStructuur;
+ return records.filter(r=>r.categorie==="objecttypen"&&names.has(r.naam)&&records.filter(o=>o.categorie==="objecttypen"&&o.naam===r.naam).length===1).map(r=>({
+  r,groups:structure.gegevensgroepen.filter(g=>g.eigenaar===r.naam),
+  relations:structure.relaties.filter(rel=>rel.van===r.naam)
+ }));
+}
+function externalReference(structure,rel){
+ return /^extern/i.test(rel.bronlocatie||"")||structure.externeReferenties.includes(rel.naar);
+}
+function composition(rel){return /^compositie/i.test(rel.soort||"")}
+// In some AGM sources both ends are explicitly declared in a mapping.
+function relationCardinality(rel){
+ const card=rel.kardinaliteit;
+ return card&&typeof card==="object"&&!Array.isArray(card)?card.naar:card;
+}
+function relationInverseCardinality(rel){
+ const card=rel.kardinaliteit;
+ return rel.inverse_kardinaliteit??(card&&typeof card==="object"&&!Array.isArray(card)?card.van:null);
+}
+function safeDiagramSvg(markup){
+ // The SVG is a trusted, generated projection; reject active markup or external references.
+ const svgDoc=new DOMParser().parseFromString(markup,"image/svg+xml"),root=svgDoc.documentElement;
+ const allowed=new Set(["svg","g","title","polygon","polyline","path","text","ellipse","rect","line","circle","a"]);
+ if(root.localName!=="svg"||[root,...root.querySelectorAll("*")].some(n=>!allowed.has(n.localName)||Array.from(n.attributes).some(a=>/^on/i.test(a.name)||a.localName==="href"&&!a.value.startsWith("#"))))throw Error("Ongeldig SVG-model");
+ return document.importNode(root,true);
+}
+function relationTargets(rel){return Array.isArray(rel.doelkeuze)&&rel.doelkeuze.length?rel.doelkeuze:[rel.naar]}
+function diagramViewer(d,inline=false){
+ const panel=E("section",null,inline?"panel inline-model":"panel"),toolbar=E("div",null,"modeltoolbar"),workspace=E("div",null,"diagramworkspace"),canvas=E("div",null,"canvas"),info=E("div",null,"nodeinfo"),bar=E("div",null,"sourcebar"),code=E("pre",null,"sourcecode"),pct=E("span","100%");
+ info.setAttribute("role","region");info.setAttribute("aria-label","Elementdetails");info.setAttribute("aria-live","polite");code.hidden=true;canvas.setAttribute("tabindex","0");canvas.setAttribute("aria-label","Modeldiagram");
+ const svg=safeDiagramSvg(d.svg);canvas.append(svg);
+ const vb=svg.viewBox.baseVal,naturalW=vb.width*4/3,naturalH=vb.height*4/3;let zoom=1,selected=null,mode="relaties";
+ const logical=d.perspectief==="logisch"||d.perspectief==="logisch-specificatie",kind=logical?"Objecttype":"Begrip";
+ info.replaceChildren(E("h3",kind),E("p",inline?P.teksten.samenhangInstructie:P.teksten.modelInstructie,"notice"));
+ function size(z,center=true){const x=(canvas.scrollLeft+canvas.clientWidth/2)/zoom,y=(canvas.scrollTop+canvas.clientHeight/2)/zoom;zoom=Math.min(5,Math.max(.025,z));svg.style.width=(naturalW*zoom)+"px";svg.style.height=(naturalH*zoom)+"px";pct.textContent=Math.round(zoom*100)+"%";if(center){canvas.scrollLeft=x*zoom-canvas.clientWidth/2;canvas.scrollTop=y*zoom-canvas.clientHeight/2}}
+ function fit(){if(mode==="relaties"&&canvas.clientWidth>40){size(Math.min(1,(canvas.clientWidth-48)/naturalW,(canvas.clientHeight-48)/naturalH),false);canvas.scrollLeft=0;canvas.scrollTop=0}}
+ function showInfo(show){info.hidden=!show;workspace.classList.toggle("sidebar-closed",!show);side.textContent=show?"Verberg details":"Toon details";side.setAttribute("aria-expanded",String(show))}
+ const side=button("Verberg details",()=>showInfo(info.hidden));side.setAttribute("aria-expanded","true");
+ const {profileAttrs,rawAttrs,attrValue}=attributeData;
+ const select=(element)=>{if(selected)selected.dataset.selected="false";selected=element;element.dataset.selected="true";showInfo(true)};
+ function showAttribute(owner,name,element,back,projected){
+  const key=projected?.key||owner+"."+name,rows=profileAttrs.get(key),raw=rawAttrs.get(owner+"."+name)||projected;
+  if(!rows&&!raw)return;
+  select(element);
+  info.replaceChildren(E("p",owner+" · Attribuut","notice"),E("h3",name));
+  const def=rows?.get("Definitie"),definition=attrValue(rows,"Definitie",raw?.definitie);
+  info.append(E("p",definition?value(definition):"Geen definitie gespecificeerd.","termdefinition"));
+  if(def){const target=iteration.targetRecord("specificaties",def,{diagramId:d.id,diagramElementId:element.id||undefined});info.append(iteration.note(target));}
+  const dt=attrValue(rows,"Datatype",raw?.datatype),card=attrValue(rows,"Kardinaliteit",raw?.kardinaliteit);
+  const dl=E("dl");if(dt!=null)append(dl,E("dt","Datatype"),E("dd",value(dt)));if(card!=null)append(dl,E("dt","Kardinaliteit"),E("dd",value(card)));info.append(dl);
+  const range=attrValue(rows,"Waardebereik",null);
+  const enums=Array.isArray(range)&&range.every(v=>v&&typeof v==="object"&&!Array.isArray(v)&&("code" in v||"naam" in v))?range:Array.isArray(raw?.enumeratie)?raw.enumeratie:null;
+  if(enums?.length){
+   info.append(E("h3","Enumeratiewaarden"));const list=E("dl",null,"enum-values");
+   for(const v of enums){
+    if(v&&typeof v==="object"){const label=v.naam??v.code??v.waarde;append(list,E("dt",value(label)),E("dd",[v.code!=null&&String(v.code)!==String(label)?"Code: "+value(v.code):"",v.definitie||v.omschrijving||v.toelichting||""].filter(Boolean).map(value).join(" · ")))}
+    else append(list,E("dt",value(v)),E("dd",""));
+   }info.append(list);
+  }
+  if(range!=null&&range!==enums&&!Array.isArray(range))append(info,E("h3","Waardebereik"),E("p",value(range),"termnote"));
+  if(Array.isArray(range)&&!enums?.length)append(info,E("h3","Waardebereik"),E("p",value(range),"termnote"));
+  if(rows)info.append(button("Bekijk attribuutspecificaties",()=>go("specificaties","attribuut|"+key),"profile-link"));
+  if(raw?.bron)info.append(source(raw.bron,"Bronattribuut"));
+  if(back)info.append(button("Terug naar "+owner,back,"profile-link"));
+ }
+ for(const [id,name] of Object.entries(d.nodes)){
+  const node=Array.from(svg.querySelectorAll("[id]")).find(n=>n.id===id);if(!node)continue;
+  const matches=[...all.values()].filter(r=>r.categorie===(logical?"objecttypen":"begrippen")&&r.naam===name);
+  const r=matches.length===1?matches[0]:null;
+  // Attribute rows can also belong to a gegevensgroeptype not in Objecttypen.
+  const rowElements=new Map();
+  if(logical)for(const link of node.querySelectorAll("a")){
+   const href=link.getAttributeNS("http://www.w3.org/1999/xlink","href");
+   if(!href?.startsWith("#attribute-"))continue;
+   link.removeAttributeNS("http://www.w3.org/1999/xlink","href");
+   const row=link.parentElement, label=link.querySelector("text")?.textContent||"";
+   const attr=label.split(" – ")[0].trim(),key=name+"."+attr;
+   if(!label.includes(" – ")||(!rawAttrs.get(key)&&!profileAttrs.has(key)))continue;
+   row.classList.add("attribute-row");row.dataset.clickable="true";row.setAttribute("tabindex","0");row.setAttribute("role","button");row.setAttribute("aria-label",name+" · "+attr);
+   const open=()=>showAttribute(name,attr,row,r?activate:null);
+   row.onclick=e=>{e.preventDefault();e.stopPropagation();open()};
+   row.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();open()}};
+   rowElements.set(attr,row);
+   const def=profileAttrs.get(key)?.get("Definitie");if(def)iteration.markDiagramElement(row,iteration.targetRecord("specificaties",def,{diagramId:d.id,diagramElementId:row.id}),name+" · "+attr);
+  }
+  if(!r)continue;
+  node.dataset.clickable="true";node.setAttribute("tabindex","0");node.setAttribute("role","button");node.setAttribute("aria-label",name);
+  const target=iteration.targetRecord(r.categorie,r,{diagramId:d.id,diagramElementId:id});iteration.markDiagramElement(node,target,name);
+  const activate=()=>{
+   select(node);
+   info.replaceChildren(E("h3",name),iteration.note(target),E("p",r.tekst,"termdefinition"));
+   if(r.toelichting)info.append(append(E("div",null,"termnote"),E("strong","Toelichting"),E("p",r.toelichting)));
+   if(logical){const dl=E("dl");for(const [k,v] of Object.entries(r.details||{})){if(k!=="Attributen"&&v!=null&&v!=="")append(dl,E("dt",k),E("dd",value(v)))}info.append(dl);
+    const names=new Set([...rowElements.keys(),...(D.diagramattributen||[]).filter(a=>a.eigenaar===name).map(a=>a.naam)]);
+    for(const [key,rows] of profileAttrs)if(key.startsWith(r.id+".")&&rows.get("Naam")?.waarde===key.slice(r.id.length+1))names.add(key.slice(r.id.length+1));
+    if(names.size){info.append(E("h3","Attributen"));for(const attr of names){
+     const key=name+"."+attr,rows=profileAttrs.get(key),raw=rawAttrs.get(key),dt=attrValue(rows,"Datatype",raw?.datatype),card=attrValue(rows,"Kardinaliteit",raw?.kardinaliteit);
+     if(raw||rows)info.append(button(attr+(dt?" · "+value(dt):"")+(card?" ["+value(card)+"]":""),()=>showAttribute(name,attr,rowElements.get(attr)||node,activate),"profile-link"));
+    }}
+    if(D.specificatieprofiel)info.append(button("Bekijk modelspecificaties",()=>go("specificaties","object|"+r.id),"profile-link"));
+   }
+   info.append(button("Bekijk "+(logical?"objecttype":"begrip"),()=>go(r.categorie,r.id),"profile-link"));
+  };node.onclick=activate;node.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}}
+ }
+ if(logical&&!inline)for(const edge of svg.querySelectorAll("g.edge[id^='relation-']")){
+  const title=edge.querySelector("a")?.getAttributeNS("http://www.w3.org/1999/xlink","title");
+  if(!title)continue;
+  const label=edge.querySelector("title");if(label)label.textContent=title;
+  edge.dataset.clickable="true";edge.setAttribute("tabindex","0");edge.setAttribute("role","button");edge.setAttribute("aria-label",title);
+  const target=iteration.diagramTarget(d,{id:edge.id,label:title,diagramElementId:edge.id});iteration.markDiagramElement(edge,target,title);
+  const activate=()=>{if(selected)selected.dataset.selected="false";selected=edge;edge.dataset.selected="true";showInfo(true);info.replaceChildren(E("h3","Relatie"),iteration.note(target),E("p",title,"termdefinition"))};
+  edge.onclick=activate;edge.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}};
+ }
+ const cards=logicalObjectCards(D,d,[...all.values()]),cardGrid=E("div",null,"logical-cards"),cardHeaders=new Map(),cardDetails=new Map(),overviewViews=d.overzichten||[],overview=E("div",null,"model-overview");
+ overview.hidden=true;let switchMode=null;
+ cardGrid.hidden=true;
+ const structure=D.logischeStructuur;
+ function fields(entries){
+  const dl=E("dl");for(const [label,v] of entries)if(v!=null&&v!=="")append(dl,E("dt",label),E("dd",value(v)));info.append(dl);
+ }
+ function showGroup(g,row,back){
+  select(row);info.replaceChildren(E("p",g.eigenaar+" · Gegevensgroep","notice"),E("h3",g.naam));
+  const types=structure.gegevensgroeptypen.filter(t=>t.naam===g.type),t=types.length===1?types[0]:null;
+  if(t?.definitie||t?.toelichting)info.append(E("p",t.definitie||t.toelichting,"termdefinition"));
+  fields([["Gegevensgroeptype",g.type],["Kardinaliteit",g.kardinaliteit],["Identiteit",t?.identiteit],["Temporaliteit",t?.temporaliteit]]);
+  const attrs=objectAttributeRows({naam:g.type,id:g.type});
+  if(attrs.length){info.append(E("h3","Attributen"));for(const a of attrs)info.append(button(a.naam+(a.datatype?" · "+value(a.datatype):""),()=>showAttribute(g.type,a.naam,row,()=>showGroup(g,row,back),a),"profile-link"))}
+  if(g.bronlink)info.append(source(g.bronlink,"Bron gegevensgroep"));
+  if(t?.bronlink)info.append(source(t.bronlink,"Bron gegevensgroeptype"));
+  info.append(button("Terug naar "+g.eigenaar,back,"profile-link"));
+ }
+ function showRelation(rel,row,back,incoming=null){
+  select(row);const ext=externalReference(structure,rel);
+  info.replaceChildren(E("p",(incoming?incoming+" · Inkomende relatie":rel.van+" · "+(rel.doelkeuze?"Doelkeuze":composition(rel)?"Compositie":ext?"Externe verwijzing":"Verwijzing")),"notice"),E("h3",rel.naam));
+  if(rel.definitie||rel.betekenis||rel.toelichting)info.append(E("p",rel.definitie||rel.betekenis||rel.toelichting,"termdefinition"));
+  fields([["Van",rel.van],["Naar",rel.naar],["Soort relatie",rel.soort],["Kardinaliteit",relationCardinality(rel)],["Inverse kardinaliteit",relationInverseCardinality(rel)??(overviewViews.length?"Niet gespecificeerd":null)],["Doelkeuze",rel.doelkeuze],["Keuzeregel",rel.keuzeregel],["Representatie",rel.representatie],["Afleiding",rel.afleiding],["Bronlocatie",rel.bronlocatie],["Referentiedrager",rel.referentiedrager],["Referentie",rel.referentie],["Specificiteit",rel.specificiteit],["Muteerbaarheid",rel.muteerbaarheid],["Voorwaarde",rel.voorwaarde],["Bronstatus",rel.status]]);
+  const rows=(D.specificatieprofiel?.records||[]).filter(r=>r.niveau==="relatie"&&r.onderdeel===rel.id);
+  if(rows.length){const record=rows.find(r=>r.naam==="Definitie")||rows[0];info.append(iteration.note(iteration.targetRecord("specificaties",record,{diagramId:d.id})));info.append(button("Bekijk relatiespecificaties",()=>go("specificaties","relatie|"+rel.id),"profile-link"))}
+  if(incoming)info.append(E("p","Dit is een navigatie naar de bronrelatie, geen nieuwe omgekeerde relatie."+ (rel.doelkeuze?" Dit objecttype is een mogelijke keuze.":""),"notice"));
+  const names=incoming?[rel.van]:relationTargets(rel);
+  for(const name of names){
+   if(cardHeaders.has(name))info.append(button("Bekijk "+name,()=>{if(mode!=="objecten")switchMode?.("objecten");const h=cardHeaders.get(name);h.scrollIntoView({block:"nearest"});h.focus();h.click()},"profile-link"));
+   else if(!ext){const matches=[...all.values()].filter(r=>r.categorie==="objecttypen"&&r.naam===name);if(matches.length===1)info.append(button("Bekijk "+name,()=>go("objecttypen",matches[0].id),"profile-link"))}
+   if(rel.doelkeuze&&structure.externeReferenties.includes(name))info.append(E("p",name+" · Extern","notice"));
+  }
+  if(rel.bronlink)info.append(source(rel.bronlink,"Bronrelatie"));
+  if(back)info.append(button("Terug naar "+(incoming||rel.van),back,"profile-link"));
+ }
+ function propertyRow(name,type,card,activate,external=false){
+  const b=button("",()=>activate(b),"logical-property");
+  append(b,E("span",name,"property-name"),append(E("span",null,"property-type"),E("span",type==null?"—":value(type)),external?E("small","Extern","external-label"):null),E("span",card==null?"—":value(card),"property-card"));
+  return b;
+ }
+ for(const {r,groups,relations} of cards){
+  const card=E("article",null,"logical-card"),header=button(r.naam,()=>open(),"logical-card-title");
+  const target=iteration.targetRecord(r.categorie,r,{diagramId:d.id});
+  header.append(iteration.marker(target,"object"));cardHeaders.set(r.naam,header);card.append(header);
+  const open=(element=header)=>{select(element?.dataset?element:header);info.replaceChildren(E("p","Objecttype","notice"),E("h3",r.naam),iteration.note(target),E("p",r.tekst,"termdefinition"));fields([["Registratie",r.details?.Registratie]]);if(D.specificatieprofiel)info.append(button("Bekijk modelspecificaties",()=>go("specificaties","object|"+r.id),"profile-link"));info.append(button("Bekijk objecttype",()=>go(r.categorie,r.id),"profile-link"));if(r.bron)info.append(source(r.bron,"Bronobjecttype"))};
+  cardDetails.set(r.naam,open);
+  function section(title,rows){if(rows.length)append(card,E("h4",title),...rows)}
+  section("Attributen",objectAttributeRows(r).map(a=>propertyRow(a.naam,a.datatype,a.kardinaliteit,b=>showAttribute(r.naam,a.naam,b,open,a))));
+  section("Gegevensgroepen",groups.map(g=>propertyRow(g.naam,g.type,g.kardinaliteit,b=>showGroup(g,b,open))));
+  const relationRow=rel=>propertyRow(rel.naam,rel.doelkeuze?rel.doelkeuze.join(" óf "):rel.naar,relationCardinality(rel),b=>showRelation(rel,b,open),externalReference(structure,rel)&&!rel.doelkeuze);
+  section("Composities",relations.filter(composition).map(relationRow));
+  section("Verwijzingen",relations.filter(rel=>!composition(rel)).map(relationRow));
+  if(overviewViews.length){
+   const incoming=structure.relaties.filter(rel=>rel.van!==r.naam&&relationTargets(rel).includes(r.naam));
+   section("Inkomende relaties · bronobjecten",incoming.map(rel=>propertyRow(rel.naam+(rel.doelkeuze?" (keuze)":""),"← "+rel.van,relationInverseCardinality(rel),b=>showRelation(rel,b,open,r.naam))));
+  }
+  cardGrid.append(card);
+ }
+ if(cards.length)canvas.append(cardGrid);
+ if(overviewViews.length){
+  const tabs=E("div",null,"overview-tabs"),body=E("div",null,"overview-body");
+  tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Perspectief");
+  const byId=new Map(structure.relaties.map(rel=>[rel.id,rel])),tabButtons=[];
+  function overviewClick(el,label,action){el.dataset.clickable="true";el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-label",label);el.onclick=action;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();action()}}}
+  function showOverview(index){
+   const view=overviewViews[index],graph=safeDiagramSvg(view.svg);
+   tabButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+   if(selected)selected.dataset.selected="false";selected=null;
+   info.replaceChildren(E("h3","Elementdetails"),E("p","Selecteer een object of relatie voor de definitie en brongegevens.","notice"));
+   body.replaceChildren(E("h3",view.vraag),graph);
+   for(const [id,name] of Object.entries(view.nodes)){
+    const el=graph.querySelector("#"+id);if(!el||!cardDetails.has(name))continue;
+    overviewClick(el,name,()=>{cardDetails.get(name)(el);info.append(button("Toon eigenschappen van "+name,()=>{switchMode("objecten");const h=cardHeaders.get(name);h.scrollIntoView({block:"nearest"});h.click()},"profile-link"))});
+   }
+   for(const id of view.relaties){
+    const rel=byId.get(id),el=graph.querySelector("#"+id);
+    if(el&&rel)overviewClick(el,rel.naam,()=>showRelation(rel,el,null));
+   }
+   if(view.keuzes.length){
+    const group=E("div",null,"overview-choices");group.append(E("h4","Doelkeuzes"));
+    for(const id of view.keuzes){const rel=byId.get(id);const b=button("",()=>showRelation(rel,b,null),"overview-choice");
+     append(b,E("strong",rel.van+" → "+(rel.rol||"doelkeuze")+" ["+value(relationCardinality(rel))+"]"),E("span",relationTargets(rel).join(" óf ")),E("small",rel.keuzeregel||""));group.append(b);}
+    body.append(group);
+   }
+   body.append(E("p","Selectie van bronrelaties. Getallen gelden aan het doeluiteinde; bij een keuze gelden ze voor de keuze als geheel. Een ruit duidt compositie aan; stippellijn = afgeleide relatie.","overview-legend"));
+  }
+  overviewViews.forEach((view,index)=>{const b=button(view.titel,()=>showOverview(index));tabButtons.push(b);tabs.append(b)});
+  append(overview,tabs,body);canvas.append(overview);showOverview(0);
+ }
+ let drag=null;
+ canvas.addEventListener("pointerdown",e=>{if(mode!=="relaties"||e.button!==0||e.target.closest("[data-clickable=true]"))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:canvas.scrollLeft,top:canvas.scrollTop};canvas.setPointerCapture(e.pointerId);canvas.classList.add("dragging")});
+ canvas.addEventListener("pointermove",e=>{if(!drag)return;canvas.scrollLeft=drag.left+drag.x-e.clientX;canvas.scrollTop=drag.top+drag.y-e.clientY});
+ const end=()=>{drag=null;canvas.classList.remove("dragging")};canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);canvas.addEventListener("lostpointercapture",end);
+ canvas.addEventListener("wheel",e=>{if(mode==="relaties"&&(e.ctrlKey||e.metaKey)){e.preventDefault();size(zoom*(e.deltaY<0?1.12:1/1.12))}},{passive:false});
+ const controls=E("div",null,"diagram-zoom"),hint=E("span",P.teksten.modelBediening,"hint");
+ append(controls,button("−",()=>size(zoom/1.25)),pct,button("+",()=>size(zoom*1.25)),button("Passend",fit),button("100%",()=>size(1)));
+ if(cards.length){
+  const switcher=E("div",null,"diagram-mode"),objects=button("Objectweergave",()=>setMode("objecten")),relations=button(overviewViews.length?"Volledig relatiediagram":"Relatieweergave",()=>setMode("relaties")),summary=overviewViews.length?button("Overzichtsmodel",()=>setMode("overzicht")):null;
+  switcher.setAttribute("role","group");switcher.setAttribute("aria-label","Modelweergave");append(switcher,summary,objects,relations);toolbar.append(switcher);
+  function setMode(next){
+   mode=next;const objectMode=mode==="objecten",overviewMode=mode==="overzicht";if(selected)selected.dataset.selected="false";selected=null;
+   cardGrid.hidden=!objectMode;overview.hidden=!overviewMode;svg.style.display=mode==="relaties"?"":"none";controls.hidden=mode!=="relaties";canvas.classList.toggle("object-mode",objectMode||overviewMode);
+   objects.setAttribute("aria-pressed",String(objectMode));relations.setAttribute("aria-pressed",String(mode==="relaties"));summary?.setAttribute("aria-pressed",String(overviewMode));
+   canvas.setAttribute("aria-label",objectMode?"Modelobjecten":overviewMode?"Overzichtsmodel":"Modeldiagram");
+   hint.textContent=objectMode?(overviewViews.length?"Objecten, eigenschappen en bronrelaties (uitgaand en inkomend).":"Objecten uit dit diagram, met hun uitgaande verwijzingen uit het bronmodel."):overviewMode?"Kies een perspectief; het volledige bronmodel blijft beschikbaar.":P.teksten.modelBediening;
+   info.replaceChildren(E("h3","Elementdetails"),E("p",objectMode?"Selecteer een object of eigenschap voor de definitie en specificaties.":overviewMode?"Selecteer een object of relatie voor de definitie en brongegevens.":P.teksten.modelInstructie,"notice"));
+   canvas.scrollTop=0;canvas.scrollLeft=0;requestAnimationFrame(fit);
+  }
+  switchMode=setMode;
+  setMode(overviewViews.length?"overzicht":"objecten");
+ }
+ append(toolbar,controls,side,hint);
+ append(workspace,canvas,info);append(bar,source(d.bron,D.baseline?"Python-bron kernklasse":"Mermaid-bron"),iteration.note(iteration.diagramTarget(d)),button(D.baseline?"Afgeleide Mermaid-code tonen":"Broncode tonen",()=>{code.hidden=!code.hidden;code.textContent=d.code}));append(panel,toolbar,workspace,bar,code);requestAnimationFrame(fit);return panel
+}
+
+function outputs(main){
+ pageHeader(main,current,navLabels[current],descriptions[current]);
+ const list=E("div",null,"outputlist");
+ for(const entry of P.uitvoerproducten[current]||[]){
+  const f=D.uitvoerproducten?.[entry.id],card=E("section",null,"outputcard");
+  append(card,E("h3",entry.naam),iteration.note({...iteration.targetPage(current),niveau:"detail",id:entry.id,label:entry.naam,bron:f?.bron}),E("p",entry.omschrijving));
+  card.append(f?source(f.bron,f.naam):E("span",P.teksten.outputStatus,"pill"));
+  if(f?.oas){
+   const o=f.oas;
+   append(card,E("p",o.omschrijving),E("p",[o.profiel.status,"OpenAPI "+o.versie,"Contract "+o.contractversie].filter(Boolean).join(" · "),"notice"));
+   if(o.profiel.open?.length){const details=E("details"),ul=E("ul");for(const v of o.profiel.open)ul.append(E("li",v));append(details,E("summary","Open ontwerpvragen"),ul);card.append(details)}
+   if(o.profiel.buitenContract?.length){const details=E("details"),ul=E("ul");for(const x of o.profiel.buitenContract)ul.append(E("li",x.operatie+" — "+x.reden));append(details,E("summary","Buiten dit contract"),ul);card.append(details)}
+   const groups=new Map();
+   for(const op of o.operaties){const g=op.groep||"Operaties";if(!groups.has(g))groups.set(g,[]);groups.get(g).push(op)}
+   for(const [g,ops] of groups){
+    const details=E("details",null,"diagramrefs");details.append(E("summary",g));
+    const table=E("table"),head=E("tr");for(const t of ["Methode","Pad en betekenis","Logische bron"])head.append(E("th",t));append(table,append(E("thead"),head));const body=E("tbody");
+    for(const op of ops){
+     const path=E("details"),summary=E("summary");append(summary,E("strong",op.naam),E("div",op.pad));path.append(summary);
+     path.append(iteration.note({...iteration.targetPage(current),niveau:"detail",id:op.methode+" "+op.pad,label:op.naam,bron:f?.bron,logischeOperaties:op.logischeOperaties}));
+     if(op.status)path.append(E("p",op.status,"notice"));if(op.omschrijving)path.append(E("p",op.omschrijving));
+     for(const [name,value] of [["Parameters",op.parameters],["Request",op.request],["Responses",op.responses]])if(value&&(!Array.isArray(value)||value.length)){const d=E("details");append(d,E("summary",name),E("pre",JSON.stringify(value,null,2)));path.append(d)}
+     const br=E("td");for(const r of op.logischeOperaties||[])br.append(append(E("div"),source(r.bron,r.naam)));
+     append(body,append(E("tr"),E("td",op.methode),append(E("td"),path),br))
+    }
+    table.append(body);append(details,append(E("div",null,"tablewrap"),table));card.append(details)
+   }
+   const schemas=E("details",null,"diagramrefs");schemas.append(E("summary","Gegevensschema’s"));
+   for(const [n,s] of Object.entries(o.schemas)){const d=E("details");append(d,E("summary",n),E("pre",JSON.stringify(s,null,2)));schemas.append(d)}card.append(schemas)
+  }
+  list.append(card)
+ }
+ main.append(list)
+}
+
+iteration.mount();
+try{const [id,rec,diagram]=location.hash.slice(1).split("/").map(decodeURIComponent);go(id||"home",rec||null,diagram||null)}catch{go("home")}
+})().catch(err=>{document.getElementById("main").textContent="De viewer kon de brongegevens niet openen: "+err.message});
+</script></body></html>
